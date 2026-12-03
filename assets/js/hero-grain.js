@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FlexCycle Solutions — Hero grain field
+   MIONA Powders — Hero grain field
    Ambient drifting copper/teal particles behind the landing-page hero —
    a literal reading of the product (copper powder grains), not a generic
    effect. Skipped entirely under prefers-reduced-motion.

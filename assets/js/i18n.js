@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FlexCycle Solutions — i18n
+   MIONA Powders — i18n
    Elements are marked with data-i18n / data-i18n-html / data-i18n-placeholder
    / data-i18n-aria-label / data-i18n-alt attributes holding a dot-path into FLX_I18N[lang].
    ========================================================================== */
@@ -23,9 +23,10 @@ window.FLX_I18N = {
       legal: "Legal",
       imprint: "Imprint",
       privacy: "Privacy policy",
-      rights: "© 2026 FlexCycle Solutions. All rights reserved.",
+      rights: "© 2026 MIONA Powders. All rights reserved.",
       address: "Freiberg, Saxony, Germany",
       supporters: "Supporters",
+      project: "MIONA Powders grows out of the EXIST research transfer project FlexCycle Solutions at TU Bergakademie Freiberg.",
       funding: {
         eu: "Co-financed by the European Union",
         saxony: "This measure is co-financed by tax revenue on the basis of the budget passed by the Saxon State Parliament.",
@@ -37,7 +38,7 @@ window.FLX_I18N = {
       eyebrow: "Deep tech · recycled copper powder",
       title: "From Scrap to Powder. From Waste to Value.",
       titleHtml: "From Scrap to Powder.<br>From Waste to Value.",
-      lede: "FlexCycle Solutions turns thin-walled copper residues into high-performance powder. Our patented process is purely mechanical — no melting, no inert gas — and sorts the powder into six grades by particle size.",
+      lede: "MIONA Powders turns thin-walled copper residues into high-performance powder. Our patented process is purely mechanical — no melting, no inert gas — and sorts the powder into six grades by particle size.",
       spectrumLabel: "Particle-size spectrum",
       spectrumCta: "See all six grades →",
       stats: [
@@ -49,7 +50,7 @@ window.FLX_I18N = {
       process: {
         eyebrow: "The process",
         title: "Mechanical conversion, not melt atomisation.",
-        lede: "Conventional copper powder is made by melting primary or secondary copper and then atomising it with gas or water — an energy-intensive route. FlexCycle takes thin-walled metallic residues already close to the right form factor and refines them mechanically into powder."
+        lede: "Conventional copper powder is made by melting primary or secondary copper and then atomising it with gas or water — an energy-intensive route. MIONA takes thin-walled metallic residues already close to the right form factor and refines them mechanically into powder."
       },
       compare: {
         conventional: {
@@ -62,7 +63,7 @@ window.FLX_I18N = {
           ]
         },
         flexycle: {
-          title: "FlexCycle Process",
+          title: "MIONA Process",
           items: [
             "Starts from thin-walled copper residues",
             "No melting — mechanical comminution and classification below 100 °C",
@@ -72,9 +73,9 @@ window.FLX_I18N = {
         }
       },
       applications: {
-        title: "Where FlexCycle powder goes to work",
+        title: "Where MIONA powder goes to work",
         items: [
-          { title: "Additive manufacturing", desc: "FCP-AM absorbs about twice as much 1070 nm laser light as gas-atomised powder, for LPBF and DED on standard infrared machines." },
+          { title: "Additive manufacturing", desc: "MP-AM absorbs about twice as much 1070 nm laser light as gas-atomised powder, for LPBF and DED on standard infrared machines." },
           { title: "Press & sinter", desc: "Rough particles interlock for high green strength, from plain bearings to structural parts." },
           { title: "Cold spray", desc: "Copper coatings, for example on aluminium busbars for e-mobility. A rough particle surface can improve adhesion." },
           { title: "Power electronics", desc: "Fine fractions as a starting material for copper-based sinter pastes, in development with users." }
@@ -101,7 +102,7 @@ window.FLX_I18N = {
         values: ["~650", "2,000–2,500", "~4,000", "9,000–166,000", "~25,000"],
         ticks: ["0", "5,000", "10,000", "15,000", "20,000", "25,000"],
         rows: [
-          "FlexCycle mechanical process",
+          "MIONA mechanical process",
           "Water atomisation",
           "Electrolytic powder",
           "Gas atomisation (literature range)",
@@ -114,7 +115,7 @@ window.FLX_I18N = {
     products: {
       eyebrow: "Product range",
       title: "Six grades, one spectrum.",
-      lede: "Every FCP grade sits at a defined position on the particle-size spectrum below — from ultrafine sintering powder to broad press-and-sinter granulate. Several grades' cuts overlap, so each gets its own row. Select a grade to jump to its datasheet.",
+      lede: "Every MP grade sits at a defined position on the particle-size spectrum below — from ultrafine sintering powder to broad press-and-sinter granulate. Several grades' cuts overlap, so each gets its own row. Select a grade to jump to its datasheet.",
       spectrumHint: "Click a grade for its full datasheet",
       customFraction: "Need a cut outside these six? We also classify to custom particle-size fractions on request.",
       specLabels: {
@@ -135,10 +136,10 @@ window.FLX_I18N = {
       },
       applicationsLabel: "Applications",
       fcp20: {
-        photoAlt: "Micrograph of FCP-20 particles",
+        photoAlt: "Micrograph of MP-20 particles",
         eyebrow: "Sintering &amp; electronics · ultrafine",
         tagline: "Ultrafine powder for sinter-active electronics.",
-        desc: "FCP-20 is classified below 20 µm for maximum specific surface area, giving it high sinter activity in conductive pastes, contacts and fine sintered structures.",
+        desc: "MP-20 is classified below 20 µm for maximum specific surface area, giving it high sinter activity in conductive pastes, contacts and fine sintered structures.",
         specs: {
           particleSize: "&lt;20 µm",
           sphericity: "&gt;0.9",
@@ -150,10 +151,10 @@ window.FLX_I18N = {
         applications: "Electronics, sintered contacts, conductive pastes"
       },
       fcpbj: {
-        photoAlt: "Micrograph of FCP-BJ particles",
+        photoAlt: "Micrograph of MP-BJ particles",
         eyebrow: "Additive manufacturing · Binder Jetting",
         tagline: "Fine spherical powder for binder jetting.",
-        desc: "Classified for consistent recoating and high green density in binder-jet printing, FCP-BJ supports fine feature resolution ahead of the sintering step to full density.",
+        desc: "Classified for consistent recoating and high green density in binder-jet printing, MP-BJ supports fine feature resolution ahead of the sintering step to full density.",
         specs: {
           particleSize: "20–45 µm",
           sphericity: "&gt;0.9",
@@ -165,10 +166,10 @@ window.FLX_I18N = {
         applications: "Binder jetting, complex geometries, batch AM production"
       },
       fcpam: {
-        photoAlt: "Micrograph of FCP-AM particles",
+        photoAlt: "Micrograph of MP-AM particles",
         eyebrow: "Additive manufacturing · LPBF/DED",
         tagline: "Spherical powder built for laser processing.",
-        desc: "Spheroidal and free-flowing, FCP-AM is tailored to laser powder bed fusion and directed energy deposition. Its rough surface absorbs about twice as much 1070 nm laser light as gas-atomised powder, which widens the process window on standard infrared machines.",
+        desc: "Spheroidal and free-flowing, MP-AM is tailored to laser powder bed fusion and directed energy deposition. Its rough surface absorbs about twice as much 1070 nm laser light as gas-atomised powder, which widens the process window on standard infrared machines.",
         specs: {
           particleSize: "20–63 µm",
           sphericity: "&gt;0.9",
@@ -183,10 +184,10 @@ window.FLX_I18N = {
         applications: "LPBF of pure-copper parts, DED, high-conductivity components"
       },
       fcpebm: {
-        photoAlt: "Micrograph of FCP-EBM particles",
+        photoAlt: "Micrograph of MP-EBM particles",
         eyebrow: "Additive manufacturing · Electron Beam Melting",
         tagline: "Coarser spherical powder suited to electron-beam processing.",
-        desc: "Tailored to the larger beam spot and vacuum environment of electron beam melting, FCP-EBM balances flowability with reduced fines for stable powder-bed spreading.",
+        desc: "Tailored to the larger beam spot and vacuum environment of electron beam melting, MP-EBM balances flowability with reduced fines for stable powder-bed spreading.",
         specs: {
           particleSize: "63–100 µm",
           sphericity: "&gt;0.9",
@@ -197,10 +198,10 @@ window.FLX_I18N = {
         applications: "EBM of copper components, high-conductivity parts"
       },
       fcpsi: {
-        photoAlt: "Micrograph of FCP-Si particles",
+        photoAlt: "Micrograph of MP-Si particles",
         eyebrow: "Sintering · SPS &amp; pressureless",
         tagline: "Engineered for spark plasma and pressureless sintering.",
-        desc: "FCP-Si is tailored to direct consolidation via spark plasma sintering (SPS) or pressureless sintering routes, reaching high density without a separate pressing step.",
+        desc: "MP-Si is tailored to direct consolidation via spark plasma sintering (SPS) or pressureless sintering routes, reaching high density without a separate pressing step.",
         specs: {
           particleSize: "45–150 µm",
           sphericity: "&gt;0.9",
@@ -214,10 +215,10 @@ window.FLX_I18N = {
         applications: "SPS-consolidated parts, pressureless-sintered components, functional structures"
       },
       fcppm: {
-        photoAlt: "Micrograph of FCP-PM particles",
+        photoAlt: "Micrograph of MP-PM particles",
         eyebrow: "Powder metallurgy · press &amp; sinter",
         tagline: "Rough surface, built for green strength.",
-        desc: "FCP-PM's rough particle surfaces interlock under pressure, giving strong green compacts for classic press-and-sinter routes — 90 % of the green strength of water-atomised powder in first trials. The broadest of the six grades, for general powder-metallurgy use where a tight process-specific cut isn't required.",
+        desc: "MP-PM's rough particle surfaces interlock under pressure, giving strong green compacts for classic press-and-sinter routes — 90 % of the green strength of water-atomised powder in first trials. The broadest of the six grades, for general powder-metallurgy use where a tight process-specific cut isn't required.",
         specs: {
           particleSize: "20–150 µm",
           sphericity: "&gt;0.9",
@@ -233,8 +234,8 @@ window.FLX_I18N = {
     company: {
       eyebrow: "Company",
       title: "Eight hundred and fifty years of mining, one new material loop.",
-      lede: "FlexCycle Solutions was spun out of TU Bergakademie Freiberg — the world's oldest mining academy — in the town that has defined European metallurgy for over eight centuries.",
-      story: "Freiberg has mined and processed metal since the 12th century. FlexCycle continues that lineage with a different resource: not ore from the ground, but thin-walled copper residues from industrial production. Our team developed the process at the Institute of Mineral Processing Machines and Recycling Systems Technology (IART) at TU Bergakademie Freiberg. This mechanical route turns that residue directly into powder, skipping the melt step that conventional powder production depends on.",
+      lede: "MIONA Powders was spun out of TU Bergakademie Freiberg — the world's oldest mining academy — in the town that has defined European metallurgy for over eight centuries.",
+      story: "Freiberg has mined and processed metal since the 12th century. MIONA continues that lineage with a different resource: not ore from the ground, but thin-walled copper residues from industrial production. Our team developed the process at the Institute of Mineral Processing Machines and Recycling Systems Technology (IART) at TU Bergakademie Freiberg. This mechanical route turns that residue directly into powder, skipping the melt step that conventional powder production depends on.",
       valuesTitle: "What we hold to",
       values: [
         { title: "Mechanical, not melted", desc: "Every process step avoids re-melting the metal, cutting energy demand at the source." },
@@ -242,7 +243,7 @@ window.FLX_I18N = {
         { title: "Defined grades, not one-size-fits-all", desc: "Six defined grades mean customers order by particle size and morphology, not a single one-size-fits-all powder." }
       ],
       teamTitle: "Leadership",
-      teamPhotoAlt: "The FlexCycle Solutions team in Freiberg",
+      teamPhotoAlt: "The MIONA Powders team in Freiberg",
       lab: { label: "Our lab at IART", credit: "Photo: IART", alt: "Test rig in the IART lab" },
       freiberg: { label: "Freiberg, Saxony", credit: "Photo: TU Bergakademie Freiberg / Universitätsbibliothek", alt: "View over Freiberg, Saxony" },
       roles: {
@@ -262,7 +263,7 @@ window.FLX_I18N = {
           { title: "Patent applications", desc: "German application DE 10 2023 115 631 filed in June 2023, followed by the European application EP 4 480 604 in June 2024." },
           { title: "LiCARE", desc: "A project funded by the German Federal Environmental Foundation (DBU), extending the work to coating applications and further material streams." },
           { title: "Validation funding &amp; pilot plant", desc: "Funded by the Sächsische Aufbaubank and the EU, we are assessing the technical and economic case for a spin-off. In parallel, a semi-industrial pilot plant is being set up on the CircEcon circular-economy campus in Lusatia." },
-          { title: "EXIST research transfer", desc: "Funded through the EXIST programme: scaling the process up to a pilot line, producing standardised powder batches, testing them with pilot users and preparing the spin-off." },
+          { title: "EXIST research transfer", desc: "Funded through the EXIST programme as the research transfer project FlexCycle Solutions: scaling the process up to a pilot line, producing standardised powder batches, testing them with pilot users and preparing the spin-off." },
           { title: "Incorporation", desc: "Planned founding as a GmbH in Chemnitz, close to the TU Chemnitz technology campus and 40 km from Freiberg." }
         ]
       },
@@ -279,21 +280,21 @@ window.FLX_I18N = {
       }
     },
     news: {
-      pageTitle: "FlexCycle Solutions — News",
+      pageTitle: "MIONA Powders — News",
       eyebrow: "News",
-      title: "What's happening at FlexCycle Solutions",
+      title: "What's happening at MIONA Powders",
       lede: "Press, milestones and updates from our team.",
       posts: {
         formnext: {
           date: "21 November 2026",
           category: "Press release",
-          title: "FlexCycle Solutions wins the formnext Sustainability Award 2026",
-          awardAlt: "The FlexCycle Solutions team on stage at Formnext with the Sustainability Award trophy and a cheque for 4,000 euros",
+          title: "MIONA Powders wins the formnext Sustainability Award 2026",
+          awardAlt: "The MIONA Powders team on stage at Formnext with the Sustainability Award trophy and a cheque for 4,000 euros",
           awardCaption: "Award ceremony at Formnext 2026, Frankfurt am Main",
           trophiesAlt: "The six formnext Awards 2026 trophies: Design, Sustainability, Rookie, Ambassador, Revolution and Start-up",
           trophiesCaption: "The formnext Awards 2026 — we were nominated for Rookie and Sustainability",
           trophiesCredit: "Photo: Formnext – Mesago Messe Frankfurt GmbH / Mathias Kutt",
-          p1: "From 17 to 20 November 2026 our team spent the whole week at Formnext in Frankfurt am Main, the world's leading trade fair for additive manufacturing. We were nominated for two of the formnext Awards, the Rookie Award and the Sustainability Award, and won the Sustainability Award, which comes with prize money of €4,000.",
+          p1: "From 17 to 20 November 2026 our team spent the whole week at Formnext in Frankfurt am Main, the world's leading trade fair for additive manufacturing. We were nominated for two of the formnext Awards, the Rookie Award and the Sustainability Award, and won the Sustainability Award, which comes with prize money of €4,000. Back then we were still competing under our project name FlexCycle Solutions.",
           p2: "We see the award as recognition of our approach: we make copper powder for additive manufacturing and sintering from thin-walled copper residues — purely mechanically, without melting and without inert gas. Having that recognised on the industry's most important stage means a great deal to us and gives us momentum for the next steps.",
           p3: "Formnext is one of the most important trade fairs for us and for our future start-up. Over four days we had a great many good conversations and gathered important information. We made valuable contacts with equipment manufacturers and potential customers, explored new trends in additive manufacturing and took several ideas straight back into our business development.",
           p4: "All in all, we came home with considerably more work than we left with — and that is exactly how it should be. The prize money and above all the many new contacts go straight into our next phase: from December 2026 we are building our pilot line within the EXIST research transfer programme.",
@@ -304,7 +305,7 @@ window.FLX_I18N = {
           category: "Press",
           title: "MDR Sachsenspiegel reports on our spin-off from TU Bergakademie Freiberg",
           play: "Watch the report",
-          videoAria: "MDR Sachsenspiegel report on FlexCycle Solutions",
+          videoAria: "MDR Sachsenspiegel report on MIONA Powders",
           credit: "Video: MDR Sachsenspiegel · Report: Monika Di Carlo",
           p1: "MDR visited us for its regional news programme Sachsenspiegel at the Institute of Mineral Processing Machines and Recycling Systems Technology (IART) of TU Bergakademie Freiberg. The report shows how we turn copper scrap into high-quality copper powder for additive manufacturing and sintering — purely mechanically, without melting and without inert gas.",
           p2: "Alongside Eric Trebeck and Julius Eik Grimmenstein from our founding team, Karina Sopp, Vice-Rector for Sustainability and Entrepreneurship at TU Bergakademie Freiberg, also speaks in the report. For us it marks a milestone on the way from research to our own company: from December 2026 we are building our pilot line within the EXIST research transfer programme, and the company is set to be founded in 2028.",
@@ -345,7 +346,7 @@ window.FLX_I18N = {
         name: "Name", company: "Company (optional)", companyRequired: "Company",
         email: "Email", message: "Message",
         grade: "Grade of interest",
-        gradeOptions: ["FCP-20", "FCP-BJ", "FCP-AM", "FCP-EBM", "FCP-Si", "FCP-PM", "Not sure yet"],
+        gradeOptions: ["MP-20", "MP-BJ", "MP-AM", "MP-EBM", "MP-Si", "MP-PM", "Not sure yet"],
         quantity: "Estimated quantity",
         submitGeneral: "Send message",
         submitQuote: "Request quote",
@@ -358,16 +359,16 @@ window.FLX_I18N = {
         errorEmail: "Enter a valid email address."
       }
     },
-    film: { play: "Watch the film", aria: "FlexCycle Solutions image film" },
+    film: { play: "Watch the film", aria: "MIONA Powders image film" },
     ph: {
-      sem: "Micrograph: FCP particles (SEM)",
+      sem: "Micrograph: MP particles (SEM)",
       teamWork: "Photo: the team at work in the lab"
     },
     legal: {
       imprint: {
-        pageTitle: "FlexCycle Solutions — Imprint",
+        pageTitle: "MIONA Powders — Imprint",
         title: "Imprint",
-        intro: "FlexCycle Solutions is a start-up project in preparation at the Institute of Mineral Processing Machines and Recycling Systems Technology (IART) of TU Bergakademie Freiberg. No company has been founded yet; until then, the person named below is the provider of this website.",
+        intro: "MIONA Powders is a start-up project in preparation at the Institute of Mineral Processing Machines and Recycling Systems Technology (IART) of TU Bergakademie Freiberg, within the EXIST research transfer project FlexCycle Solutions. No company has been founded yet; until then, the person named below is the provider of this website.",
         providerTitle: "Information pursuant to § 5 DDG (German Digital Services Act)",
         provider: "Julius Eik Grimmenstein<br>c/o TU Bergakademie Freiberg<br>Institut für Aufbereitungsmaschinen und Recyclingsystemtechnik (IART)<br>Lampadiusstraße 4<br>09599 Freiberg<br>Germany",
         contactTitle: "Contact",
@@ -377,13 +378,13 @@ window.FLX_I18N = {
         registerTitle: "Commercial register and VAT",
         register: "There is no commercial register entry and no VAT identification number yet, as no company has been founded so far.",
         creditsTitle: "Image credits",
-        credits: "View over Freiberg: TU Bergakademie Freiberg / Universitätsbibliothek. Lab photo: IART. Unless stated otherwise, all other photos, micrographs and the image film are by the FlexCycle Solutions team and IART. Video in the news post of 10 November 2026: MDR Sachsenspiegel. Trophy photo in the news post of 21 November 2026: Formnext – Mesago Messe Frankfurt GmbH / Mathias Kutt. The logos of our supporters belong to their respective owners."
+        credits: "View over Freiberg: TU Bergakademie Freiberg / Universitätsbibliothek. Lab photo: IART. Unless stated otherwise, all other photos, micrographs and the image film are by the MIONA Powders team and IART. Video in the news post of 10 November 2026: MDR Sachsenspiegel. Trophy photo in the news post of 21 November 2026: Formnext – Mesago Messe Frankfurt GmbH / Mathias Kutt. The logos of our supporters belong to their respective owners."
       },
       privacy: {
-        pageTitle: "FlexCycle Solutions — Privacy policy",
+        pageTitle: "MIONA Powders — Privacy policy",
         title: "Privacy policy",
         controllerTitle: "1. Controller",
-        controller: "Controller within the meaning of the GDPR (start-up project FlexCycle Solutions; no company has been founded yet):<br><br>Julius Eik Grimmenstein<br>c/o TU Bergakademie Freiberg<br>Institut für Aufbereitungsmaschinen und Recyclingsystemtechnik (IART)<br>Lampadiusstraße 4<br>09599 Freiberg<br>Germany<br>Email: <a href=\"mailto:info@miona-powders.com\">info@miona-powders.com</a><br>Phone: +49&nbsp;3731&nbsp;39&nbsp;3768",
+        controller: "Controller within the meaning of the GDPR (start-up project MIONA Powders; no company has been founded yet):<br><br>Julius Eik Grimmenstein<br>c/o TU Bergakademie Freiberg<br>Institut für Aufbereitungsmaschinen und Recyclingsystemtechnik (IART)<br>Lampadiusstraße 4<br>09599 Freiberg<br>Germany<br>Email: <a href=\"mailto:info@miona-powders.com\">info@miona-powders.com</a><br>Phone: +49&nbsp;3731&nbsp;39&nbsp;3768",
         overviewTitle: "2. Overview",
         overview: "This website uses no cookies, no tracking and no analytics services. Fonts, scripts, images and the video are delivered exclusively by our hosting provider; visiting the site does not transmit data to any other third parties.",
         hostingTitle: "3. Hosting",
@@ -419,9 +420,10 @@ window.FLX_I18N = {
       legal: "Rechtliches",
       imprint: "Impressum",
       privacy: "Datenschutz",
-      rights: "© 2026 FlexCycle Solutions. Alle Rechte vorbehalten.",
+      rights: "© 2026 MIONA Powders. Alle Rechte vorbehalten.",
       address: "Freiberg, Sachsen, Deutschland",
       supporters: "Supporter",
+      project: "MIONA Powders geht aus dem EXIST-Forschungstransferprojekt FlexCycle Solutions an der TU Bergakademie Freiberg hervor.",
       funding: {
         eu: "Kofinanziert von der Europäischen Union",
         saxony: "Diese Maßnahme wird mitfinanziert durch Steuermittel auf der Grundlage des vom Sächsischen Landtag beschlossenen Haushaltes.",
@@ -433,7 +435,7 @@ window.FLX_I18N = {
       eyebrow: "Deep-Tech · recyceltes Kupferpulver",
       title: "Von Schrott zu Pulver. Von Abfall zu Wert.",
       titleHtml: "Von Schrott zu Pulver.<br>Von Abfall zu Wert.",
-      lede: "FlexCycle Solutions macht aus dünnwandigen Kupferreststoffen Hochleistungspulver. Unser patentiertes Verfahren ist rein mechanisch — ohne Schmelzen, ohne Inertgas — und sortiert das Pulver in sechs Korngrößen-Klassen.",
+      lede: "MIONA Powders macht aus dünnwandigen Kupferreststoffen Hochleistungspulver. Unser patentiertes Verfahren ist rein mechanisch — ohne Schmelzen, ohne Inertgas — und sortiert das Pulver in sechs Korngrößen-Klassen.",
       spectrumLabel: "Korngrößen-Spektrum",
       spectrumCta: "Alle sechs Klassen ansehen →",
       stats: [
@@ -445,7 +447,7 @@ window.FLX_I18N = {
       process: {
         eyebrow: "Der Prozess",
         title: "Mechanische Umwandlung statt Schmelzzerstäubung.",
-        lede: "Herkömmliches Kupferpulver entsteht durch Aufschmelzen von Primär- oder Sekundärkupfer mit anschließender Verdüsung durch Gas oder Wasser — ein energieintensiver Weg. FlexCycle nimmt dünnwandige metallische Rückstände, die der Zielform bereits nahekommen, und verarbeitet sie mechanisch zu Pulver."
+        lede: "Herkömmliches Kupferpulver entsteht durch Aufschmelzen von Primär- oder Sekundärkupfer mit anschließender Verdüsung durch Gas oder Wasser — ein energieintensiver Weg. MIONA nimmt dünnwandige metallische Rückstände, die der Zielform bereits nahekommen, und verarbeitet sie mechanisch zu Pulver."
       },
       compare: {
         conventional: {
@@ -458,7 +460,7 @@ window.FLX_I18N = {
           ]
         },
         flexycle: {
-          title: "FlexCycle Process",
+          title: "MIONA Process",
           items: [
             "Beginnt bei dünnwandigen Kupferreststoffen",
             "Kein Schmelzen — mechanische Zerkleinerung und Klassierung unter 100 °C",
@@ -468,9 +470,9 @@ window.FLX_I18N = {
         }
       },
       applications: {
-        title: "Wo FlexCycle-Pulver zum Einsatz kommt",
+        title: "Wo MIONA-Pulver zum Einsatz kommt",
         items: [
-          { title: "Additive Fertigung", desc: "FCP-AM absorbiert etwa doppelt so viel Laserlicht bei 1070 nm wie gasverdüstes Pulver — für LPBF und DED auf gängigen Infrarot-Anlagen." },
+          { title: "Additive Fertigung", desc: "MP-AM absorbiert etwa doppelt so viel Laserlicht bei 1070 nm wie gasverdüstes Pulver — für LPBF und DED auf gängigen Infrarot-Anlagen." },
           { title: "Pressen & Sintern", desc: "Raue Partikel verklammern sich zu hoher Grünfestigkeit, von Gleitlagern bis zu Strukturbauteilen." },
           { title: "Kaltgas­spritzen", desc: "Kupferbeschichtungen, etwa auf Aluminium-Stromschienen für die E-Mobilität. Eine raue Partikeloberfläche kann die Haftung verbessern." },
           { title: "Leistungs­elektronik", desc: "Feine Fraktionen als Ausgangsmaterial für kupferbasierte Sinterpasten, in Entwicklung mit Anwendern." }
@@ -497,7 +499,7 @@ window.FLX_I18N = {
         values: ["~650", "2.000–2.500", "~4.000", "9.000–166.000", "~25.000"],
         ticks: ["0", "5.000", "10.000", "15.000", "20.000", "25.000"],
         rows: [
-          "FlexCycle, mechanisches Verfahren",
+          "MIONA, mechanisches Verfahren",
           "Wasserverdüsung",
           "Elektrolytisch hergestelltes Pulver",
           "Gasverdüsung (Spanne laut Literatur)",
@@ -510,7 +512,7 @@ window.FLX_I18N = {
     products: {
       eyebrow: "Produktpalette",
       title: "Sechs Klassen, ein Spektrum.",
-      lede: "Jede FCP-Klasse hat eine feste Position im Korngrößen-Spektrum unten — von ultrafeinem Sinterpulver bis zu breitem Press-Sinter-Granulat. Mehrere Klassen überschneiden sich im Korngrößenbereich, daher hat jede ihre eigene Zeile. Klasse anklicken, um zum Datenblatt zu springen.",
+      lede: "Jede MP-Klasse hat eine feste Position im Korngrößen-Spektrum unten — von ultrafeinem Sinterpulver bis zu breitem Press-Sinter-Granulat. Mehrere Klassen überschneiden sich im Korngrößenbereich, daher hat jede ihre eigene Zeile. Klasse anklicken, um zum Datenblatt zu springen.",
       spectrumHint: "Klasse anklicken für das vollständige Datenblatt",
       customFraction: "Sie benötigen eine andere Fraktion? Auf Anfrage klassieren wir auch individuelle Korngrößenfraktionen.",
       specLabels: {
@@ -531,10 +533,10 @@ window.FLX_I18N = {
       },
       applicationsLabel: "Anwendungen",
       fcp20: {
-        photoAlt: "Mikroskopaufnahme von FCP-20-Partikeln",
+        photoAlt: "Mikroskopaufnahme von MP-20-Partikeln",
         eyebrow: "Sintern &amp; Elektronik · ultrafein",
         tagline: "Ultrafeines Pulver für sinteraktive Elektronik.",
-        desc: "FCP-20 wird unterhalb von 20 µm klassiert und erreicht dadurch eine hohe spezifische Oberfläche — das ergibt hohe Sinteraktivität für leitfähige Pasten, Kontakte und feine Sinterstrukturen.",
+        desc: "MP-20 wird unterhalb von 20 µm klassiert und erreicht dadurch eine hohe spezifische Oberfläche — das ergibt hohe Sinteraktivität für leitfähige Pasten, Kontakte und feine Sinterstrukturen.",
         specs: {
           particleSize: "&lt;20 µm",
           sphericity: "&gt;0,9",
@@ -546,10 +548,10 @@ window.FLX_I18N = {
         applications: "Elektronik, gesinterte Kontakte, leitfähige Pasten"
       },
       fcpbj: {
-        photoAlt: "Mikroskopaufnahme von FCP-BJ-Partikeln",
+        photoAlt: "Mikroskopaufnahme von MP-BJ-Partikeln",
         eyebrow: "Additive Fertigung · Binder Jetting",
         tagline: "Feines sphärisches Pulver für Binder Jetting.",
-        desc: "Für gleichmäßiges Recoating und hohe Gründichte beim Binder-Jetting-Druck klassiert, unterstützt FCP-BJ feine Detailauflösung vor dem abschließenden Sinterschritt zur vollen Dichte.",
+        desc: "Für gleichmäßiges Recoating und hohe Gründichte beim Binder-Jetting-Druck klassiert, unterstützt MP-BJ feine Detailauflösung vor dem abschließenden Sinterschritt zur vollen Dichte.",
         specs: {
           particleSize: "20–45 µm",
           sphericity: "&gt;0,9",
@@ -561,10 +563,10 @@ window.FLX_I18N = {
         applications: "Binder Jetting, komplexe Geometrien, Serien-AM-Produktion"
       },
       fcpam: {
-        photoAlt: "Mikroskopaufnahme von FCP-AM-Partikeln",
+        photoAlt: "Mikroskopaufnahme von MP-AM-Partikeln",
         eyebrow: "Additive Fertigung · LPBF/DED",
         tagline: "Sphärisches Pulver für die Laserverarbeitung.",
-        desc: "Verkugelt und rieselfähig ist FCP-AM auf Laser Powder Bed Fusion und Directed Energy Deposition abgestimmt. Seine raue Oberfläche absorbiert etwa doppelt so viel Laserlicht bei 1070 nm wie gasverdüstes Pulver und erweitert so das Prozessfenster auf gängigen Infrarot-Anlagen.",
+        desc: "Verkugelt und rieselfähig ist MP-AM auf Laser Powder Bed Fusion und Directed Energy Deposition abgestimmt. Seine raue Oberfläche absorbiert etwa doppelt so viel Laserlicht bei 1070 nm wie gasverdüstes Pulver und erweitert so das Prozessfenster auf gängigen Infrarot-Anlagen.",
         specs: {
           particleSize: "20–63 µm",
           sphericity: "&gt;0,9",
@@ -579,10 +581,10 @@ window.FLX_I18N = {
         applications: "LPBF von Reinkupfer-Bauteilen, DED, hochleitfähige Komponenten"
       },
       fcpebm: {
-        photoAlt: "Mikroskopaufnahme von FCP-EBM-Partikeln",
+        photoAlt: "Mikroskopaufnahme von MP-EBM-Partikeln",
         eyebrow: "Additive Fertigung · Electron Beam Melting",
         tagline: "Gröberes sphärisches Pulver für die Elektronenstrahlverarbeitung.",
-        desc: "Abgestimmt auf den größeren Strahlfleck und die Vakuumumgebung des Elektronenstrahlschmelzens (EBM), verbindet FCP-EBM gute Fließfähigkeit mit reduziertem Feinanteil für eine stabile Pulverbett-Verteilung.",
+        desc: "Abgestimmt auf den größeren Strahlfleck und die Vakuumumgebung des Elektronenstrahlschmelzens (EBM), verbindet MP-EBM gute Fließfähigkeit mit reduziertem Feinanteil für eine stabile Pulverbett-Verteilung.",
         specs: {
           particleSize: "63–100 µm",
           sphericity: "&gt;0,9",
@@ -593,10 +595,10 @@ window.FLX_I18N = {
         applications: "EBM von Kupferbauteilen, hochleitfähige Komponenten"
       },
       fcpsi: {
-        photoAlt: "Mikroskopaufnahme von FCP-Si-Partikeln",
+        photoAlt: "Mikroskopaufnahme von MP-Si-Partikeln",
         eyebrow: "Sintern · SPS &amp; drucklos",
         tagline: "Entwickelt für Spark-Plasma- und drucklose Sinterung.",
-        desc: "FCP-Si ist auf die direkte Verdichtung mittels Spark-Plasma-Sintern (SPS) oder drucklosem Sintern abgestimmt und erreicht hohe Dichten ohne separaten Pressschritt.",
+        desc: "MP-Si ist auf die direkte Verdichtung mittels Spark-Plasma-Sintern (SPS) oder drucklosem Sintern abgestimmt und erreicht hohe Dichten ohne separaten Pressschritt.",
         specs: {
           particleSize: "45–150 µm",
           sphericity: "&gt;0,9",
@@ -610,10 +612,10 @@ window.FLX_I18N = {
         applications: "SPS-verdichtete Bauteile, drucklos gesinterte Komponenten, Funktionsbauteile"
       },
       fcppm: {
-        photoAlt: "Mikroskopaufnahme von FCP-PM-Partikeln",
+        photoAlt: "Mikroskopaufnahme von MP-PM-Partikeln",
         eyebrow: "Pulvermetallurgie · Pressen &amp; Sintern",
         tagline: "Raue Oberfläche für hohe Grünfestigkeit.",
-        desc: "Die rauen Partikeloberflächen von FCP-PM verklammern sich unter Druck und ergeben feste Grünlinge für klassische Press-Sinter-Verfahren — in ersten Versuchen 90 % der Grünfestigkeit von wasserverdüstem Pulver. Die breiteste der sechs Klassen, für allgemeine pulvermetallurgische Anwendungen ohne engen prozessspezifischen Schnitt.",
+        desc: "Die rauen Partikeloberflächen von MP-PM verklammern sich unter Druck und ergeben feste Grünlinge für klassische Press-Sinter-Verfahren — in ersten Versuchen 90 % der Grünfestigkeit von wasserverdüstem Pulver. Die breiteste der sechs Klassen, für allgemeine pulvermetallurgische Anwendungen ohne engen prozessspezifischen Schnitt.",
         specs: {
           particleSize: "20–150 µm",
           sphericity: "&gt;0,9",
@@ -629,8 +631,8 @@ window.FLX_I18N = {
     company: {
       eyebrow: "Unternehmen",
       title: "Achthundertfünfzig Jahre Bergbau, ein neuer Materialkreislauf.",
-      lede: "FlexCycle Solutions wurde aus der TU Bergakademie Freiberg ausgegründet — der ältesten Bergakademie der Welt — in der Stadt, die die europäische Metallurgie seit über acht Jahrhunderten prägt.",
-      story: "In Freiberg wird seit dem 12. Jahrhundert Metall gewonnen und verarbeitet. FlexCycle setzt diese Tradition mit einer anderen Ressource fort: nicht Erz aus dem Boden, sondern dünnwandige Kupferreststoffe aus der industriellen Fertigung. Unser Team hat das Verfahren am Institut für Aufbereitungsmaschinen und Recyclingsystemtechnik (IART) der TU Bergakademie Freiberg entwickelt. Dieser mechanische Weg überführt die Reststoffe direkt in Pulver und überspringt den Schmelzschritt, auf den die konventionelle Pulverherstellung angewiesen ist.",
+      lede: "MIONA Powders wurde aus der TU Bergakademie Freiberg ausgegründet — der ältesten Bergakademie der Welt — in der Stadt, die die europäische Metallurgie seit über acht Jahrhunderten prägt.",
+      story: "In Freiberg wird seit dem 12. Jahrhundert Metall gewonnen und verarbeitet. MIONA setzt diese Tradition mit einer anderen Ressource fort: nicht Erz aus dem Boden, sondern dünnwandige Kupferreststoffe aus der industriellen Fertigung. Unser Team hat das Verfahren am Institut für Aufbereitungsmaschinen und Recyclingsystemtechnik (IART) der TU Bergakademie Freiberg entwickelt. Dieser mechanische Weg überführt die Reststoffe direkt in Pulver und überspringt den Schmelzschritt, auf den die konventionelle Pulverherstellung angewiesen ist.",
       valuesTitle: "Woran wir uns halten",
       values: [
         { title: "Mechanisch, nicht geschmolzen", desc: "Jeder Prozessschritt vermeidet das erneute Schmelzen des Metalls und senkt den Energiebedarf an der Quelle." },
@@ -638,7 +640,7 @@ window.FLX_I18N = {
         { title: "Definierte Klassen statt Einheitspulver", desc: "Sechs definierte Klassen bedeuten: Kunden bestellen nach Korngröße und Morphologie — kein Einheitspulver für alles." }
       ],
       teamTitle: "Führungsteam",
-      teamPhotoAlt: "Das Team von FlexCycle Solutions in Freiberg",
+      teamPhotoAlt: "Das Team von MIONA Powders in Freiberg",
       lab: { label: "Unser Labor am IART", credit: "Foto: IART", alt: "Versuchsanlage im Labor des IART" },
       freiberg: { label: "Freiberg, Sachsen", credit: "Foto: TU Bergakademie Freiberg / Universitätsbibliothek", alt: "Blick über Freiberg, Sachsen" },
       roles: {
@@ -658,7 +660,7 @@ window.FLX_I18N = {
           { title: "Patentanmeldungen", desc: "Deutsche Anmeldung DE 10 2023 115 631 im Juni 2023, gefolgt von der europäischen Anmeldung EP 4 480 604 im Juni 2024." },
           { title: "LiCARE", desc: "Ein von der Deutschen Bundesstiftung Umwelt (DBU) gefördertes Projekt, das die Arbeiten auf Beschichtungsanwendungen und weitere Stoffströme ausweitet." },
           { title: "Validierungsförderung &amp; Pilotanlage", desc: "Gefördert von der Sächsischen Aufbaubank und der EU prüfen wir die technische und wirtschaftliche Tragfähigkeit einer Ausgründung. Parallel entsteht auf dem Kreislaufwirtschafts-Campus CircEcon in der Lausitz eine Pilotanlage im semiindustriellen Maßstab." },
-          { title: "EXIST-Forschungstransfer", desc: "Gefördert im EXIST-Programm: Hochskalierung des Verfahrens zur Pilotlinie, standardisierte Pulverchargen, Tests mit Pilotanwendern und Vorbereitung der Ausgründung." },
+          { title: "EXIST-Forschungstransfer", desc: "Gefördert im EXIST-Programm als Forschungstransferprojekt FlexCycle Solutions: Hochskalierung des Verfahrens zur Pilotlinie, standardisierte Pulverchargen, Tests mit Pilotanwendern und Vorbereitung der Ausgründung." },
           { title: "Gründung", desc: "Geplante Gründung als GmbH in Chemnitz, nahe dem Technologie-Campus der TU Chemnitz und 40 km von Freiberg entfernt." }
         ]
       },
@@ -675,21 +677,21 @@ window.FLX_I18N = {
       }
     },
     news: {
-      pageTitle: "FlexCycle Solutions — Neuigkeiten",
+      pageTitle: "MIONA Powders — Neuigkeiten",
       eyebrow: "Neuigkeiten",
-      title: "Was bei FlexCycle Solutions passiert",
+      title: "Was bei MIONA Powders passiert",
       lede: "Presse, Meilensteine und Neuigkeiten aus unserem Team.",
       posts: {
         formnext: {
           date: "21. November 2026",
           category: "Pressemitteilung",
-          title: "FlexCycle Solutions gewinnt den formnext Sustainability Award 2026",
-          awardAlt: "Das Team von FlexCycle Solutions auf der Bühne der Formnext mit der Trophäe des Sustainability Award und einem Scheck über 4.000 Euro",
+          title: "MIONA Powders gewinnt den formnext Sustainability Award 2026",
+          awardAlt: "Das Team von MIONA Powders auf der Bühne der Formnext mit der Trophäe des Sustainability Award und einem Scheck über 4.000 Euro",
           awardCaption: "Preisverleihung auf der Formnext 2026, Frankfurt am Main",
           trophiesAlt: "Die sechs Trophäen der formnext Awards 2026: Design, Sustainability, Rookie, Ambassador, Revolution und Start-up",
           trophiesCaption: "Die formnext Awards 2026 — nominiert waren wir für Rookie und Sustainability",
           trophiesCredit: "Foto: Formnext – Mesago Messe Frankfurt GmbH / Mathias Kutt",
-          p1: "Vom 17. bis 20. November 2026 war unser Team die gesamte Woche auf der Formnext in Frankfurt am Main, der Weltleitmesse für die additive Fertigung. Dort waren wir für zwei der formnext Awards nominiert, den Rookie Award und den Sustainability Award. Den Sustainability Award konnten wir gewinnen, verbunden mit einem Preisgeld von 4.000 €.",
+          p1: "Vom 17. bis 20. November 2026 war unser Team die gesamte Woche auf der Formnext in Frankfurt am Main, der Weltleitmesse für die additive Fertigung. Dort waren wir für zwei der formnext Awards nominiert, den Rookie Award und den Sustainability Award. Den Sustainability Award konnten wir gewinnen, verbunden mit einem Preisgeld von 4.000 €. Damals traten wir noch unter unserem Projektnamen FlexCycle Solutions an.",
           p2: "Die Auszeichnung bestätigt unseren Ansatz: Wir stellen Kupferpulver für die additive Fertigung und das Sintern aus dünnwandigen Kupferreststoffen her — rein mechanisch, ohne Schmelzen und ohne Inertgas. Dass dieser Weg auf der wichtigsten Bühne der Branche gewürdigt wird, freut uns sehr und gibt uns Rückenwind für die nächsten Schritte.",
           p3: "Für uns und das zukünftige Start-up ist die Formnext eine der wichtigsten Messen überhaupt. In vier Tagen konnten wir extrem viele gute Gespräche führen und wichtige Informationen sammeln. Wir haben wertvolle Kontakte zu Anlagenherstellern und potenziellen Kunden geknüpft, neue Trends in der additiven Fertigung ergründet und die eine oder andere Idee direkt für unsere Geschäftsentwicklung mitgenommen.",
           p4: "Unterm Strich sind wir mit deutlich mehr Arbeit heimgefahren als hin — und das ist auch gut so. Das Preisgeld und vor allem die vielen neuen Kontakte nehmen wir direkt mit in die nächste Phase: Ab Dezember 2026 bauen wir im Rahmen des EXIST-Forschungstransfers unsere Pilotlinie auf.",
@@ -700,7 +702,7 @@ window.FLX_I18N = {
           category: "Presse",
           title: "MDR Sachsenspiegel berichtet über unsere Ausgründung aus der TU Bergakademie Freiberg",
           play: "Beitrag ansehen",
-          videoAria: "Beitrag des MDR Sachsenspiegel über FlexCycle Solutions",
+          videoAria: "Beitrag des MDR Sachsenspiegel über MIONA Powders",
           credit: "Video: MDR Sachsenspiegel · Bericht: Monika Di Carlo",
           p1: "Der MDR hat uns für den Sachsenspiegel am Institut für Aufbereitungsmaschinen und Recyclingsystemtechnik (IART) der TU Bergakademie Freiberg besucht. Der Beitrag zeigt, wie wir aus Kupferschrott hochwertiges Kupferpulver für die additive Fertigung und das Sintern herstellen — rein mechanisch, ohne Schmelzen und ohne Inertgas.",
           p2: "Neben Eric Trebeck und Julius Eik Grimmenstein aus unserem Gründungsteam kommt auch Karina Sopp zu Wort, Prorektorin für Nachhaltigkeit und Entrepreneurship der TU Bergakademie Freiberg. Für uns ist der Beitrag ein Meilenstein auf dem Weg von der Forschung zum eigenen Unternehmen: Ab Dezember 2026 bauen wir im Rahmen des EXIST-Forschungstransfers unsere Pilotlinie auf, die Gründung der GmbH ist für 2028 geplant.",
@@ -741,7 +743,7 @@ window.FLX_I18N = {
         name: "Name", company: "Unternehmen (optional)", companyRequired: "Unternehmen",
         email: "E-Mail", message: "Nachricht",
         grade: "Interessante Klasse",
-        gradeOptions: ["FCP-20", "FCP-BJ", "FCP-AM", "FCP-EBM", "FCP-Si", "FCP-PM", "Noch unklar"],
+        gradeOptions: ["MP-20", "MP-BJ", "MP-AM", "MP-EBM", "MP-Si", "MP-PM", "Noch unklar"],
         quantity: "Geschätzte Menge",
         submitGeneral: "Nachricht senden",
         submitQuote: "Angebot anfragen",
@@ -754,16 +756,16 @@ window.FLX_I18N = {
         errorEmail: "Bitte eine gültige E-Mail-Adresse angeben."
       }
     },
-    film: { play: "Imagefilm ansehen", aria: "Imagefilm von FlexCycle Solutions" },
+    film: { play: "Imagefilm ansehen", aria: "Imagefilm von MIONA Powders" },
     ph: {
-      sem: "Mikroskopaufnahme: FCP-Partikel (REM)",
+      sem: "Mikroskopaufnahme: MP-Partikel (REM)",
       teamWork: "Foto: das Team bei der Arbeit im Labor"
     },
     legal: {
       imprint: {
-        pageTitle: "FlexCycle Solutions — Impressum",
+        pageTitle: "MIONA Powders — Impressum",
         title: "Impressum",
-        intro: "FlexCycle Solutions ist ein Gründungsvorhaben in Vorbereitung am Institut für Aufbereitungsmaschinen und Recyclingsystemtechnik (IART) der TU Bergakademie Freiberg. Eine Gesellschaft ist noch nicht gegründet; bis dahin ist die nachstehend genannte Person Anbieter dieser Website.",
+        intro: "MIONA Powders ist ein Gründungsvorhaben in Vorbereitung am Institut für Aufbereitungsmaschinen und Recyclingsystemtechnik (IART) der TU Bergakademie Freiberg im Rahmen des EXIST-Forschungstransferprojekts FlexCycle Solutions. Eine Gesellschaft ist noch nicht gegründet; bis dahin ist die nachstehend genannte Person Anbieter dieser Website.",
         providerTitle: "Angaben gemäß § 5 DDG",
         provider: "Julius Eik Grimmenstein<br>c/o TU Bergakademie Freiberg<br>Institut für Aufbereitungsmaschinen und Recyclingsystemtechnik (IART)<br>Lampadiusstraße 4<br>09599 Freiberg<br>Deutschland",
         contactTitle: "Kontakt",
@@ -773,13 +775,13 @@ window.FLX_I18N = {
         registerTitle: "Handelsregister und Umsatzsteuer",
         register: "Ein Eintrag im Handelsregister und eine Umsatzsteuer-Identifikationsnummer bestehen noch nicht, da bisher keine Gesellschaft gegründet ist.",
         creditsTitle: "Bildnachweise",
-        credits: "Blick über Freiberg: TU Bergakademie Freiberg / Universitätsbibliothek. Laborfoto: IART. Sofern nicht anders angegeben, stammen alle weiteren Fotos, Mikroskopaufnahmen und der Imagefilm vom Team von FlexCycle Solutions und vom IART. Video im Beitrag vom 10. November 2026: MDR Sachsenspiegel. Trophäenfoto im Beitrag vom 21. November 2026: Formnext – Mesago Messe Frankfurt GmbH / Mathias Kutt. Die Logos unserer Unterstützer sind Eigentum der jeweiligen Inhaber."
+        credits: "Blick über Freiberg: TU Bergakademie Freiberg / Universitätsbibliothek. Laborfoto: IART. Sofern nicht anders angegeben, stammen alle weiteren Fotos, Mikroskopaufnahmen und der Imagefilm vom Team von MIONA Powders und vom IART. Video im Beitrag vom 10. November 2026: MDR Sachsenspiegel. Trophäenfoto im Beitrag vom 21. November 2026: Formnext – Mesago Messe Frankfurt GmbH / Mathias Kutt. Die Logos unserer Unterstützer sind Eigentum der jeweiligen Inhaber."
       },
       privacy: {
-        pageTitle: "FlexCycle Solutions — Datenschutzerklärung",
+        pageTitle: "MIONA Powders — Datenschutzerklärung",
         title: "Datenschutzerklärung",
         controllerTitle: "1. Verantwortlicher",
-        controller: "Verantwortlicher im Sinne der DSGVO (Gründungsvorhaben FlexCycle Solutions; eine Gesellschaft ist noch nicht gegründet):<br><br>Julius Eik Grimmenstein<br>c/o TU Bergakademie Freiberg<br>Institut für Aufbereitungsmaschinen und Recyclingsystemtechnik (IART)<br>Lampadiusstraße 4<br>09599 Freiberg<br>Deutschland<br>E-Mail: <a href=\"mailto:info@miona-powders.com\">info@miona-powders.com</a><br>Telefon: +49&nbsp;3731&nbsp;39&nbsp;3768",
+        controller: "Verantwortlicher im Sinne der DSGVO (Gründungsvorhaben MIONA Powders; eine Gesellschaft ist noch nicht gegründet):<br><br>Julius Eik Grimmenstein<br>c/o TU Bergakademie Freiberg<br>Institut für Aufbereitungsmaschinen und Recyclingsystemtechnik (IART)<br>Lampadiusstraße 4<br>09599 Freiberg<br>Deutschland<br>E-Mail: <a href=\"mailto:info@miona-powders.com\">info@miona-powders.com</a><br>Telefon: +49&nbsp;3731&nbsp;39&nbsp;3768",
         overviewTitle: "2. Überblick",
         overview: "Diese Website verwendet keine Cookies, kein Tracking und keine Analysedienste. Schriften, Skripte, Bilder und das Video werden ausschließlich von unserem Hosting-Anbieter ausgeliefert; beim Besuch der Website werden keine Daten an weitere Dritte übermittelt.",
         hostingTitle: "3. Hosting",

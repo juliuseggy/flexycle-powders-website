@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FlexCycle Solutions — Components
+   MIONA Powders — Components
    ========================================================================== */
 
 /* ---------------------------------------------------------------------- */
@@ -359,7 +359,7 @@
 .spectrum__scale-spacer--value { flex: 0 0 72px; }
 .spectrum__scale-track { position: relative; flex: 1; height: 100%; }
 
-/* Six grades now overlap heavily on the µm axis (e.g. FCP-PM spans nearly
+/* Six grades now overlap heavily on the µm axis (e.g. MP-PM spans nearly
    the whole range) — a single shared track could no longer show them as
    non-overlapping bands, so each grade gets its own row/track instead,
    all aligned to the one scale above. */
@@ -537,7 +537,7 @@
 }
 .compare__col > * { position: relative; z-index: 1; }
 
-/* "Grain & Patina": conventional stays copper, FlexCycle Process shifts to the teal patina end. */
+/* "Grain & Patina": conventional stays copper, MIONA Process shifts to the teal patina end. */
 .compare__col--flexycle {
   border-color: var(--teal-800);
   background: rgba(22, 95, 99, 0.08);
@@ -1133,7 +1133,7 @@
   padding-block: var(--space-8) var(--space-6);
 }
 .site-footer a { color: var(--paper); text-decoration: none; }
-.site-footer .logo__img { height: 72px; }
+.site-footer .logo__img { height: 60px; }
 .site-footer a:hover { color: var(--orange-300); }
 .site-footer__grid {
   display: grid;
@@ -1151,6 +1151,13 @@
   margin-bottom: var(--space-4);
 }
 .site-footer__grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); font-size: var(--fs-200); }
+.site-footer__project {
+  margin: var(--space-5) auto var(--space-6);
+  max-width: 80ch;
+  text-align: center;
+  font-size: var(--fs-100);
+  color: var(--text-soft);
+}
 .site-footer__bottom {
   border-top: 1px solid var(--border-soft);
   padding-top: var(--space-5);
@@ -1243,7 +1250,7 @@
 /* ---------------------------------------------------------------------- */
 /* Content sections from the EXIST application: energy chart (home),      */
 /* milestones timeline and research network (company).                   */
-/* Melt routes stay copper, FlexCycle shifts to patina, as in .compare.    */
+/* Melt routes stay copper, MIONA shifts to patina, as in .compare.    */
 /* ---------------------------------------------------------------------- */
 /* Shared small type for chart captions and source notes. */
 .energy__caption {

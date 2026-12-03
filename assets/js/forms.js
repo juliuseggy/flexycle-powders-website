@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FlexCycle Solutions — Forms
+   MIONA Powders — Forms
    Contact and quote forms (data-direct) are sent straight to Web3Forms
    (web3forms.com), which forwards each submission to us by email. The
    success message only shows once Web3Forms confirms receipt.
@@ -97,7 +97,7 @@
       var payload = new FormData();
       payload.append('access_key', WEB3FORMS_KEY);
       payload.append('subject', form.getAttribute('data-subject') || document.title);
-      payload.append('from_name', 'FlexCycle Solutions website');
+      payload.append('from_name', 'MIONA Powders website');
       form.querySelectorAll('input, textarea, select').forEach(function (field) {
         if (!field.name || field.name === 'botcheck') return;
         var value = (field.value || '').trim();
