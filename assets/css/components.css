@@ -1123,6 +1123,36 @@
 .form__status--mailto { background: rgba(94, 162, 152, 0.18); color: var(--paper); }
 .form__status--error { background: rgba(199, 111, 61, 0.18); color: var(--paper); }
 .form__row input[type="file"] { padding: var(--space-2) var(--space-3); font-size: var(--fs-200); }
+/* Multi-select grades: checkbox chips. The real checkbox stays in the
+   accessibility tree (visually hidden) and drives the chip's state. */
+.form__choices { border: 0; padding: 0; margin: 0; min-width: 0; }
+.form__choices legend {
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-100);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--text-soft);
+}
+.form__choices .form__hint { margin: 0; }
+.choice-group { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+/* .choice is a <label> inside .form__row: undo the uppercase field-label style. */
+.form__row label.choice { position: relative; cursor: pointer; text-transform: none; letter-spacing: normal; }
+.choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.choice span {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: var(--fs-200);
+  color: var(--text);
+  transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.choice:hover span { border-color: var(--structure); }
+.choice input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.choice input:focus-visible + span { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+.form__choices.has-error .choice span { border-color: var(--copper-hover); }
 
 /* ---------------------------------------------------------------------- */
 /* Footer                                                                   */
@@ -1141,6 +1171,55 @@
   margin-bottom: var(--space-7);
 }
 @media (min-width: 768px) { .site-footer__grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+/* Newsletter: its own full-width row on tablets, a fourth column on wide
+   screens. Hidden (attribute) until forms.js finds its HubSpot form GUID. */
+.site-footer__newsletter[hidden] { display: none; }
+@media (min-width: 768px) { .site-footer__newsletter { grid-column: 1 / -1; max-width: 32rem; } }
+@media (min-width: 1100px) {
+  .site-footer__grid:has(.site-footer__newsletter:not([hidden])) { grid-template-columns: 1.3fr 0.8fr 0.8fr 1.5fr; }
+  .site-footer__newsletter { grid-column: auto; }
+}
+.site-footer__newsletter-text { font-size: var(--fs-200); margin: 0 0 var(--space-4); }
+.newsletter { display: grid; gap: var(--space-3); }
+.newsletter__row { display: flex; gap: var(--space-2); }
+.newsletter__row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--fs-300);
+}
+.newsletter__row input:focus { border-color: var(--accent); }
+.newsletter__row .btn { flex: none; padding-inline: var(--space-5); }
+.newsletter__consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  align-items: start;
+  font-size: var(--fs-100);
+  line-height: 1.5;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+.newsletter__consent input { margin-top: 0.2em; width: 1rem; height: 1rem; accent-color: var(--accent); }
+.site-footer .newsletter__consent a { text-decoration: underline; text-underline-offset: 2px; }
+.newsletter__error { display: none; margin: 0; font-size: var(--fs-100); color: var(--orange-300); }
+.newsletter.has-error .newsletter__error { display: block; }
+.newsletter.has-error input[type="email"]:invalid { border-color: var(--copper-hover); }
+/* "Cookie settings" is a button (it opens the banner, it goes nowhere) dressed as a footer link. */
+.site-footer__link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--paper);
+  cursor: pointer;
+  text-align: left;
+}
+.site-footer__link-button:hover { color: var(--orange-300); }
 .site-footer__grid h4 {
   color: var(--paper);
   font-size: var(--fs-200);
@@ -1517,3 +1596,49 @@ h2 + .img-ph { margin-top: var(--space-6); }
 .post__body p { color: var(--text-soft); }
 .post__body + .post__media { margin-top: var(--space-6); }
 .film--16x9 { aspect-ratio: 16 / 9; }
+
+/* ---------------------------------------------------------------------- */
+/* Analytics consent banner (consent.js)                                    */
+/* A quiet card in the corner, not a wall: the page stays usable, and both  */
+/* choices carry the same weight.                                           */
+/* ---------------------------------------------------------------------- */
+.consent {
+  position: fixed;
+  z-index: var(--z-overlay);
+  left: var(--space-4);
+  right: var(--space-4);
+  bottom: var(--space-4);
+  max-width: 27rem;
+  padding: var(--space-5);
+  background: var(--dark-800);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  display: grid;
+  gap: var(--space-3);
+}
+/* The copper→patina strip along the top edge, the site's signature line. */
+.consent::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--gradient-patina);
+}
+.consent[hidden] { display: none; }
+.consent__title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-100);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--text-soft);
+}
+.consent__text { margin: 0; font-size: var(--fs-200); line-height: 1.55; max-width: none; }
+.consent__text a { color: var(--orange-300); }
+.consent__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-top: var(--space-2); }
+.consent__actions .btn { justify-content: center; padding-inline: var(--space-4); }
+@media (min-width: 768px) { .consent { right: auto; left: var(--space-5); bottom: var(--space-5); } }

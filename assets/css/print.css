@@ -26,7 +26,7 @@
   .section-alt, .section-contrast { background: none !important; }
 
   .site-header, .site-footer, .nav__mobile, .hero, .spectrum,
-  .stats, .no-print, .btn, .lang-switch { display: none !important; }
+  .stats, .no-print, .btn, .lang-switch, .consent { display: none !important; }
 
   main > section { display: none !important; }
 

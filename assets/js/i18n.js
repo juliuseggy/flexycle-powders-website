@@ -6,6 +6,12 @@
 
 window.FLX_I18N = {
   en: {
+    consent: {
+      title: "Analytics cookies",
+      text: "With your consent we use HubSpot cookies to understand how visitors find and use this site, and to link your visits to an enquiry you send us. Without consent, nothing is tracked. You can change your choice at any time under “Cookie settings” in the footer. <a href=\"privacy.html#analytics\">Privacy policy</a>",
+      accept: "Accept",
+      decline: "Decline"
+    },
     nav: { home: "Home", products: "Products", company: "Company", news: "News", career: "Career", contact: "Contact" },
     common: {
       skip: "Skip to content",
@@ -23,6 +29,18 @@ window.FLX_I18N = {
       legal: "Legal",
       imprint: "Imprint",
       privacy: "Privacy policy",
+      cookies: "Cookie settings",
+      newsletter: {
+        title: "Newsletter",
+        text: "Occasional updates on new grades, trials and production capacity. No spam.",
+        label: "Email address",
+        placeholder: "name@company.com",
+        submit: "Subscribe",
+        consent: "I would like to receive the MIONA Powders newsletter by email. I can unsubscribe at any time. Details in the <a href=\"privacy.html#newsletter\">privacy policy</a>.",
+        error: "Please enter a valid email address and tick the box.",
+        success: "Almost done: please confirm your subscription via the link we have just emailed you.",
+        failed: "The sign-up did not go through. Please try again or email us at info@miona-powders.com."
+      },
       rights: "© 2026 MIONA Powders. All rights reserved.",
       address: "Freiberg, Saxony, Germany",
       supporters: "Supporters",
@@ -345,7 +363,9 @@ window.FLX_I18N = {
       form: {
         name: "Name", company: "Company (optional)", companyRequired: "Company",
         email: "Email", message: "Message",
-        grade: "Grade of interest",
+        grade: "Grades of interest",
+        gradeHint: "Select one or more.",
+        errorGrade: "Please choose at least one grade.",
         gradeOptions: ["MP-20", "MP-BJ", "MP-AM", "MP-EBM", "MP-Si", "MP-PM", "Not sure yet"],
         quantity: "Estimated quantity",
         submitGeneral: "Send message",
@@ -386,23 +406,33 @@ window.FLX_I18N = {
         controllerTitle: "1. Controller",
         controller: "Controller within the meaning of the GDPR (start-up project MIONA Powders; no company has been founded yet):<br><br>Julius Eik Grimmenstein<br>c/o TU Bergakademie Freiberg<br>Institut für Aufbereitungsmaschinen und Recyclingsystemtechnik (IART)<br>Lampadiusstraße 4<br>09599 Freiberg<br>Germany<br>Email: <a href=\"mailto:info@miona-powders.com\">info@miona-powders.com</a><br>Phone: +49&nbsp;3731&nbsp;39&nbsp;3768",
         overviewTitle: "2. Overview",
-        overview: "This website uses no cookies, no tracking and no analytics services. Fonts, scripts, images and the video are delivered exclusively by our hosting provider; visiting the site does not transmit data to any other third parties.",
+        overview: "Visiting this website sets no cookies and sends no data to third parties other than our hosting provider, unless you actively agree to analytics cookies (section 7). Fonts, scripts, images and the video are delivered by our hosting provider. If you use a form or subscribe to the newsletter, your details are stored in our customer relationship management system HubSpot (sections 4 and 6).",
         hostingTitle: "3. Hosting",
         hosting: "This website is provided via GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. When you visit the site, GitHub processes technically necessary data, in particular your IP address, the date and time of access, the page requested and information about your browser and operating system, in order to deliver the website and keep it secure. The legal basis is Art. 6(1)(f) GDPR; our legitimate interest lies in providing the website securely and reliably. Data may be transferred to the USA in the process; GitHub participates in the EU-U.S. Data Privacy Framework. Further information: <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\" target=\"_blank\" rel=\"noopener\">GitHub Privacy Statement</a>.",
         formsTitle: "4. Contact and quote forms",
-        forms: "If you use the contact or quote form, we process the data you enter (name, company, email address, your message and, for quote requests, grade of interest and estimated quantity) in order to answer your enquiry. The form is transmitted via Web3Forms (web3forms.com), a form service that forwards the submission to us by email and acts as our processor; its servers may be located outside the EU. The legal basis is Art. 6(1)(b) GDPR where your enquiry relates to a possible contract (e.g. a quote request), and otherwise Art. 6(1)(f) GDPR, based on our interest in answering enquiries. We delete your enquiry once it has been dealt with, unless statutory retention obligations apply.",
+        forms: "If you use the contact or quote form, we process the data you enter (name, company, email address, your message and, for quote requests, grade of interest and estimated quantity) together with the page from which you sent it, in order to answer your enquiry and manage our customer relationships. The form is transmitted to two processors: Web3Forms (web3forms.com), which forwards the submission to us by email and whose servers may be located outside the EU, and HubSpot (see section 7), where your details are stored as a contact in our CRM. If you have agreed to analytics cookies, the enquiry is linked to your earlier visits to this website. The legal basis is Art. 6(1)(b) GDPR where your enquiry relates to a possible contract (e.g. a quote request), and otherwise Art. 6(1)(f) GDPR, based on our interest in answering enquiries and maintaining business contacts. We delete your details when they are no longer needed for this purpose or when you object, unless statutory retention obligations apply.",
         emailTitle: "5. Contact by email or phone",
-        email: "If you contact us by email or phone, we process your details to handle your enquiry on the same legal bases as above.",
-        storageTitle: "6. Storage in your browser",
-        storage: "Your language choice (German or English) is stored in your browser's local storage so that the website keeps it on your next visit. This information never leaves your device. Storing it is necessary for the function you requested (§ 25(2) no. 2 TDDDG). You can delete it at any time in your browser settings.",
-        rightsTitle: "7. Your rights",
-        rights: "You have the right to access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18) and data portability (Art. 20). You may object at any time to processing based on Art. 6(1)(f) GDPR (Art. 21). To exercise these rights, please contact <a href=\"mailto:info@miona-powders.com\">info@miona-powders.com</a>. You also have the right to lodge a complaint with a data protection supervisory authority, for example the Saxon Data Protection and Transparency Commissioner (Sächsische Datenschutz- und Transparenzbeauftragte).",
-        updated: "As of October 2026"
+        email: "If you contact us by email or phone, we process your details to handle your enquiry on the same legal bases as above and may record them as a contact in HubSpot.",
+        newsletterTitle: "6. Newsletter",
+        newsletter: "If you subscribe to our newsletter, we process your email address to send it to you. Sign-up uses the double opt-in procedure: you receive an email with a confirmation link, and you are only added once you click it. We store the time of sign-up and confirmation and the consent text you agreed to, so that we can prove your consent. Newsletter dispatch is handled by HubSpot (see section 7), which also records whether newsletters are opened and which links are clicked, so we can see which topics interest our readers. The legal basis is your consent, Art. 6(1)(a) GDPR. You can withdraw it at any time via the unsubscribe link in every newsletter or by emailing us; we then delete your address from the mailing list.",
+        analyticsTitle: "7. Analytics with HubSpot (only with your consent)",
+        analytics: "We use HubSpot, a service of HubSpot Ireland Limited, One Dockland Central, Guild Street, Dublin 1, Ireland (parent company: HubSpot, Inc., USA), as our CRM, for our newsletter and, if you agree, for website analytics. Our HubSpot account is hosted in HubSpot's EU data centre; we have concluded a data processing agreement with HubSpot. Transfers to the USA cannot be ruled out; HubSpot, Inc. participates in the EU-U.S. Data Privacy Framework.<br><br>Only after you click “Accept” in the cookie banner does this website load the HubSpot tracking code. It then sets the cookies <code>__hstc</code> (visitor identification, 6 months), <code>hubspotutk</code> (links visits to form submissions, 6 months), <code>__hssc</code> (session, 30 minutes) and <code>__hssrc</code> (detects a new session, until the browser is closed), and processes your IP address (also to identify the company network you visit from), pages viewed, time of visit, referring website or campaign, and device and browser details. We use this to understand how visitors find and use our website and, if you send us an enquiry, to see which pages you viewed beforehand. The legal basis is your consent, § 25(1) TDDDG and Art. 6(1)(a) GDPR. You can withdraw it at any time with effect for the future under “Cookie settings” in the footer of every page; the HubSpot cookies are then deleted. Further information: <a href=\"https://legal.hubspot.com/privacy-policy\" target=\"_blank\" rel=\"noopener\">HubSpot Privacy Policy</a>.",
+        storageTitle: "8. Storage in your browser",
+        storage: "Your language choice (German or English) and your cookie banner choice are stored in your browser's local storage so that the website remembers them on your next visit. This information never leaves your device. Storing it is necessary for the function you requested (§ 25(2) no. 2 TDDDG). You can delete it at any time in your browser settings.",
+        rightsTitle: "9. Your rights",
+        rights: "You have the right to access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18) and data portability (Art. 20). You may object at any time to processing based on Art. 6(1)(f) GDPR (Art. 21), and you may withdraw any consent at any time with effect for the future (Art. 7(3)). To exercise these rights, please contact <a href=\"mailto:info@miona-powders.com\">info@miona-powders.com</a>. You also have the right to lodge a complaint with a data protection supervisory authority, for example the Saxon Data Protection and Transparency Commissioner (Sächsische Datenschutz- und Transparenzbeauftragte).",
+        updated: "As of November 2026"
       }
     }
   },
 
   de: {
+    consent: {
+      title: "Analyse-Cookies",
+      text: "Mit Ihrer Einwilligung setzen wir Cookies von HubSpot ein, um zu verstehen, wie Besucher diese Website finden und nutzen, und um Ihre Besuche mit einer Anfrage zu verknüpfen, die Sie uns senden. Ohne Einwilligung wird nichts erfasst. Ihre Wahl können Sie jederzeit unter „Cookie-Einstellungen“ im Footer ändern. <a href=\"privacy.html#analytics\">Datenschutzerklärung</a>",
+      accept: "Akzeptieren",
+      decline: "Ablehnen"
+    },
     nav: { home: "Start", products: "Produkte", company: "Unternehmen", news: "Neuigkeiten", career: "Karriere", contact: "Kontakt" },
     common: {
       skip: "Zum Inhalt springen",
@@ -420,6 +450,18 @@ window.FLX_I18N = {
       legal: "Rechtliches",
       imprint: "Impressum",
       privacy: "Datenschutz",
+      cookies: "Cookie-Einstellungen",
+      newsletter: {
+        title: "Newsletter",
+        text: "Gelegentliche Neuigkeiten zu neuen Pulverklassen, Versuchen und Produktionskapazität. Kein Spam.",
+        label: "E-Mail-Adresse",
+        placeholder: "name@unternehmen.de",
+        submit: "Abonnieren",
+        consent: "Ich möchte den Newsletter von MIONA Powders per E-Mail erhalten. Ich kann mich jederzeit wieder abmelden. Details in der <a href=\"privacy.html#newsletter\">Datenschutzerklärung</a>.",
+        error: "Bitte geben Sie eine gültige E-Mail-Adresse ein und setzen Sie das Häkchen.",
+        success: "Fast geschafft: Bitte bestätigen Sie Ihre Anmeldung über den Link, den wir Ihnen gerade per E-Mail geschickt haben.",
+        failed: "Die Anmeldung hat nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie an info@miona-powders.com."
+      },
       rights: "© 2026 MIONA Powders. Alle Rechte vorbehalten.",
       address: "Freiberg, Sachsen, Deutschland",
       supporters: "Supporter",
@@ -742,7 +784,9 @@ window.FLX_I18N = {
       form: {
         name: "Name", company: "Unternehmen (optional)", companyRequired: "Unternehmen",
         email: "E-Mail", message: "Nachricht",
-        grade: "Interessante Klasse",
+        grade: "Interessante Klassen",
+        gradeHint: "Eine oder mehrere auswählen.",
+        errorGrade: "Bitte mindestens eine Klasse auswählen.",
         gradeOptions: ["MP-20", "MP-BJ", "MP-AM", "MP-EBM", "MP-Si", "MP-PM", "Noch unklar"],
         quantity: "Geschätzte Menge",
         submitGeneral: "Nachricht senden",
@@ -783,18 +827,22 @@ window.FLX_I18N = {
         controllerTitle: "1. Verantwortlicher",
         controller: "Verantwortlicher im Sinne der DSGVO (Gründungsvorhaben MIONA Powders; eine Gesellschaft ist noch nicht gegründet):<br><br>Julius Eik Grimmenstein<br>c/o TU Bergakademie Freiberg<br>Institut für Aufbereitungsmaschinen und Recyclingsystemtechnik (IART)<br>Lampadiusstraße 4<br>09599 Freiberg<br>Deutschland<br>E-Mail: <a href=\"mailto:info@miona-powders.com\">info@miona-powders.com</a><br>Telefon: +49&nbsp;3731&nbsp;39&nbsp;3768",
         overviewTitle: "2. Überblick",
-        overview: "Diese Website verwendet keine Cookies, kein Tracking und keine Analysedienste. Schriften, Skripte, Bilder und das Video werden ausschließlich von unserem Hosting-Anbieter ausgeliefert; beim Besuch der Website werden keine Daten an weitere Dritte übermittelt.",
+        overview: "Beim Besuch dieser Website werden keine Cookies gesetzt und keine Daten an Dritte außer unserem Hosting-Anbieter übermittelt, es sei denn, Sie willigen aktiv in Analyse-Cookies ein (Abschnitt 7). Schriften, Skripte, Bilder und das Video liefert unser Hosting-Anbieter aus. Wenn Sie ein Formular nutzen oder den Newsletter abonnieren, werden Ihre Angaben in unserem Kundenmanagement-System HubSpot gespeichert (Abschnitte 4 und 6).",
         hostingTitle: "3. Hosting",
         hosting: "Diese Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf verarbeitet GitHub technisch notwendige Daten, insbesondere Ihre IP-Adresse, Datum und Uhrzeit des Abrufs, die aufgerufene Seite sowie Angaben zu Browser und Betriebssystem, um die Website auszuliefern und ihre Sicherheit zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in einer sicheren und zuverlässigen Bereitstellung der Website. Dabei kann eine Übermittlung in die USA erfolgen; GitHub nimmt am EU-US Data Privacy Framework teil. Weitere Informationen: <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\" target=\"_blank\" rel=\"noopener\">GitHub Privacy Statement</a>.",
         formsTitle: "4. Kontakt- und Angebotsformular",
-        forms: "Wenn Sie das Kontakt- oder Angebotsformular nutzen, verarbeiten wir die von Ihnen eingegebenen Daten (Name, Unternehmen, E-Mail-Adresse, Ihre Nachricht sowie bei Angebotsanfragen die gewünschte Klasse und die geschätzte Menge), um Ihre Anfrage zu beantworten. Das Formular wird über Web3Forms (web3forms.com) übermittelt, einen Formulardienst, der die Einsendung per E-Mail an uns weiterleitet und als unser Auftragsverarbeiter tätig ist; dessen Server können außerhalb der EU liegen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit Ihre Anfrage auf einen möglichen Vertrag gerichtet ist (z. B. eine Angebotsanfrage), im Übrigen Art. 6 Abs. 1 lit. f DSGVO auf Grundlage unseres Interesses an der Beantwortung von Anfragen. Wir löschen Ihre Anfrage, sobald sie abschließend bearbeitet ist, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.",
+        forms: "Wenn Sie das Kontakt- oder Angebotsformular nutzen, verarbeiten wir die von Ihnen eingegebenen Daten (Name, Unternehmen, E-Mail-Adresse, Ihre Nachricht sowie bei Angebotsanfragen die gewünschte Klasse und die geschätzte Menge) zusammen mit der Seite, von der Sie das Formular gesendet haben, um Ihre Anfrage zu beantworten und unsere Kundenbeziehungen zu pflegen. Das Formular wird an zwei Auftragsverarbeiter übermittelt: an Web3Forms (web3forms.com), das die Einsendung per E-Mail an uns weiterleitet und dessen Server außerhalb der EU liegen können, und an HubSpot (siehe Abschnitt 7), wo Ihre Angaben als Kontakt in unserem CRM gespeichert werden. Haben Sie in Analyse-Cookies eingewilligt, wird die Anfrage mit Ihren früheren Besuchen dieser Website verknüpft. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit Ihre Anfrage auf einen möglichen Vertrag gerichtet ist (z. B. eine Angebotsanfrage), im Übrigen Art. 6 Abs. 1 lit. f DSGVO auf Grundlage unseres Interesses an der Beantwortung von Anfragen und der Pflege von Geschäftskontakten. Wir löschen Ihre Angaben, wenn sie für diesen Zweck nicht mehr erforderlich sind oder Sie widersprechen, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.",
         emailTitle: "5. Kontakt per E-Mail oder Telefon",
-        email: "Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben zur Bearbeitung Ihrer Anfrage auf denselben Rechtsgrundlagen wie oben.",
-        storageTitle: "6. Speicherung in Ihrem Browser",
-        storage: "Ihre Sprachauswahl (Deutsch oder Englisch) wird im lokalen Speicher Ihres Browsers (localStorage) abgelegt, damit die Website sie beim nächsten Besuch beibehält. Diese Information verlässt Ihr Gerät nicht. Die Speicherung ist für die von Ihnen gewünschte Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Sie können sie jederzeit in den Einstellungen Ihres Browsers löschen.",
-        rightsTitle: "7. Ihre Rechte",
-        rights: "Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Einer Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO können Sie jederzeit widersprechen (Art. 21). Wenden Sie sich dafür an <a href=\"mailto:info@miona-powders.com\">info@miona-powders.com</a>. Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, zum Beispiel bei der Sächsischen Datenschutz- und Transparenzbeauftragten.",
-        updated: "Stand: Oktober 2026"
+        email: "Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben zur Bearbeitung Ihrer Anfrage auf denselben Rechtsgrundlagen wie oben und erfassen sie gegebenenfalls als Kontakt in HubSpot.",
+        newsletterTitle: "6. Newsletter",
+        newsletter: "Wenn Sie unseren Newsletter abonnieren, verarbeiten wir Ihre E-Mail-Adresse, um ihn Ihnen zuzusenden. Die Anmeldung erfolgt im Double-Opt-in-Verfahren: Sie erhalten eine E-Mail mit einem Bestätigungslink und werden erst aufgenommen, wenn Sie diesen anklicken. Wir speichern den Zeitpunkt von Anmeldung und Bestätigung sowie den Einwilligungstext, dem Sie zugestimmt haben, um Ihre Einwilligung nachweisen zu können. Der Versand erfolgt über HubSpot (siehe Abschnitt 7). HubSpot erfasst dabei auch, ob Newsletter geöffnet und welche Links angeklickt werden, damit wir sehen, welche Themen unsere Leser interessieren. Rechtsgrundlage ist Ihre Einwilligung, Art. 6 Abs. 1 lit. a DSGVO. Sie können sie jederzeit über den Abmeldelink in jedem Newsletter oder per E-Mail an uns widerrufen; wir löschen Ihre Adresse dann aus dem Verteiler.",
+        analyticsTitle: "7. Analyse mit HubSpot (nur mit Ihrer Einwilligung)",
+        analytics: "Wir nutzen HubSpot, einen Dienst der HubSpot Ireland Limited, One Dockland Central, Guild Street, Dublin 1, Irland (Muttergesellschaft: HubSpot, Inc., USA), als CRM, für unseren Newsletter und, wenn Sie einwilligen, zur Analyse der Website. Unser HubSpot-Konto wird im EU-Rechenzentrum von HubSpot betrieben; mit HubSpot haben wir einen Vertrag zur Auftragsverarbeitung geschlossen. Eine Übermittlung in die USA ist nicht ausgeschlossen; die HubSpot, Inc. nimmt am EU-US Data Privacy Framework teil.<br><br>Erst wenn Sie im Cookie-Banner auf „Akzeptieren“ klicken, lädt diese Website den Tracking-Code von HubSpot. Er setzt dann die Cookies <code>__hstc</code> (Wiedererkennung, 6 Monate), <code>hubspotutk</code> (Verknüpfung von Besuchen mit Formulareinsendungen, 6 Monate), <code>__hssc</code> (Sitzung, 30 Minuten) und <code>__hssrc</code> (Erkennung einer neuen Sitzung, bis zum Schließen des Browsers) und verarbeitet Ihre IP-Adresse (auch, um das Unternehmensnetz zu erkennen, aus dem Sie uns besuchen), die aufgerufenen Seiten, den Zeitpunkt des Besuchs, die verweisende Website oder Kampagne sowie Angaben zu Gerät und Browser. Damit verstehen wir, wie Besucher unsere Website finden und nutzen, und sehen bei einer Anfrage, welche Seiten Sie vorher angesehen haben. Rechtsgrundlage ist Ihre Einwilligung, § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO. Sie können sie jederzeit mit Wirkung für die Zukunft unter „Cookie-Einstellungen“ im Footer jeder Seite widerrufen; die HubSpot-Cookies werden dann gelöscht. Weitere Informationen: <a href=\"https://legal.hubspot.com/de/privacy-policy\" target=\"_blank\" rel=\"noopener\">Datenschutzerklärung von HubSpot</a>.",
+        storageTitle: "8. Speicherung in Ihrem Browser",
+        storage: "Ihre Sprachauswahl (Deutsch oder Englisch) und Ihre Wahl im Cookie-Banner werden im lokalen Speicher Ihres Browsers (localStorage) abgelegt, damit die Website sie beim nächsten Besuch beibehält. Diese Informationen verlassen Ihr Gerät nicht. Die Speicherung ist für die von Ihnen gewünschte Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Sie können sie jederzeit in den Einstellungen Ihres Browsers löschen.",
+        rightsTitle: "9. Ihre Rechte",
+        rights: "Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Einer Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO können Sie jederzeit widersprechen (Art. 21), und erteilte Einwilligungen können Sie jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3). Wenden Sie sich dafür an <a href=\"mailto:info@miona-powders.com\">info@miona-powders.com</a>. Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, zum Beispiel bei der Sächsischen Datenschutz- und Transparenzbeauftragten.",
+        updated: "Stand: November 2026"
       }
     }
   }

@@ -10,11 +10,11 @@
 <link rel="icon" href="assets/img/favicon.svg?v=2026120302" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon.png?v=2026120302" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2026120302">
-<link rel="stylesheet" href="assets/css/fonts.css?v=2026120301">
-<link rel="stylesheet" href="assets/css/tokens.css?v=2026120301">
-<link rel="stylesheet" href="assets/css/base.css?v=2026120301">
-<link rel="stylesheet" href="assets/css/components.css?v=2026120301">
-<link rel="stylesheet" href="assets/css/print.css?v=2026120301">
+<link rel="stylesheet" href="assets/css/fonts.css?v=2026122201">
+<link rel="stylesheet" href="assets/css/tokens.css?v=2026122201">
+<link rel="stylesheet" href="assets/css/base.css?v=2026122201">
+<link rel="stylesheet" href="assets/css/components.css?v=2026122201">
+<link rel="stylesheet" href="assets/css/print.css?v=2026122201">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
@@ -170,7 +170,27 @@
           <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
           <li><a href="imprint.html" data-i18n="footer.imprint">Imprint</a></li>
           <li><a href="privacy.html" data-i18n="footer.privacy">Privacy policy</a></li>
+          <li><button type="button" class="site-footer__link-button" data-consent-open data-i18n="footer.cookies">Cookie settings</button></li>
         </ul>
+      </div>
+      <div class="site-footer__newsletter" data-newsletter hidden>
+        <h4 data-i18n="footer.newsletter.title">Newsletter</h4>
+        <p class="site-footer__newsletter-text" data-i18n="footer.newsletter.text">Occasional updates on new grades, trials and production capacity. No spam.</p>
+        <form class="newsletter" novalidate data-hubspot="newsletter">
+          <div class="newsletter__row">
+            <label for="nl-email" class="visually-hidden" data-i18n="footer.newsletter.label">Email address</label>
+            <input id="nl-email" name="email" type="email" required autocomplete="email" data-hs="email" placeholder="name@company.com" data-i18n-placeholder="footer.newsletter.placeholder">
+            <button class="btn btn--primary" type="submit" data-i18n="footer.newsletter.submit">Subscribe</button>
+          </div>
+          <label class="newsletter__consent">
+            <input type="checkbox" name="consent" required>
+            <span data-consent-text data-i18n-html="footer.newsletter.consent">I would like to receive the MIONA Powders newsletter by email. I can unsubscribe at any time. Details in the <a href="privacy.html#newsletter">privacy policy</a>.</span>
+          </label>
+          <p class="newsletter__error" data-i18n="footer.newsletter.error">Please enter a valid email address and tick the box.</p>
+          <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="form__status form__status--success" role="status" data-i18n="footer.newsletter.success">Almost done: please confirm your subscription via the link we have just emailed you.</p>
+          <p class="form__status form__status--error" role="alert" data-i18n="footer.newsletter.failed">The sign-up did not go through. Please try again or email us at info@miona-powders.com.</p>
+        </form>
       </div>
     </div>
     <!-- Supporters & funding logos as a continuous strip. initFundingMarquee()
@@ -203,11 +223,12 @@
   </div>
 </footer>
 
-<script src="assets/js/i18n.js?v=2026120301"></script>
-<script src="assets/js/main.js?v=2026120301"></script>
-<script src="assets/js/spectrum.js?v=2026120301"></script>
-<script src="assets/js/forms.js?v=2026120301"></script>
-<script src="assets/js/hero-grain.js?v=2026120301"></script>
+<script src="assets/js/i18n.js?v=2026122201"></script>
+<script src="assets/js/consent.js?v=2026122201"></script>
+<script src="assets/js/main.js?v=2026122201"></script>
+<script src="assets/js/spectrum.js?v=2026122201"></script>
+<script src="assets/js/forms.js?v=2026122201"></script>
+<script src="assets/js/hero-grain.js?v=2026122201"></script>
 <script type="module">
 /* MIONA Powders — Hero nebula
    A lightweight WebGL particle field for the landing-page hero: GPU-driven
