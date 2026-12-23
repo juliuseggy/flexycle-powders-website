@@ -13,7 +13,7 @@ import vm from 'node:vm';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SITE = 'https://www.miona-powders.com/';
-const PAGES = ['index', 'products', 'company', 'news', 'contact', 'career', 'imprint', 'privacy'];
+const PAGES = ['index', 'products', 'company', 'news', 'contact', 'career', 'imprint', 'privacy', 'copper-powder-lpbf'];
 const NOINDEX = ['career'];
 
 // German <title> and meta description per page.
@@ -32,6 +32,8 @@ const META = {
     'Arbeiten Sie im Ingenieurteam von MIONA Powders in Freiberg mit oder bewerben Sie sich initiativ.'],
   imprint: ['MIONA Powders — Impressum', 'Impressum von MIONA Powders.'],
   privacy: ['MIONA Powders — Datenschutzerklärung', 'Datenschutzerklärung von MIONA Powders.'],
+  'copper-powder-lpbf': ['Kupferpulver für LPBF mit Infrarotlaser | Miona Powders',
+    'Kupferpulver für Laser Powder Bed Fusion bei 1.070 nm: MP-AM absorbiert 50 % des Laserlichts, gasverdüstes Referenzpulver 18 %. Kennwerte, Messmethode und aktueller Stand.'],
 };
 
 // Fixed labels without a data-i18n attribute.
@@ -233,6 +235,22 @@ function seoBlock(html, page, de) {
     if (page === 'company') graph.push(film(t));
     if (page === 'products') graph.push(products(t, de));
     if (page === 'news') graph.push(...news(t, de));
+    if (page === 'copper-powder-lpbf') {
+      graph.push({
+        '@type': 'TechArticle',
+        '@id': url(page, de) + '#article',
+        url: url(page, de),
+        headline: plain(t.lpbf.title),
+        abstract: plain(t.lpbf.answer),
+        image: asset('img/app-lpbf-1.jpg'),
+        datePublished: '2026-12-23',
+        inLanguage: de ? 'de' : 'en',
+        author: ORG,
+        publisher: ORG,
+        about: { '@id': url('products', de) + '#fcpam' },
+        citation: 'https://doi.org/10.3390/jmmp9090320',
+      });
+    }
     data = '<script type="application/ld+json">\n'
       + JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 1).replace(/</g, '\\u003c') + '\n</script>\n';
   }

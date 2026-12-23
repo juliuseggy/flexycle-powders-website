@@ -252,6 +252,121 @@ window.FLX_I18N = {
         applications: "Press &amp; sinter components, bearings, structural parts"
       }
     },
+    lpbf: {
+      "eyebrow": "Additive manufacturing · LPBF",
+      "title": "Copper powder for LPBF with infrared lasers",
+      "answer": "Copper reflects more than 95 % of infrared laser light, which makes it hard to melt on common LPBF machines. MP-AM, the copper powder from Miona Powders for additive manufacturing, absorbs 50 % of the light at 1,070 nm. A gas-atomised reference powder absorbs 18 %. MP-AM is made from industrial residues of the electronics industry, purely mechanically and without melting.",
+      "why": {
+        "title": "Why copper is difficult to print",
+        "p1": "Many machines for laser powder bed fusion (LPBF) work with infrared lasers at wavelengths around 1,070 nm. In this range copper reflects most of the light: a reflectivity of more than 95 % is reported at 1,064 nm [1]. Only a small part of the laser power is left to melt the metal.",
+        "p2": "Copper also conducts heat very well, so the energy that does get in flows away from the melt pool quickly. The result can be incomplete melting and pores in the part.",
+        "p3": "There are two ways to tackle this. Green and blue lasers are absorbed better by copper [1], but they require a machine with such a laser. The other way is a powder that absorbs more infrared light. This is where MP-AM comes in."
+      },
+      "abs": {
+        "title": "Absorption at 1,070 nm compared",
+        "chart": "Absorbed share of laser light at 1,070 nm",
+        "rows": [
+          "MP-AM Cu (H)",
+          "Gas-atomised copper (reference)"
+        ],
+        "values": [
+          "50 %",
+          "18 %"
+        ],
+        "note": "Measured by UV-Vis spectroscopy on powder. Typical values from laboratory and pilot batches at TU Bergakademie Freiberg.",
+        "p": "In this measurement MP-AM absorbs around 2.8 times as much light as the gas-atomised reference. More of the laser power therefore reaches the powder. Absorption alone does not make a dense part, though: laser power, scan speed and layer thickness still have to be matched to the machine and the powder."
+      },
+      "data": {
+        "title": "MP-AM powder data",
+        "lede": "Preliminary data for the 20–63 µm fraction used for LPBF.",
+        "head": [
+          "Property",
+          "Method",
+          "Value"
+        ],
+        "rows": [
+          [
+            "Copper content",
+            "Electrogravimetry",
+            "≥ 99.95 %"
+          ],
+          [
+            "Oxygen content",
+            "Carrier gas hot extraction",
+            "0.02–0.04 %"
+          ],
+          [
+            "Particle size D10 / D50 / D90",
+            "ISO 13322-2",
+            "36 / 49 / 64 µm"
+          ],
+          [
+            "Sphericity",
+            "ISO 13322-2",
+            "0.9"
+          ],
+          [
+            "Apparent density",
+            "ISO 3923-1",
+            "4.02 g/cm³"
+          ],
+          [
+            "Tap density",
+            "ISO 3953",
+            "4.8 g/cm³"
+          ],
+          [
+            "Flow rate (Hall)",
+            "ISO 4490",
+            "15.5 s/50 g"
+          ],
+          [
+            "Absorption at 1,070 nm",
+            "UV-Vis spectroscopy",
+            "50 %"
+          ]
+        ],
+        "note": "Typical values from laboratory and pilot batches. Qualification at production scale is under way.",
+        "link": "MP-AM in the product range"
+      },
+      "status": {
+        "title": "Where we stand",
+        "p1": "First parts have been printed from our powder by LPBF. We are not publishing density or electrical conductivity of printed parts yet, because we do not have reliable values. They will appear here once they have been measured.",
+        "p2": "The process is at technology readiness level (TRL) 5, and we are preparing the pilot line. For LPBF we are looking for pilot partners who want to test the powder on their own machine and tell us which properties matter to them.",
+        "alt": "Two copper plates with raised IART lettering, 3D-printed by LPBF from Miona powder",
+        "caption": "Copper parts printed by LPBF from our powder"
+      },
+      "faq": {
+        "title": "Common questions",
+        "items": [
+          {
+            "q": "Is MP-AM suitable for machines with an infrared laser?",
+            "a": "That is what it is being developed for. The 20–63 µm fraction is aimed at LPBF machines with lasers around 1,070 nm. The process parameters have to be worked out for each machine."
+          },
+          {
+            "q": "Is copper powder from residues less pure?",
+            "a": "No. The measured copper content of MP-AM is at least 99.95 %, with 0.02 to 0.04 % oxygen."
+          },
+          {
+            "q": "How much energy does production take?",
+            "a": "Around 650 kWh per tonne, compared with up to 20,000 kWh per tonne for gas atomisation. That is up to 97 % less."
+          },
+          {
+            "q": "Can the powder be ordered now?",
+            "a": "Not yet as a series product. We are in the pilot phase and discuss test quantities individually. Material, machine and the most important requirements help us to assess a request."
+          }
+        ]
+      },
+      "sources": {
+        "title": "Source",
+        "text": "[1] Cabrioli et al., J. Manuf. Mater. Process. 9 (2025) 320, <a href=\"https://doi.org/10.3390/jmmp9090320\" target=\"_blank\" rel=\"noopener\">doi.org/10.3390/jmmp9090320</a>. All data on MP-AM: Miona Powders, preliminary data sheet MP-AM Cu (H), version 0.1, December 2026."
+      },
+      "cta": {
+        "title": "Testing copper on an infrared machine?",
+        "button": "Discuss requirements"
+      },
+      "link": "Copper powder for LPBF"
+    },
     company: {
       eyebrow: "Company",
       title: "Eight hundred and fifty years of mining, one new material loop.",
@@ -675,6 +790,121 @@ window.FLX_I18N = {
         },
         applications: "Press-Sinter-Bauteile, Lager, Strukturbauteile"
       }
+    },
+    lpbf: {
+      "eyebrow": "Additive Fertigung · LPBF",
+      "title": "Kupferpulver für LPBF mit Infrarotlaser",
+      "answer": "Kupfer reflektiert mehr als 95 % des infraroten Laserlichts und lässt sich auf gängigen LPBF-Anlagen deshalb nur schwer aufschmelzen. MP-AM, das Kupferpulver von Miona Powders für die additive Fertigung, absorbiert bei 1.070 nm 50 % des Lichts. Ein gasverdüstes Referenzpulver kommt auf 18 %. Hergestellt wird MP-AM aus industriellen Reststoffen der Elektronikindustrie, rein mechanisch und ohne Einschmelzen.",
+      "why": {
+        "title": "Warum Kupfer schwer zu drucken ist",
+        "p1": "Viele Anlagen für Laser Powder Bed Fusion (LPBF) arbeiten mit Infrarotlasern bei Wellenlängen um 1.070 nm. In diesem Bereich reflektiert Kupfer den größten Teil des Lichts: Bei 1.064 nm wird eine Reflexion von mehr als 95 % angegeben [1]. Zum Aufschmelzen bleibt nur ein kleiner Teil der Laserleistung.",
+        "p2": "Dazu leitet Kupfer Wärme sehr gut. Die Energie, die im Material ankommt, fließt schnell aus dem Schmelzbad ab. Die Folge können unvollständiges Aufschmelzen und Poren im Bauteil sein.",
+        "p3": "Es gibt zwei Wege, damit umzugehen. Grüne und blaue Laser werden von Kupfer besser absorbiert [1], setzen aber eine Anlage mit einem solchen Laser voraus. Der andere Weg ist ein Pulver, das mehr Infrarotlicht aufnimmt. Hier setzt MP-AM an."
+      },
+      "abs": {
+        "title": "Absorption bei 1.070 nm im Vergleich",
+        "chart": "Absorbierter Anteil des Laserlichts bei 1.070 nm",
+        "rows": [
+          "MP-AM Cu (H)",
+          "Gasverdüstes Kupfer (Referenz)"
+        ],
+        "values": [
+          "50 %",
+          "18 %"
+        ],
+        "note": "Gemessen mit UV/Vis-Spektroskopie am Pulver. Typische Werte aus Labor- und Pilotchargen an der TU Bergakademie Freiberg.",
+        "p": "MP-AM nimmt in dieser Messung rund 2,8-mal so viel Licht auf wie die gasverdüste Referenz. Damit kommt mehr Laserleistung im Pulver an. Absorption allein ergibt aber noch kein dichtes Bauteil: Laserleistung, Scangeschwindigkeit und Schichtdicke müssen weiterhin auf Anlage und Pulver abgestimmt werden."
+      },
+      "data": {
+        "title": "Kennwerte von MP-AM",
+        "lede": "Vorläufige Werte für die Fraktion 20–63 µm, die für LPBF vorgesehen ist.",
+        "head": [
+          "Eigenschaft",
+          "Verfahren",
+          "Wert"
+        ],
+        "rows": [
+          [
+            "Kupfergehalt",
+            "Elektrogravimetrie",
+            "≥ 99,95 %"
+          ],
+          [
+            "Sauerstoffgehalt",
+            "Trägergas-Heißextraktion",
+            "0,02–0,04 %"
+          ],
+          [
+            "Korngröße D10 / D50 / D90",
+            "ISO 13322-2",
+            "36 / 49 / 64 µm"
+          ],
+          [
+            "Sphärizität",
+            "ISO 13322-2",
+            "0,9"
+          ],
+          [
+            "Schüttdichte",
+            "ISO 3923-1",
+            "4,02 g/cm³"
+          ],
+          [
+            "Klopfdichte",
+            "ISO 3953",
+            "4,8 g/cm³"
+          ],
+          [
+            "Fließfähigkeit (Hall)",
+            "ISO 4490",
+            "15,5 s/50 g"
+          ],
+          [
+            "Absorption bei 1.070 nm",
+            "UV/Vis-Spektroskopie",
+            "50 %"
+          ]
+        ],
+        "note": "Typische Werte aus Labor- und Pilotchargen. Die Qualifizierung im Produktionsmaßstab läuft.",
+        "link": "MP-AM im Produktprogramm"
+      },
+      "status": {
+        "title": "Wo wir stehen",
+        "p1": "Erste Bauteile wurden per LPBF aus unserem Pulver gedruckt. Dichte und elektrische Leitfähigkeit gedruckter Teile veröffentlichen wir noch nicht, weil uns dazu belastbare Werte fehlen. Sobald sie gemessen sind, stehen sie hier.",
+        "p2": "Das Verfahren ist auf Technologie-Reifegrad (TRL) 5, die Pilotlinie bereiten wir vor. Für LPBF suchen wir Pilotpartner, die das Pulver auf der eigenen Anlage testen und uns sagen, auf welche Eigenschaften es ihnen ankommt.",
+        "alt": "Zwei Kupferplatten mit erhabenem IART-Schriftzug, per LPBF aus Miona-Pulver gedruckt",
+        "caption": "Per LPBF gedruckte Kupferteile aus unserem Pulver"
+      },
+      "faq": {
+        "title": "Häufige Fragen",
+        "items": [
+          {
+            "q": "Eignet sich MP-AM für Anlagen mit Infrarotlaser?",
+            "a": "Genau dafür wird es entwickelt. Die Fraktion 20–63 µm ist auf LPBF-Anlagen mit Lasern um 1.070 nm ausgelegt. Die Prozessparameter müssen für jede Anlage erarbeitet werden."
+          },
+          {
+            "q": "Ist Kupferpulver aus Reststoffen weniger rein?",
+            "a": "Nein. Der gemessene Kupfergehalt von MP-AM liegt bei mindestens 99,95 %, der Sauerstoffgehalt bei 0,02 bis 0,04 %."
+          },
+          {
+            "q": "Wie viel Energie braucht die Herstellung?",
+            "a": "Rund 650 kWh pro Tonne, gegenüber bis zu 20.000 kWh pro Tonne bei der Gasverdüsung. Das sind bis zu 97 % weniger."
+          },
+          {
+            "q": "Kann man das Pulver schon bestellen?",
+            "a": "Als Serienprodukt noch nicht. Wir sind in der Pilotphase und besprechen Testmengen individuell. Material, Anlage und die wichtigsten Anforderungen helfen uns, eine Anfrage einzuschätzen."
+          }
+        ]
+      },
+      "sources": {
+        "title": "Quelle",
+        "text": "[1] Cabrioli et al., J. Manuf. Mater. Process. 9 (2025) 320, <a href=\"https://doi.org/10.3390/jmmp9090320\" target=\"_blank\" rel=\"noopener\">doi.org/10.3390/jmmp9090320</a>. Alle Angaben zu MP-AM: Miona Powders, vorläufiges Datenblatt MP-AM Cu (H), Version 0.1, Dezember 2026."
+      },
+      "cta": {
+        "title": "Kupfer auf einer Infrarotanlage testen?",
+        "button": "Anforderungen besprechen"
+      },
+      "link": "Kupferpulver für LPBF"
     },
     company: {
       eyebrow: "Unternehmen",

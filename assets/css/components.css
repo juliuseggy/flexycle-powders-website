@@ -1640,3 +1640,32 @@ h2 + .img-ph { margin-top: var(--space-6); }
 .consent__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-top: var(--space-2); }
 .consent__actions .btn { justify-content: center; padding-inline: var(--space-4); }
 @media (min-width: 768px) { .consent { right: auto; left: var(--space-5); bottom: var(--space-5); } }
+
+/* ---------------------------------------------------------------------- */
+/* Knowledge articles (copper-powder-lpbf.html)                            */
+/* ---------------------------------------------------------------------- */
+.article-section { padding-block: var(--space-7); }
+.article-section h2 { font-size: var(--fs-600); }
+.article-section .split > * { min-width: 0; }
+.article-section .split > .img-ph { align-self: center; }
+.prose { max-width: 68ch; }
+.prose p { color: var(--text-soft); }
+.prose h3 { font-size: var(--fs-400); margin: var(--space-5) 0 var(--space-2); }
+.article-section .energy + .prose { margin-top: var(--space-6); }
+.spec-table--cols thead th { color: var(--text); }
+.spec-table--cols th:last-child, .spec-table--cols td:last-child { text-align: right; white-space: nowrap; }
+.article-sources { margin-top: var(--space-7); max-width: 90ch; font-size: var(--fs-100); color: var(--text-soft); overflow-wrap: anywhere; }
+/* Units such as nm must keep their case. */
+.article-section .energy__caption, .spec-table--cols th { text-transform: none; letter-spacing: 0; }
+/* Phones: method moves below the property, value stays on the right. */
+@media (max-width: 767px) {
+  .spec-table--cols, .spec-table--cols tbody { display: block; }
+  .spec-table--cols thead { display: none; }
+  .spec-table--cols tr { display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-4); padding-block: var(--space-3); border-bottom: 1px solid var(--border-soft); }
+  .spec-table--cols tr:last-child { border-bottom: 0; }
+  .spec-table--cols th, .spec-table--cols td { padding: 0; border: 0; width: auto; }
+  .spec-table--cols tbody th { color: var(--text); }
+  .spec-table--cols td:nth-child(2) { grid-row: 2; font-size: var(--fs-100); color: var(--text-soft); }
+  .spec-table--cols td:last-child { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+}
+a.stat__label { text-decoration: underline; text-underline-offset: 0.2em; }
