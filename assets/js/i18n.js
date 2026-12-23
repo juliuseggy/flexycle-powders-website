@@ -14,7 +14,7 @@ window.FLX_I18N = {
       accept: "Accept",
       decline: "Decline"
     },
-    nav: { knowledgeArticles: "All articles", sub: { articles: "In depth, with our own data", electronics: "Electronics and pastes", jetting: "Binder jetting", additive: "Additive manufacturing", beam: "Electron beam melting", direct: "Direct sintering", press: "Pressing and sintering", lpbf: "Laser absorption and powder data", europe: "Raw materials and EU targets", compare: "Energy, absorption, availability", faq: "Purity, samples, certificates, price" }, home: "Home", products: "Products", knowledge: "Knowledge", knowledgeLpbf: "LPBF with infrared lasers", knowledgeEurope: "European residues", knowledgeCompare: "Mechanical or gas-atomised", knowledgeFaq: "Common questions", company: "Company", news: "News", career: "Career", contact: "Contact" },
+    nav: { knowledgeArticles: "Articles", sub: { articles: "Further reading on powders", electronics: "Electronics and pastes", jetting: "Binder jetting", additive: "Additive manufacturing", beam: "Electron beam melting", direct: "Direct sintering", press: "Pressing and sintering", lpbf: "Laser absorption and powder data", europe: "Raw materials and EU targets", compare: "Energy, absorption, availability", faq: "Purity, samples, certificates, price" }, home: "Home", products: "Products", knowledge: "Knowledge", knowledgeLpbf: "LPBF with infrared lasers", knowledgeEurope: "European residues", knowledgeCompare: "Mechanical or gas-atomised", knowledgeFaq: "Common questions", company: "Company", news: "News", career: "Career", contact: "Contact" },
     common: {
       skip: "Skip to content",
       readMore: "Learn more",
@@ -469,24 +469,24 @@ window.FLX_I18N = {
       },
       "hub": {
         "eyebrow": "Knowledge",
-        "title": "Copper powder explained",
-        "lede": "Answers for anyone choosing a copper powder: how it behaves in the laser, where it comes from, how it is made and what we can deliver today.",
+        "title": "Which copper powder suits your process?",
+        "lede": "Two powders of the same purity can behave very differently in the laser, the press and the furnace. Here you can see which figures reveal the difference, how our powder compares and when another one is the better choice.",
         "links": {
           "lpbf": [
             "Copper powder for LPBF with infrared lasers",
-            "Why copper is hard to print and what higher absorption at 1,070 nm changes. With powder data for MP-AM."
+            "Gas-atomised copper powder absorbs 18 % of infrared laser light, MP-AM 50 %. What that changes in printing and what is still open."
           ],
           "europe": [
             "Copper powder from European residues",
-            "What the EU expects from strategic raw materials and how powder from regional residues fits in."
+            "By 2030, a quarter of the strategic raw materials used in the EU should come from recycling. What copper powder made in Saxony can contribute."
           ],
           "compare": [
             "Mechanically made or gas-atomised",
-            "Both routes compared: energy, absorption, availability. And when gas-atomised powder is the better choice."
+            "650 instead of up to 20,000 kWh per tonne speaks for the mechanical route. When gas-atomised powder is still the better choice."
           ],
           "faq": [
             "Common questions",
-            "Grades, purity, conductivity, samples, certificates and price in short answers."
+            "Can the powder be ordered yet, and are there certificates? Short answers, including to awkward questions."
           ]
         }
       },
@@ -992,7 +992,7 @@ window.FLX_I18N = {
       accept: "Akzeptieren",
       decline: "Ablehnen"
     },
-    nav: { knowledgeArticles: "Alle Artikel", sub: { articles: "Vertieft, mit eigenen Daten", electronics: "Elektronik und Pasten", jetting: "Binder Jetting", additive: "Additive Fertigung", beam: "Elektronenstrahl­schmelzen", direct: "Direktes Sintern", press: "Pressen und Sintern", lpbf: "Laserabsorption und Kennwerte", europe: "Rohstoffe und EU-Ziele", compare: "Energie, Absorption, Verfügbarkeit", faq: "Reinheit, Muster, Zertifikate, Preis" }, home: "Start", products: "Produkte", knowledge: "Wissen", knowledgeLpbf: "LPBF mit Infrarotlaser", knowledgeEurope: "Europäische Reststoffe", knowledgeCompare: "Mechanisch oder gasverdüst", knowledgeFaq: "Häufige Fragen", company: "Unternehmen", news: "Neuigkeiten", career: "Karriere", contact: "Kontakt" },
+    nav: { knowledgeArticles: "Artikel", sub: { articles: "Pulverwissen zum Weiterlesen", electronics: "Elektronik und Pasten", jetting: "Binder Jetting", additive: "Additive Fertigung", beam: "Elektronenstrahl­schmelzen", direct: "Direktes Sintern", press: "Pressen und Sintern", lpbf: "Laserabsorption und Kennwerte", europe: "Rohstoffe und EU-Ziele", compare: "Energie, Absorption, Verfügbarkeit", faq: "Reinheit, Muster, Zertifikate, Preis" }, home: "Start", products: "Produkte", knowledge: "Wissen", knowledgeLpbf: "LPBF mit Infrarotlaser", knowledgeEurope: "Europäische Reststoffe", knowledgeCompare: "Mechanisch oder gasverdüst", knowledgeFaq: "Häufige Fragen", company: "Unternehmen", news: "Neuigkeiten", career: "Karriere", contact: "Kontakt" },
     common: {
       skip: "Zum Inhalt springen",
       readMore: "Mehr erfahren",
@@ -1447,24 +1447,24 @@ window.FLX_I18N = {
       },
       "hub": {
         "eyebrow": "Wissen",
-        "title": "Kupferpulver verständlich erklärt",
-        "lede": "Antworten für alle, die ein Kupferpulver auswählen: wie es sich im Laser verhält, woher es kommt, wie es entsteht und was wir heute liefern können.",
+        "title": "Welches Kupferpulver passt zu Ihrem Prozess?",
+        "lede": "Zwei Pulver mit gleicher Reinheit können sich im Laser, in der Presse und im Ofen ganz unterschiedlich verhalten. Hier steht, welche Kennwerte den Unterschied verraten, wie unser Pulver abschneidet und wann ein anderes die bessere Wahl ist.",
         "links": {
           "lpbf": [
             "Kupferpulver für LPBF mit Infrarotlaser",
-            "Warum Kupfer schwer zu drucken ist und was eine höhere Absorption bei 1.070 nm ändert. Mit Kennwerten von MP-AM."
+            "Gasverdüstes Kupferpulver nimmt 18 % des Infrarotlichts auf, MP-AM 50 %. Was das beim Drucken ändert und was noch offen ist."
           ],
           "europe": [
             "Kupferpulver aus europäischen Reststoffen",
-            "Was die EU bei strategischen Rohstoffen vorgibt und welchen Beitrag Pulver aus regionalen Reststoffen leistet."
+            "Bis 2030 soll ein Viertel des EU-Verbrauchs an strategischen Rohstoffen aus Recycling stammen. Was Kupferpulver aus Sachsen dazu beitragen kann."
           ],
           "compare": [
             "Mechanisch hergestellt oder gasverdüst",
-            "Beide Wege im Vergleich: Energie, Absorption, Verfügbarkeit. Und wann gasverdüstes Pulver die bessere Wahl ist."
+            "650 statt bis zu 20.000 kWh pro Tonne sprechen für den mechanischen Weg. Wann gasverdüstes Pulver trotzdem die bessere Wahl ist."
           ],
           "faq": [
             "Häufige Fragen",
-            "Pulverklassen, Reinheit, Leitfähigkeit, Muster, Zertifikate und Preis in kurzen Antworten."
+            "Kann man das Pulver schon bestellen, und gibt es Zertifikate? Kurze Antworten, auch auf unbequeme Fragen."
           ]
         }
       },
