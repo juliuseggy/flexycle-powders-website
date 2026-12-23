@@ -59,7 +59,7 @@
   border-color: var(--accent);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .nav__list { display: flex; }
 }
 
@@ -97,7 +97,7 @@
   background: transparent;
   cursor: pointer;
 }
-@media (max-width: 767px) {
+@media (max-width: 899px) {
   .nav__toggle { display: inline-flex; }
 }
 .nav__toggle svg { width: 20px; height: 20px; }
@@ -1690,5 +1690,11 @@ a.stat__label { text-decoration: underline; text-underline-offset: 0.2em; }
   .topic-list a { grid-template-columns: 1fr 1.2fr; align-items: baseline; }
 }
 @media (max-width: 767px) {
-  .spec-table--versus th, .spec-table--versus td { padding-inline: 0 var(--space-3); font-size: var(--fs-100); overflow-wrap: break-word; hyphens: auto; }
+  /* Property as a line of its own, the two values side by side below it. */
+  .spec-table--versus, .spec-table--versus thead, .spec-table--versus tbody { display: block; }
+  .spec-table--versus tr { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1) var(--space-4); padding-block: var(--space-3); border-bottom: 1px solid var(--border-soft); }
+  .spec-table--versus tbody tr:last-child { border-bottom: 0; }
+  .spec-table--versus th, .spec-table--versus td { padding: 0; border: 0; width: auto; }
+  .spec-table--versus tbody th { grid-column: 1 / -1; }
+  .spec-table--versus thead th:first-child { display: none; }
 }
