@@ -40,6 +40,16 @@ beim nächsten Lauf überschrieben.
 
 Danach ebenfalls Schritt 5 bis 7 ausführen.
 
+### Vorschaubilder und strukturierte Daten
+
+Der Block zwischen `seo:start` und `seo:end` in jeder HTML-Datei wird vom Skript
+erzeugt: Vorschau für LinkedIn & Co. und Angaben zu Firma, Pulvern und News für
+Google und KI-Systeme. Die Angaben stehen in `tools/build-de.mjs`.
+
+- **Neuer News-Beitrag:** zusätzlich in der Funktion `news` eintragen.
+- **Nach der Gründung:** Firmierung und Adresse in `organization` anpassen.
+- **Vorschaubilder:** `assets/img/og-en.jpg`, `og-de.jpg`, `og-news.jpg` (1200 × 630).
+
 ## Neue Seite anlegen
 
 1. Eine bestehende HTML-Datei im Hauptordner kopieren. Canonical, `hreflang`-Links
@@ -57,7 +67,7 @@ Danach ebenfalls Schritt 5 bis 7 ausführen.
 | `assets/js/i18n.js` | Alle Texte, Englisch und Deutsch |
 | `assets/css/`, `assets/js/` | Gestaltung und Funktionen |
 | `assets/img/`, `assets/video/` | Bilder und Videos |
-| `tools/build-de.mjs` | Erzeugt `de/` und `sitemap.xml` |
+| `tools/build-de.mjs` | Erzeugt `de/`, `sitemap.xml` und die `seo`-Blöcke |
 | `sitemap.xml` | Seitenliste für Suchmaschinen, automatisch erzeugt |
 | `CNAME` | Domain für GitHub Pages, nicht ändern |
 | `_config.yml` | Dateien, die nicht auf der Website erscheinen (z. B. dieses README) |

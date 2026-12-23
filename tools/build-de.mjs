@@ -1,4 +1,5 @@
-// Builds the German pages (de/*.html) and sitemap.xml.
+// Builds the German pages (de/*.html), sitemap.xml and, in all pages, the block
+// between seo:start and seo:end (link previews and structured data).
 //
 //   node tools/build-de.mjs
 //
@@ -47,6 +48,7 @@ const LABELS = {
 const sandbox = { window: {}, document: { addEventListener() {} } };
 vm.runInNewContext(readFileSync(ROOT + 'assets/js/i18n.js', 'utf8'), sandbox);
 const DE = sandbox.window.FLX_I18N.de;
+const TEXTS = sandbox.window.FLX_I18N;
 
 const problems = [];
 const text = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -98,11 +100,154 @@ function translate(html, page) {
   return out + html.slice(pos);
 }
 
+// ---- Link previews (Open Graph) and structured data (schema.org) ----
+
+const plain = (s) => s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<')
+  .replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\u00ad/g, '');
+const asset = (path) => SITE + 'assets/' + path;
+const ORG = { '@id': SITE + '#organization' };
+const GRADES = { fcp20: 'MP-20', fcpbj: 'MP-BJ', fcpam: 'MP-AM', fcpebm: 'MP-EBM', fcpsi: 'MP-Si', fcppm: 'MP-PM' };
+
+// Matches the imprint. The company is not founded yet, so no legal form,
+// founding date or register number here. Update after incorporation.
+function organization(t, de) {
+  const person = (name, jobTitle, linkedin) => ({ '@type': 'Person', name, jobTitle, sameAs: 'https://www.linkedin.com/in/' + linkedin + '/' });
+  return {
+    '@type': 'Organization',
+    ...ORG,
+    name: 'MIONA Powders',
+    alternateName: ['MIONA', 'FlexCycle Solutions'],
+    description: plain(t.footer.tagline) + ' ' + plain(t.footer.project),
+    url: SITE,
+    logo: asset('img/apple-touch-icon.png'),
+    image: asset(`img/og-${de ? 'de' : 'en'}.jpg`),
+    email: 'info@miona-powders.com',
+    telephone: '+49 3731 39 3768',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Lampadiusstraße 4',
+      postalCode: '09599',
+      addressLocality: 'Freiberg',
+      addressRegion: de ? 'Sachsen' : 'Saxony',
+      addressCountry: 'DE',
+    },
+    sameAs: ['https://www.linkedin.com/company/135014047/'],
+    award: 'formnext Sustainability Award 2026',
+    knowsAbout: de
+      ? ['Kupferpulver', 'Kupferrecycling', 'Additive Fertigung', 'Laser Powder Bed Fusion', 'Binder Jetting', 'Sintern', 'Pulvermetallurgie']
+      : ['Copper powder', 'Copper recycling', 'Additive manufacturing', 'Laser powder bed fusion', 'Binder jetting', 'Sintering', 'Powder metallurgy'],
+    member: [
+      person('Julius Grimmenstein', 'CEO', 'julius-eik-grimmenstein-557743224'),
+      person('Tom Buschbeck', 'CFO', 'tom-buschbeck'),
+      person('Eric Trebeck', 'COO', 'eric-trebeck-1440a2205'),
+      person('Philipp Niebel', 'CTO', 'philipp-niebel-370067297'),
+    ],
+  };
+}
+
+const film = (t) => ({
+  '@type': 'VideoObject',
+  name: plain(t.film.aria),
+  description: plain(t.home.lede),
+  thumbnailUrl: asset('video/flexcycle-film-poster.jpg'),
+  contentUrl: asset('video/flexcycle-film.mp4'),
+  uploadDate: '2026-10-05T12:00:00+02:00',
+  duration: 'PT1M',
+  publisher: ORG,
+});
+
+const products = (t, de) => ({
+  '@type': 'ItemList',
+  name: plain(t.products.title),
+  itemListElement: Object.entries(GRADES).map(([id, name], i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Product',
+      '@id': url('products', de) + '#' + id,
+      name: `${name} ${de ? 'Kupferpulver' : 'copper powder'}`,
+      url: url('products', de) + '#' + id,
+      image: asset(`img/product-${id}.jpg`),
+      description: plain(t.products[id].desc),
+      category: plain(t.products[id].eyebrow),
+      material: de ? 'Kupfer' : 'Copper',
+      brand: { '@type': 'Brand', name: 'MIONA Powders' },
+      manufacturer: ORG,
+      additionalProperty: [
+        ...Object.entries(t.products[id].specs).map(([k, v]) => [t.products.specLabels[k], v]),
+        [t.products.applicationsLabel, t.products[id].applications],
+      ].map(([label, value]) => ({ '@type': 'PropertyValue', name: plain(label), value: plain(value) })),
+    },
+  })),
+});
+
+// One entry per news post; add new posts here as well (newest first).
+function news(t, de) {
+  const post = (anchor, key, date, image, more) => ({
+    '@type': 'NewsArticle',
+    '@id': url('news', de) + '#' + anchor,
+    url: url('news', de) + '#' + anchor,
+    headline: plain(t.news.posts[key].title),
+    datePublished: date,
+    image: asset(image),
+    inLanguage: de ? 'de' : 'en',
+    author: ORG,
+    publisher: ORG,
+    ...more,
+  });
+  return [
+    post('formnext-2026', 'formnext', '2026-11-21', 'img/news-formnext-award.jpg'),
+    post('mdr-sachsenspiegel', 'mdr', '2026-11-10', 'video/news-mdr-sachsenspiegel-poster.jpg', {
+      video: {
+        '@type': 'VideoObject',
+        name: plain(t.news.posts.mdr.videoAria),
+        description: plain(t.news.posts.mdr.title),
+        thumbnailUrl: asset('video/news-mdr-sachsenspiegel-poster.jpg'),
+        contentUrl: asset(`video/news-mdr-sachsenspiegel${de ? '' : '-en'}.mp4`),
+        uploadDate: '2026-11-10T12:00:00+01:00',
+        duration: 'PT2M30S',
+        creator: { '@type': 'Organization', name: 'MDR Sachsenspiegel' },
+      },
+    }),
+  ];
+}
+
+function seoBlock(html, page, de) {
+  const t = TEXTS[de ? 'de' : 'en'];
+  const title = html.match(/<title>([\s\S]*?)<\/title>/)[1].replace(/"/g, '&quot;');
+  const description = html.match(/<meta name="description" content="([^"]*)">/)[1];
+  const image = asset(page === 'news' ? 'img/og-news.jpg' : `img/og-${de ? 'de' : 'en'}.jpg`);
+  const imageAlt = attr(plain(page === 'news' ? t.news.posts.formnext.awardAlt : 'MIONA Powders — ' + t.footer.tagline));
+  const tags = [
+    ['og:type', 'website'], ['og:site_name', 'MIONA Powders'], ['og:title', title], ['og:description', description],
+    ['og:url', url(page, de)], ['og:locale', de ? 'de_DE' : 'en_GB'], ['og:locale:alternate', de ? 'en_GB' : 'de_DE'],
+    ['og:image', image], ['og:image:width', '1200'], ['og:image:height', '630'], ['og:image:alt', imageAlt],
+  ].map(([p, c]) => `<meta property="${p}" content="${c}">\n`).join('') + '<meta name="twitter:card" content="summary_large_image">\n';
+
+  let data = '';
+  if (!NOINDEX.includes(page)) {
+    const graph = [organization(t, de)];
+    if (page === 'index') {
+      graph.push({ '@type': 'WebSite', '@id': SITE + '#website', url: SITE, name: 'MIONA Powders', alternateName: 'miona-powders.com', inLanguage: ['en', 'de'], publisher: ORG }, film(t));
+    }
+    if (page === 'company') graph.push(film(t));
+    if (page === 'products') graph.push(products(t, de));
+    if (page === 'news') graph.push(...news(t, de));
+    data = '<script type="application/ld+json">\n'
+      + JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 1).replace(/</g, '\\u003c') + '\n</script>\n';
+  }
+  const re = /(<!-- seo:start[^>]*-->\n)[\s\S]*?(<!-- seo:end -->)/;
+  if (!re.test(html)) problems.push(`${page}: seo:start / seo:end markers missing`);
+  return html.replace(re, (_, a, b) => a + tags + data + b);
+}
+
 mkdirSync(ROOT + 'de', { recursive: true });
 const output = {};
 for (const page of PAGES) {
   const file = page + '.html';
-  let html = translate(readFileSync(ROOT + file, 'utf8'), page);
+  const english = readFileSync(ROOT + file, 'utf8');
+  output[file] = seoBlock(english, page, false);
+  let html = translate(english, page);
   const [title, description] = META[page];
   html = swap(html, '<html lang="en">', '<html lang="de">', page);
   html = swap(html, '<!DOCTYPE html>', `<!DOCTYPE html>\n<!-- Generated by tools/build-de.mjs from ${file} and i18n.js. Do not edit. -->`, page);
@@ -122,8 +267,14 @@ for (const page of PAGES) {
     const de = tag.match(/data-src-de="([^"]+)"/);
     return de ? tag.replace(/(\s)src="[^"]*"/, (_, s) => `${s}src="${de[1]}"`) : tag;
   });
-  output['de/' + file] = html;
+  output['de/' + file] = seoBlock(html, page, true);
 }
+
+if (problems.length) {
+  console.error('Nothing written:\n' + problems.join('\n'));
+  process.exit(1);
+}
+for (const [file, content] of Object.entries(output)) writeFileSync(ROOT + file, content);
 
 // lastmod: date of the last commit, or today if the page has changes.
 const git = (...args) => execFileSync('git', ['-C', ROOT, ...args], { encoding: 'utf8' }).trim();
@@ -137,11 +288,5 @@ for (const page of PAGES.filter((p) => !NOINDEX.includes(p))) {
     sitemap += `  <url>\n    <loc>${url(page, de)}</loc>\n    <lastmod>${lastmod(page + '.html')}</lastmod>\n${links}  </url>\n`;
   }
 }
-output['sitemap.xml'] = sitemap + '</urlset>\n';
-
-if (problems.length) {
-  console.error('Nothing written:\n' + problems.join('\n'));
-  process.exit(1);
-}
-for (const [file, content] of Object.entries(output)) writeFileSync(ROOT + file, content);
-console.log('Written: ' + Object.keys(output).join(', '));
+writeFileSync(ROOT + 'sitemap.xml', sitemap + '</urlset>\n');
+console.log('Written: ' + Object.keys(output).join(', ') + ', sitemap.xml');

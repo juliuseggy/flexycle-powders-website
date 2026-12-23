@@ -104,6 +104,7 @@ window.FLX_I18N = {
       gallery: {
         title: "Application examples",
         lede: "First parts built from our powder.",
+        alts: ["Two copper plates with raised IART lettering, 3D-printed by LPBF from MIONA powder", "Microscope image of the rough surface of a copper part printed by LPBF, scale bar 2000 µm", "Round copper disc, sintered from MIONA powder"],
         items: [
           "LPBF — printed copper parts",
           "LPBF — surface of a printed part",
@@ -527,6 +528,7 @@ window.FLX_I18N = {
       gallery: {
         title: "Anwendungsbeispiele",
         lede: "Erste Bauteile aus unserem Pulver.",
+        alts: ["Zwei Kupferplatten mit erhabenem IART-Schriftzug, per LPBF aus MIONA-Pulver gedruckt", "Mikroskopaufnahme der rauen Oberfläche eines per LPBF gedruckten Kupferbauteils, Maßstab 2000 µm", "Runde Kupferscheibe, aus MIONA-Pulver gesintert"],
         items: [
           "LPBF — gedruckte Kupferbauteile",
           "LPBF — Oberfläche eines gedruckten Bauteils",
