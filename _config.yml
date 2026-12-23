@@ -1,0 +1,6 @@
+# GitHub Pages: files that stay in the repository but are not published
+# on www.miona-powders.com.
+exclude:
+  - README.md
+  - claude.md
+  - tools
