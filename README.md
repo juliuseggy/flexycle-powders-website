@@ -50,6 +50,24 @@ Google und KI-Systeme. Die Angaben stehen in `tools/build-de.mjs`.
 - **Nach der Gründung:** Firmierung und Adresse in `organization` anpassen.
 - **Vorschaubilder:** `assets/img/og-en.jpg`, `og-de.jpg`, `og-news.jpg` (1200 × 630).
 
+### Neuer Artikel
+
+Artikel erscheinen auf der Seite „Wissen“. Jeder hat einen Ordner in `content/articles/`:
+
+| Datei | Inhalt |
+| --- | --- |
+| `article.json` | Datum, Bild, verknüpfte Produkte und je Sprache Adresse (`slug`), Thema, Titel, Kurztext |
+| `de.html`, `en.html` | Artikeltext, nur der Inhalt: Absätze, `<h2>`, Listen, Tabellen |
+
+1. Ordner eines bestehenden Artikels kopieren und anpassen. Links und Bilder im Text
+   so schreiben, als läge die Datei im Hauptordner (`mp-am-copper-powder.html`,
+   `assets/img/…`).
+2. `node tools/build-de.mjs` ausführen. Das erzeugt die Seiten in `knowledge/` und
+   `de/wissen/`, Inhaltsverzeichnis, Übersicht, Links auf den Produktseiten und Sitemap.
+3. Bei größeren Änderungen `"updated": "JJJJ-MM-TT"` in `article.json` ergänzen.
+
+Den `slug` nach der Veröffentlichung nicht mehr ändern, sonst laufen Links ins Leere.
+
 ### Produktseiten im Entwurf
 
 Seiten mit `class="draft-note"` enthalten Werte, die das Team noch nicht freigegeben
@@ -71,6 +89,8 @@ Nach der Freigabe die Zeile mit `draft-note` in der HTML-Datei löschen.
 | --- | --- |
 | `*.html` | Englische Seiten |
 | `de/` | Deutsche Seiten, automatisch erzeugt |
+| `content/articles/` | Artikeltexte |
+| `knowledge/`, `de/wissen/` | Artikelseiten, automatisch erzeugt |
 | `assets/js/i18n.js` | Alle Texte, Englisch und Deutsch |
 | `assets/css/`, `assets/js/` | Gestaltung und Funktionen |
 | `assets/img/`, `assets/video/` | Bilder und Videos |

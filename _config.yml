@@ -4,3 +4,4 @@ exclude:
   - README.md
   - claude.md
   - tools
+  - content

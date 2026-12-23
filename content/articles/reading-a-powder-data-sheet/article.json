@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-23",
+  "image": { "src": "assets/img/mp-am-powder.jpg", "width": 1200, "height": 847 },
+  "products": ["mp-am-copper-powder", "mp-pm-copper-powder"],
+  "related": ["mp-am-copper-powder", "mp-pm-copper-powder", "copper-powder-faq"],
+  "en": {
+    "slug": "reading-a-powder-data-sheet",
+    "topic": "Powder basics",
+    "title": "How to read a copper powder data sheet",
+    "summary": "What D50, Hausner ratio, flow rate and % IACS tell you, explained with measured values from our copper powders. With a checklist for comparing suppliers.",
+    "imageAlt": "Two heaps of copper powder on a white surface"
+  },
+  "de": {
+    "slug": "pulverdatenblatt-lesen",
+    "topic": "Pulvergrundlagen",
+    "title": "Ein Kupferpulver-Datenblatt richtig lesen",
+    "summary": "Was D50, Hausner-Faktor, Fließrate und % IACS aussagen, erklärt an Messwerten unserer Kupferpulver. Mit Checkliste für den Vergleich von Anbietern.",
+    "imageAlt": "Zwei Häufchen Kupferpulver auf weißer Fläche"
+  }
+}

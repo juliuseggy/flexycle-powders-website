@@ -14,7 +14,7 @@ window.FLX_I18N = {
       accept: "Accept",
       decline: "Decline"
     },
-    nav: { sub: { electronics: "Electronics and pastes", jetting: "Binder jetting", additive: "Additive manufacturing", beam: "Electron beam melting", direct: "Direct sintering", press: "Pressing and sintering", lpbf: "Laser absorption and powder data", europe: "Raw materials and EU targets", compare: "Energy, absorption, availability", faq: "Purity, samples, certificates, price" }, home: "Home", products: "Products", knowledge: "Knowledge", knowledgeLpbf: "LPBF with infrared lasers", knowledgeEurope: "European residues", knowledgeCompare: "Mechanical or gas-atomised", knowledgeFaq: "Common questions", company: "Company", news: "News", career: "Career", contact: "Contact" },
+    nav: { knowledgeArticles: "All articles", sub: { articles: "In depth, with our own data", electronics: "Electronics and pastes", jetting: "Binder jetting", additive: "Additive manufacturing", beam: "Electron beam melting", direct: "Direct sintering", press: "Pressing and sintering", lpbf: "Laser absorption and powder data", europe: "Raw materials and EU targets", compare: "Energy, absorption, availability", faq: "Purity, samples, certificates, price" }, home: "Home", products: "Products", knowledge: "Knowledge", knowledgeLpbf: "LPBF with infrared lasers", knowledgeEurope: "European residues", knowledgeCompare: "Mechanical or gas-atomised", knowledgeFaq: "Common questions", company: "Company", news: "News", career: "Career", contact: "Contact" },
     common: {
       skip: "Skip to content",
       readMore: "Learn more",
@@ -461,6 +461,7 @@ window.FLX_I18N = {
       }
     },
     know: {
+      articles: { basics: "Basics", title: "Articles", label: "Article", contents: "In this article" },
       "more": "More on this topic",
       "cta": {
         "title": "Questions about your application?",
@@ -991,7 +992,7 @@ window.FLX_I18N = {
       accept: "Akzeptieren",
       decline: "Ablehnen"
     },
-    nav: { sub: { electronics: "Elektronik und Pasten", jetting: "Binder Jetting", additive: "Additive Fertigung", beam: "Elektronenstrahl­schmelzen", direct: "Direktes Sintern", press: "Pressen und Sintern", lpbf: "Laserabsorption und Kennwerte", europe: "Rohstoffe und EU-Ziele", compare: "Energie, Absorption, Verfügbarkeit", faq: "Reinheit, Muster, Zertifikate, Preis" }, home: "Start", products: "Produkte", knowledge: "Wissen", knowledgeLpbf: "LPBF mit Infrarotlaser", knowledgeEurope: "Europäische Reststoffe", knowledgeCompare: "Mechanisch oder gasverdüst", knowledgeFaq: "Häufige Fragen", company: "Unternehmen", news: "Neuigkeiten", career: "Karriere", contact: "Kontakt" },
+    nav: { knowledgeArticles: "Alle Artikel", sub: { articles: "Vertieft, mit eigenen Daten", electronics: "Elektronik und Pasten", jetting: "Binder Jetting", additive: "Additive Fertigung", beam: "Elektronenstrahl­schmelzen", direct: "Direktes Sintern", press: "Pressen und Sintern", lpbf: "Laserabsorption und Kennwerte", europe: "Rohstoffe und EU-Ziele", compare: "Energie, Absorption, Verfügbarkeit", faq: "Reinheit, Muster, Zertifikate, Preis" }, home: "Start", products: "Produkte", knowledge: "Wissen", knowledgeLpbf: "LPBF mit Infrarotlaser", knowledgeEurope: "Europäische Reststoffe", knowledgeCompare: "Mechanisch oder gasverdüst", knowledgeFaq: "Häufige Fragen", company: "Unternehmen", news: "Neuigkeiten", career: "Karriere", contact: "Kontakt" },
     common: {
       skip: "Zum Inhalt springen",
       readMore: "Mehr erfahren",
@@ -1438,6 +1439,7 @@ window.FLX_I18N = {
       }
     },
     know: {
+      articles: { basics: "Grundlagen", title: "Artikel", label: "Artikel", contents: "In diesem Artikel" },
       "more": "Mehr zum Thema",
       "cta": {
         "title": "Fragen zu einer Anwendung?",
@@ -1967,6 +1969,17 @@ window.FLX_I18N = {
     return path.split('.').reduce(function (o, k) {
       return (o && o[k] !== undefined) ? o[k] : null;
     }, obj);
+  }
+
+  // Articles live one folder deeper (data-root="../"); adjust the page links
+  // inside translated texts.
+  var root = document.documentElement.getAttribute('data-root');
+  if (root) {
+    ['en', 'de'].forEach(function (l) {
+      var t = window.FLX_I18N[l];
+      t.consent.text = t.consent.text.replace('href="privacy', 'href="' + root + 'privacy');
+      t.footer.newsletter.consent = t.footer.newsletter.consent.replace('href="privacy', 'href="' + root + 'privacy');
+    });
   }
 
   function applyLang(lang) {
