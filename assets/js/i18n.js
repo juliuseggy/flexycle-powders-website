@@ -14,7 +14,7 @@ window.FLX_I18N = {
       accept: "Accept",
       decline: "Decline"
     },
-    nav: { home: "Home", products: "Products", company: "Company", news: "News", career: "Career", contact: "Contact" },
+    nav: { home: "Home", products: "Products", knowledge: "Knowledge", company: "Company", news: "News", career: "Career", contact: "Contact" },
     common: {
       skip: "Skip to content",
       readMore: "Learn more",
@@ -250,6 +250,236 @@ window.FLX_I18N = {
           feedstock: "100% recycled"
         },
         applications: "Press &amp; sinter components, bearings, structural parts"
+      }
+    },
+    know: {
+      "more": "More on this topic",
+      "cta": {
+        "title": "Questions about your application?",
+        "button": "Discuss requirements"
+      },
+      "hub": {
+        "eyebrow": "Knowledge",
+        "title": "Copper powder explained",
+        "lede": "Answers for anyone choosing a copper powder: how it behaves in the laser, where it comes from, how it is made and what we can deliver today.",
+        "links": {
+          "lpbf": [
+            "Copper powder for LPBF with infrared lasers",
+            "Why copper is hard to print and what higher absorption at 1,070 nm changes. With powder data for MP-AM."
+          ],
+          "europe": [
+            "Copper powder from European residues",
+            "What the EU expects from strategic raw materials and how powder from regional residues fits in."
+          ],
+          "compare": [
+            "Mechanically made or gas-atomised",
+            "Both routes compared: energy, absorption, availability. And when gas-atomised powder is the better choice."
+          ],
+          "faq": [
+            "Common questions",
+            "Grades, purity, conductivity, samples, certificates and price in short answers."
+          ]
+        }
+      },
+      "europe": {
+        "eyebrow": "Raw materials · Europe",
+        "title": "Copper powder from European residues",
+        "answer": "The EU classes copper as a strategic raw material. Miona Powders makes copper powder in Saxony from regional industrial residues of the electronics industry, purely mechanically and without melting. Material that is already here stays here and becomes powder for additive manufacturing and sintering.",
+        "why": [
+          "Why the origin of copper matters",
+          [
+            "The European Commission lists copper as a strategic raw material [1]. This puts it among the materials that are especially important for energy, digital and defence technologies.",
+            "For these materials the Critical Raw Materials Act sets targets for 2030: at least 25 % of annual EU consumption is to come from recycling, at least 40 % is to be processed in the EU, and no more than 65 % is to come from a single third country [2].",
+            "For buyers this makes origin a question of supply security as well as of price."
+          ]
+        ],
+        "table": {
+          "title": "EU targets for 2030",
+          "lede": "Benchmarks of the Critical Raw Materials Act for strategic raw materials, as a share of annual EU consumption [2].",
+          "head": [
+            "Stage",
+            "Benchmark",
+            "Share"
+          ],
+          "rows": [
+            [
+              "Extraction in the EU",
+              "at least",
+              "10 %"
+            ],
+            [
+              "Processing in the EU",
+              "at least",
+              "40 %"
+            ],
+            [
+              "Recycling in the EU",
+              "at least",
+              "25 %"
+            ],
+            [
+              "From one third country",
+              "at most",
+              "65 %"
+            ]
+          ]
+        },
+        "how": [
+          "What we contribute",
+          [
+            "Our starting material is industrial residues of the electronics industry from the region. We turn them directly into copper powder, without remelting. That takes around 650 kWh per tonne, compared with up to 20,000 kWh per tonne for gas atomisation.",
+            "The process was developed at TU Bergakademie Freiberg. The pilot plant is being set up on the CircEcon campus in Lusatia, also in Saxony."
+          ]
+        ],
+        "limits": [
+          "What we cannot promise yet",
+          [
+            "We are in the pilot phase. Our quantities are small and do not replace an established supply chain. We also cannot provide certified proof of origin or a product carbon footprint yet.",
+            "If origin plays a role in your purchasing, we would like to know which evidence you need. We are setting up our quality documentation now."
+          ]
+        ],
+        "sources": "[1] European Commission, <a href=\"https://single-market-economy.ec.europa.eu/sectors/raw-materials/areas-specific-interest/critical-raw-materials_en\" target=\"_blank\" rel=\"noopener\">Critical raw materials</a>. [2] European Commission, <a href=\"https://single-market-economy.ec.europa.eu/sectors/raw-materials/areas-specific-interest/critical-raw-materials/critical-raw-materials-act_en\" target=\"_blank\" rel=\"noopener\">Critical Raw Materials Act</a>. Energy: Ehmsen et al., J. Manuf. Syst. 82 (2025); Cebula et al., Sustain. Mater. Technol. 33 (2022). Own data: Miona Powders."
+      },
+      "compare": {
+        "eyebrow": "Production routes",
+        "title": "Mechanically made or gas-atomised copper powder",
+        "answer": "Gas-atomised copper powder is made from molten copper and is available in series quality. Miona Powders makes copper powder mechanically from residues, below 100 °C. This takes up to 97 % less energy, and the powder absorbs more infrared laser light. It is still in the pilot phase, however.",
+        "table": {
+          "title": "Both routes side by side",
+          "lede": "Copper powder for additive manufacturing. Our values are typical values from laboratory and pilot batches.",
+          "head": [
+            "Property",
+            "Miona Powders",
+            "Gas-atomised"
+          ],
+          "rows": [
+            [
+              "Starting material",
+              "Industrial residues",
+              "Molten copper"
+            ],
+            [
+              "Melting",
+              "No, below 100 °C",
+              "Yes, above 1,085 °C"
+            ],
+            [
+              "Inert gas",
+              "Not needed",
+              "Usual"
+            ],
+            [
+              "Energy per tonne",
+              "~ 650 kWh",
+              "up to 20,000 kWh"
+            ],
+            [
+              "Absorption at 1,070 nm",
+              "50 %",
+              "18 %"
+            ],
+            [
+              "Sphericity",
+              "0.9",
+              "Typically very high"
+            ],
+            [
+              "Availability",
+              "Pilot phase",
+              "Series product"
+            ]
+          ]
+        },
+        "ours": [
+          "When our powder is worth a look",
+          [
+            "With infrared lasers around 1,070 nm, because more of the light reaches the powder. For pressing and sintering, because MP-PM reaches 90 % of the green strength of water-atomised copper in our measurements. And wherever the energy used to make a material counts."
+          ]
+        ],
+        "gas": [
+          "When gas-atomised powder is the better choice",
+          [
+            "If you need large quantities right away, or a powder already qualified for your process. If your machine has a green or blue laser and runs reliably with established powder, the absorption advantage also matters less."
+          ]
+        ],
+        "sinter": [
+          "How our powder performs after sintering",
+          [
+            "Our powder for pressing and sintering, MP-PM, has already been measured in the sintered state. After spark plasma sintering it reaches a relative density of 98.9 % and an electrical conductivity of 95 % IACS. After cold pressing and sintering the values are 94.4 % and 92 % IACS.",
+            "We do not have reliable values for LPBF parts yet."
+          ]
+        ],
+        "sources": "Energy: Ehmsen et al., J. Manuf. Syst. 82 (2025); Cebula et al., Sustain. Mater. Technol. 33 (2022). Figures in the literature vary widely by plant and gas. Own data: Miona Powders, preliminary data sheets MP-AM Cu (H) and MP-PM Cu, December 2026. Absorption measured by UV-Vis spectroscopy, conductivity calculated in % IACS."
+      },
+      "faq": {
+        "eyebrow": "Knowledge",
+        "title": "Common questions about our copper powder",
+        "answer": "Short answers on powder, production and ordering. All figures are typical values from laboratory and pilot batches.",
+        "groups": [
+          [
+            "Powder",
+            [
+              [
+                "Which processes is the powder intended for?",
+                "For additive manufacturing (LPBF, DED, binder jetting, electron beam melting) and for pressing and sintering. The grades differ mainly in particle size, from below 20 to 150 µm."
+              ],
+              [
+                "How pure is the copper powder?",
+                "For MP-AM we measure at least 99.95 % copper and 0.02 to 0.04 % oxygen. For MP-PM the copper content is above 99.7 %."
+              ],
+              [
+                "How well does the powder absorb laser light?",
+                "MP-AM absorbs 50 % of the light at 1,070 nm, a gas-atomised reference powder 18 %. Measured by UV-Vis spectroscopy."
+              ],
+              [
+                "What electrical conductivity can be reached?",
+                "Samples made from MP-PM reach 95 % IACS after spark plasma sintering and 92 % IACS after cold pressing and sintering. We do not have reliable values for LPBF parts yet."
+              ]
+            ]
+          ],
+          [
+            "Production",
+            [
+              [
+                "What is the powder made from?",
+                "From industrial residues of the electronics industry, purely mechanically and without melting."
+              ],
+              [
+                "How much energy does production take?",
+                "Around 650 kWh per tonne, compared with up to 20,000 kWh per tonne for gas atomisation. That is up to 97 % less."
+              ],
+              [
+                "Where is it produced?",
+                "In Saxony, Germany. The process was developed at TU Bergakademie Freiberg, and the pilot plant is being set up on the CircEcon campus in Lusatia."
+              ],
+              [
+                "Is Miona Powders the same as FlexCycle Solutions?",
+                "Yes. FlexCycle Solutions is the name of the research transfer project at TU Bergakademie Freiberg from which Miona Powders is growing."
+              ]
+            ]
+          ],
+          [
+            "Ordering",
+            [
+              [
+                "Can the powder be ordered now?",
+                "Not yet as a series product. We are in the pilot phase and discuss test quantities individually."
+              ],
+              [
+                "Are there certificates for each batch?",
+                "Not yet. Preliminary data sheets are available. Tell us which evidence you need, because we are setting up our quality documentation now."
+              ],
+              [
+                "What does the powder cost?",
+                "That depends on grade, quantity and requirements. We discuss prices in person."
+              ],
+              [
+                "What should an inquiry include?",
+                "Process, machine, the particle size you need and the properties that matter most to you."
+              ]
+            ]
+          ]
+        ]
       }
     },
     lpbf: {
@@ -553,7 +783,7 @@ window.FLX_I18N = {
       accept: "Akzeptieren",
       decline: "Ablehnen"
     },
-    nav: { home: "Start", products: "Produkte", company: "Unternehmen", news: "Neuigkeiten", career: "Karriere", contact: "Kontakt" },
+    nav: { home: "Start", products: "Produkte", knowledge: "Wissen", company: "Unternehmen", news: "Neuigkeiten", career: "Karriere", contact: "Kontakt" },
     common: {
       skip: "Zum Inhalt springen",
       readMore: "Mehr erfahren",
@@ -789,6 +1019,236 @@ window.FLX_I18N = {
           feedstock: "100% recycelt"
         },
         applications: "Press-Sinter-Bauteile, Lager, Strukturbauteile"
+      }
+    },
+    know: {
+      "more": "Mehr zum Thema",
+      "cta": {
+        "title": "Fragen zu einer Anwendung?",
+        "button": "Anforderungen besprechen"
+      },
+      "hub": {
+        "eyebrow": "Wissen",
+        "title": "Kupferpulver verständlich erklärt",
+        "lede": "Antworten für alle, die ein Kupferpulver auswählen: wie es sich im Laser verhält, woher es kommt, wie es entsteht und was wir heute liefern können.",
+        "links": {
+          "lpbf": [
+            "Kupferpulver für LPBF mit Infrarotlaser",
+            "Warum Kupfer schwer zu drucken ist und was eine höhere Absorption bei 1.070 nm ändert. Mit Kennwerten von MP-AM."
+          ],
+          "europe": [
+            "Kupferpulver aus europäischen Reststoffen",
+            "Was die EU bei strategischen Rohstoffen vorgibt und welchen Beitrag Pulver aus regionalen Reststoffen leistet."
+          ],
+          "compare": [
+            "Mechanisch hergestellt oder gasverdüst",
+            "Beide Wege im Vergleich: Energie, Absorption, Verfügbarkeit. Und wann gasverdüstes Pulver die bessere Wahl ist."
+          ],
+          "faq": [
+            "Häufige Fragen",
+            "Pulverklassen, Reinheit, Leitfähigkeit, Muster, Zertifikate und Preis in kurzen Antworten."
+          ]
+        }
+      },
+      "europe": {
+        "eyebrow": "Rohstoffe · Europa",
+        "title": "Kupferpulver aus europäischen Reststoffen",
+        "answer": "Die EU stuft Kupfer als strategischen Rohstoff ein. Miona Powders stellt Kupferpulver in Sachsen her, aus regionalen industriellen Reststoffen der Elektronikindustrie, rein mechanisch und ohne Einschmelzen. Material, das schon hier ist, bleibt hier und wird zu Pulver für additive Fertigung und Sintern.",
+        "why": [
+          "Warum die Herkunft von Kupfer zählt",
+          [
+            "Die Europäische Kommission führt Kupfer als strategischen Rohstoff [1]. Es gehört damit zu den Materialien, die für Energie-, Digital- und Verteidigungstechnik besonders wichtig sind.",
+            "Für diese Rohstoffe setzt der Critical Raw Materials Act Ziele bis 2030: Mindestens 25 % des jährlichen EU-Verbrauchs sollen aus Recycling stammen, mindestens 40 % in der EU verarbeitet werden und höchstens 65 % aus einem einzelnen Drittstaat kommen [2].",
+            "Im Einkauf geht es bei der Herkunft damit nicht nur um den Preis, sondern auch um Versorgungssicherheit."
+          ]
+        ],
+        "table": {
+          "title": "EU-Ziele bis 2030",
+          "lede": "Richtwerte des Critical Raw Materials Act für strategische Rohstoffe, als Anteil am jährlichen EU-Verbrauch [2].",
+          "head": [
+            "Stufe",
+            "Richtwert",
+            "Anteil"
+          ],
+          "rows": [
+            [
+              "Abbau in der EU",
+              "mindestens",
+              "10 %"
+            ],
+            [
+              "Verarbeitung in der EU",
+              "mindestens",
+              "40 %"
+            ],
+            [
+              "Recycling in der EU",
+              "mindestens",
+              "25 %"
+            ],
+            [
+              "Aus einem Drittstaat",
+              "höchstens",
+              "65 %"
+            ]
+          ]
+        },
+        "how": [
+          "Was wir beitragen",
+          [
+            "Unser Ausgangsmaterial sind industrielle Reststoffe der Elektronikindustrie aus der Region. Daraus stellen wir direkt Kupferpulver her, ohne erneutes Einschmelzen. Das braucht rund 650 kWh pro Tonne, gegenüber bis zu 20.000 kWh pro Tonne bei der Gasverdüsung.",
+            "Entwickelt wurde das Verfahren an der TU Bergakademie Freiberg. Die Pilotanlage entsteht auf dem CircEcon-Campus in der Lausitz, ebenfalls in Sachsen."
+          ]
+        ],
+        "limits": [
+          "Was wir noch nicht versprechen können",
+          [
+            "Wir sind in der Pilotphase. Unsere Mengen sind klein und ersetzen keine etablierte Lieferkette. Auch zertifizierte Herkunftsnachweise und einen CO₂-Fußabdruck pro Produkt gibt es noch nicht.",
+            "Spielt die Herkunft im Einkauf eine Rolle, interessiert uns, welche Nachweise gebraucht werden. Unsere Qualitätsdokumentation bauen wir gerade auf."
+          ]
+        ],
+        "sources": "[1] Europäische Kommission, <a href=\"https://single-market-economy.ec.europa.eu/sectors/raw-materials/areas-specific-interest/critical-raw-materials_en\" target=\"_blank\" rel=\"noopener\">Critical raw materials</a>. [2] Europäische Kommission, <a href=\"https://single-market-economy.ec.europa.eu/sectors/raw-materials/areas-specific-interest/critical-raw-materials/critical-raw-materials-act_en\" target=\"_blank\" rel=\"noopener\">Critical Raw Materials Act</a>. Energie: Ehmsen et al., J. Manuf. Syst. 82 (2025); Cebula et al., Sustain. Mater. Technol. 33 (2022). Eigene Angaben: Miona Powders."
+      },
+      "compare": {
+        "eyebrow": "Herstellungswege",
+        "title": "Kupferpulver: mechanisch hergestellt oder gasverdüst",
+        "answer": "Gasverdüstes Kupferpulver entsteht aus geschmolzenem Kupfer und ist in Serienqualität verfügbar. Miona Powders stellt Kupferpulver mechanisch aus Reststoffen her, bei unter 100 °C. Das braucht bis zu 97 % weniger Energie, und das Pulver absorbiert mehr Infrarot-Laserlicht. Es ist allerdings noch in der Pilotphase.",
+        "table": {
+          "title": "Beide Wege nebeneinander",
+          "lede": "Kupferpulver für die additive Fertigung. Unsere Werte sind typische Werte aus Labor- und Pilotchargen.",
+          "head": [
+            "Eigenschaft",
+            "Miona Powders",
+            "Gasverdüst"
+          ],
+          "rows": [
+            [
+              "Ausgangsmaterial",
+              "Industrielle Reststoffe",
+              "Kupferschmelze"
+            ],
+            [
+              "Einschmelzen",
+              "Nein, unter 100 °C",
+              "Ja, über 1.085 °C"
+            ],
+            [
+              "Inertgas",
+              "Nicht nötig",
+              "Üblich"
+            ],
+            [
+              "Energie pro Tonne",
+              "~ 650 kWh",
+              "bis zu 20.000 kWh"
+            ],
+            [
+              "Absorption bei 1.070 nm",
+              "50 %",
+              "18 %"
+            ],
+            [
+              "Sphärizität",
+              "0,9",
+              "Typisch sehr hoch"
+            ],
+            [
+              "Verfügbarkeit",
+              "Pilotphase",
+              "Serienprodukt"
+            ]
+          ]
+        },
+        "ours": [
+          "Wann sich unser Pulver lohnt",
+          [
+            "Bei Infrarotlasern um 1.070 nm, weil mehr Licht im Pulver ankommt. Beim Pressen und Sintern, weil MP-PM in unseren Messungen 90 % der Grünfestigkeit von wasserverdüstem Kupfer erreicht. Und überall dort, wo der Energieaufwand für ein Material zählt."
+          ]
+        ],
+        "gas": [
+          "Wann gasverdüstes Pulver die bessere Wahl ist",
+          [
+            "Wenn sofort große Mengen gebraucht werden oder ein Pulver, das für den Prozess schon qualifiziert ist. Läuft eine Anlage mit grünem oder blauem Laser bereits stabil mit etabliertem Pulver, fällt auch der Absorptionsvorteil weniger ins Gewicht."
+          ]
+        ],
+        "sinter": [
+          "Was unser Pulver nach dem Sintern erreicht",
+          [
+            "Unser Pulver zum Pressen und Sintern, MP-PM, ist im gesinterten Zustand schon vermessen. Nach dem Spark Plasma Sintering erreicht es eine relative Dichte von 98,9 % und eine elektrische Leitfähigkeit von 95 % IACS. Nach Kaltpressen und Sintern sind es 94,4 % und 92 % IACS.",
+            "Für LPBF-Bauteile haben wir noch keine belastbaren Werte."
+          ]
+        ],
+        "sources": "Energie: Ehmsen et al., J. Manuf. Syst. 82 (2025); Cebula et al., Sustain. Mater. Technol. 33 (2022). Die Angaben in der Literatur schwanken je nach Anlage und Gas stark. Eigene Daten: Miona Powders, vorläufige Datenblätter MP-AM Cu (H) und MP-PM Cu, Dezember 2026. Absorption gemessen mit UV/Vis-Spektroskopie, Leitfähigkeit in % IACS berechnet."
+      },
+      "faq": {
+        "eyebrow": "Wissen",
+        "title": "Häufige Fragen zu unserem Kupferpulver",
+        "answer": "Kurze Antworten zu Pulver, Herstellung und Bestellung. Alle Zahlen sind typische Werte aus Labor- und Pilotchargen.",
+        "groups": [
+          [
+            "Pulver",
+            [
+              [
+                "Für welche Verfahren ist das Pulver gedacht?",
+                "Für die additive Fertigung (LPBF, DED, Binder Jetting, Elektronenstrahlschmelzen) und zum Pressen und Sintern. Die Klassen unterscheiden sich vor allem in der Korngröße, von unter 20 bis 150 µm."
+              ],
+              [
+                "Wie rein ist das Kupferpulver?",
+                "Bei MP-AM messen wir mindestens 99,95 % Kupfer und 0,02 bis 0,04 % Sauerstoff. Bei MP-PM liegt der Kupfergehalt über 99,7 %."
+              ],
+              [
+                "Wie gut absorbiert das Pulver Laserlicht?",
+                "MP-AM absorbiert bei 1.070 nm 50 % des Lichts, ein gasverdüstes Referenzpulver 18 %. Gemessen mit UV/Vis-Spektroskopie."
+              ],
+              [
+                "Welche elektrische Leitfähigkeit ist erreichbar?",
+                "Proben aus MP-PM erreichen nach dem Spark Plasma Sintering 95 % IACS, nach Kaltpressen und Sintern 92 % IACS. Für LPBF-Bauteile haben wir noch keine belastbaren Werte."
+              ]
+            ]
+          ],
+          [
+            "Herstellung",
+            [
+              [
+                "Woraus besteht das Pulver?",
+                "Aus industriellen Reststoffen der Elektronikindustrie, rein mechanisch aufbereitet und ohne Einschmelzen."
+              ],
+              [
+                "Wie viel Energie braucht die Herstellung?",
+                "Rund 650 kWh pro Tonne, gegenüber bis zu 20.000 kWh pro Tonne bei der Gasverdüsung. Das sind bis zu 97 % weniger."
+              ],
+              [
+                "Wo wird produziert?",
+                "In Sachsen. Entwickelt wurde das Verfahren an der TU Bergakademie Freiberg, die Pilotanlage entsteht auf dem CircEcon-Campus in der Lausitz."
+              ],
+              [
+                "Ist Miona Powders dasselbe wie FlexCycle Solutions?",
+                "Ja. FlexCycle Solutions heißt das Forschungstransferprojekt an der TU Bergakademie Freiberg, aus dem Miona Powders hervorgeht."
+              ]
+            ]
+          ],
+          [
+            "Bestellung",
+            [
+              [
+                "Kann man das Pulver schon bestellen?",
+                "Als Serienprodukt noch nicht. Wir sind in der Pilotphase und besprechen Testmengen individuell."
+              ],
+              [
+                "Gibt es Zertifikate für jede Charge?",
+                "Noch nicht. Es gibt vorläufige Datenblätter. Welche Nachweise gebraucht werden, hilft uns bei der Planung, denn unsere Qualitätsdokumentation bauen wir gerade auf."
+              ],
+              [
+                "Was kostet das Pulver?",
+                "Das hängt von Klasse, Menge und Anforderungen ab. Über Preise sprechen wir persönlich."
+              ],
+              [
+                "Was gehört in eine Anfrage?",
+                "Verfahren, Anlage, gewünschte Korngröße und die Eigenschaften, auf die es am meisten ankommt."
+              ]
+            ]
+          ]
+        ]
       }
     },
     lpbf: {

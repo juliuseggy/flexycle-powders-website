@@ -13,7 +13,8 @@ import vm from 'node:vm';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SITE = 'https://www.miona-powders.com/';
-const PAGES = ['index', 'products', 'company', 'news', 'contact', 'career', 'imprint', 'privacy', 'copper-powder-lpbf'];
+const PAGES = ['index', 'products', 'company', 'news', 'contact', 'career', 'imprint', 'privacy',
+  'knowledge', 'copper-powder-lpbf', 'european-copper-powder', 'mechanical-vs-gas-atomised', 'copper-powder-faq'];
 const NOINDEX = ['career'];
 
 // German <title> and meta description per page.
@@ -32,6 +33,14 @@ const META = {
     'Arbeiten Sie im Ingenieurteam von MIONA Powders in Freiberg mit oder bewerben Sie sich initiativ.'],
   imprint: ['MIONA Powders — Impressum', 'Impressum von MIONA Powders.'],
   privacy: ['MIONA Powders — Datenschutzerklärung', 'Datenschutzerklärung von MIONA Powders.'],
+  knowledge: ['Kupferpulver verständlich erklärt | Miona Powders',
+    'Wissen rund um Kupferpulver: LPBF mit Infrarotlaser, europäische Rohstoffe, mechanische Herstellung im Vergleich zur Gasverdüsung und häufige Fragen.'],
+  'european-copper-powder': ['Kupferpulver aus europäischen Reststoffen | Miona Powders',
+    'Kupfer ist in der EU ein strategischer Rohstoff. Miona Powders stellt Kupferpulver in Sachsen aus regionalen Reststoffen her, ohne Einschmelzen. EU-Ziele, Beitrag und Grenzen.'],
+  'mechanical-vs-gas-atomised': ['Kupferpulver: mechanisch oder gasverdüst | Miona Powders',
+    'Mechanisch hergestelltes und gasverdüstes Kupferpulver im Vergleich: Energiebedarf, Laserabsorption bei 1.070 nm, Leitfähigkeit nach dem Sintern und Verfügbarkeit.'],
+  'copper-powder-faq': ['Häufige Fragen zu Kupferpulver | Miona Powders',
+    'Kurze Antworten zum Kupferpulver von Miona Powders: Verfahren, Reinheit, Laserabsorption, Leitfähigkeit, Herkunft, Energiebedarf, Muster, Zertifikate und Preis.'],
   'copper-powder-lpbf': ['Kupferpulver für LPBF mit Infrarotlaser | Miona Powders',
     'Kupferpulver für Laser Powder Bed Fusion bei 1.070 nm: MP-AM absorbiert 50 % des Laserlichts, gasverdüstes Referenzpulver 18 %. Kennwerte, Messmethode und aktueller Stand.'],
 };
@@ -235,20 +244,34 @@ function seoBlock(html, page, de) {
     if (page === 'company') graph.push(film(t));
     if (page === 'products') graph.push(products(t, de));
     if (page === 'news') graph.push(...news(t, de));
-    if (page === 'copper-powder-lpbf') {
+    const article = {
+      'copper-powder-lpbf': [t.lpbf, { about: { '@id': url('products', de) + '#fcpam' }, citation: 'https://doi.org/10.3390/jmmp9090320' }],
+      'european-copper-powder': [t.know.europe, {}],
+      'mechanical-vs-gas-atomised': [t.know.compare, {}],
+    }[page];
+    if (article) {
       graph.push({
         '@type': 'TechArticle',
         '@id': url(page, de) + '#article',
         url: url(page, de),
-        headline: plain(t.lpbf.title),
-        abstract: plain(t.lpbf.answer),
+        headline: plain(article[0].title),
+        abstract: plain(article[0].answer),
         image: asset('img/app-lpbf-1.jpg'),
         datePublished: '2026-12-23',
         inLanguage: de ? 'de' : 'en',
         author: ORG,
         publisher: ORG,
-        about: { '@id': url('products', de) + '#fcpam' },
-        citation: 'https://doi.org/10.3390/jmmp9090320',
+        ...article[1],
+      });
+    }
+    if (page === 'copper-powder-faq') {
+      graph.push({
+        '@type': 'FAQPage',
+        '@id': url(page, de) + '#faq',
+        inLanguage: de ? 'de' : 'en',
+        mainEntity: t.know.faq.groups.flatMap((g) => g[1]).map(([q, a]) => ({
+          '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) },
+        })),
       });
     }
     data = '<script type="application/ld+json">\n'
