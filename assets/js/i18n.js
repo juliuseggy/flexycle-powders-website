@@ -18,7 +18,7 @@ window.FLX_I18N = {
     common: {
       skip: "Skip to content",
       readMore: "Learn more",
-      viewGrades: "View the powder grades",
+      viewGrades: "View our copper powders",
       talkToUs: "Talk to us",
       requestQuote: "Request a quote",
       jumpTo: "Jump to"
@@ -100,6 +100,8 @@ window.FLX_I18N = {
           { title: "Power electronics", desc: "Fine fractions as a starting material for copper-based sinter pastes, in development with users." }
         ]
       },
+      compareGrades: "Compare all grades",
+      latest: { title: "Knowledge and news", knowledge: "All basics and articles", news: "All news" },
       gallery: {
         title: "Application examples",
         lede: "First parts built from our powder.",
@@ -911,7 +913,7 @@ window.FLX_I18N = {
     common: {
       skip: "Zum Inhalt springen",
       readMore: "Mehr erfahren",
-      viewGrades: "Pulverklassen ansehen",
+      viewGrades: "Kupferpulver ansehen",
       talkToUs: "Kontakt aufnehmen",
       requestQuote: "Angebot anfragen",
       jumpTo: "Springen zu"
@@ -993,6 +995,8 @@ window.FLX_I18N = {
           { title: "Leistungs­elektronik", desc: "Feine Fraktionen als Ausgangsmaterial für kupferbasierte Sinterpasten, in Entwicklung mit Anwendern." }
         ]
       },
+      compareGrades: "Alle Klassen vergleichen",
+      latest: { title: "Wissen und Neuigkeiten", knowledge: "Alle Grundlagen und Artikel", news: "Alle Neuigkeiten" },
       gallery: {
         title: "Anwendungsbeispiele",
         lede: "Erste Bauteile aus unserem Pulver.",

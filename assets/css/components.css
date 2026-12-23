@@ -1702,3 +1702,13 @@ a.stat__label { text-decoration: underline; text-underline-offset: 0.2em; }
   .grade-row > img { width: 7rem; height: 7rem; }
   .grade-row__text { grid-column: auto; }
 }
+
+/* Landing page: links to the subpages. */
+.more-link { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: var(--space-6) 0 0; }
+.tile { display: flex; flex-direction: column; }
+.tile .tile__links { display: grid; gap: var(--space-2); justify-items: start; margin-top: auto; padding-top: var(--space-4); }
+.teasers { margin-top: var(--space-6); }
+.teaser { display: grid; gap: var(--space-4); align-content: start; color: var(--text); text-decoration: none; }
+.teaser img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-lg); }
+.teaser .article-lead__body { align-content: start; }
+.teaser:hover .topic-list__title { color: var(--accent-soft); }

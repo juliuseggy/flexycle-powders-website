@@ -235,7 +235,9 @@ const articleLead = (a, de) => {
 // Fills the articles:start / articles:end block of a page, if it has one.
 function listArticles(html, page, de) {
   let block;
-  if (page === 'news') {
+  if (page === 'index') {
+    block = '\n' + [ARTICLES[0], NEWS[0]].map((a) => articleLead({ ...a, anchor: null }, de).replace('article-lead"', 'teaser"')).join('') + '        ';
+  } else if (page === 'news') {
     block = '\n' + NEWS.map((a) => articleLead(a, de)).join('') + '      ';
   } else if (page === 'knowledge') {
     const [first, ...rest] = ARTICLES;
