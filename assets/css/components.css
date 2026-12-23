@@ -63,29 +63,40 @@
   .nav__list { display: flex; }
 }
 
-/* Submenu: opens on hover and keyboard focus; Escape closes it (main.js).
-   The padding bridges the gap to the menu item so the pointer never leaves. */
-.nav__group { position: relative; }
+/* Submenu: the header itself opens downwards. Same ground, full width, content
+   on the page grid. Opens on hover and keyboard focus; Escape closes it (main.js).
+   Closing waits longer than opening, so the pointer can brush a neighbouring
+   item on its way to an outer column without losing the panel. */
+.site-header:has(.nav__group:not(.is-dismissed):is(:hover, :focus-within)) { background: var(--bg); }
 .nav__group:has(.nav__sub [aria-current="page"]) > a { color: var(--accent); border-color: var(--accent); }
 .nav__sub {
   position: absolute;
-  top: 100%;
-  left: calc(-1 * var(--space-4));
-  z-index: var(--z-nav);
+  inset: 100% 0 auto;
+  display: grid;
+  gap: var(--space-5);
   margin: 0;
-  padding: var(--space-3) 0 0;
+  padding: var(--space-5) max(var(--container-pad), calc((100% - var(--container-max)) / 2 + var(--container-pad))) var(--space-6);
   list-style: none;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border-soft);
   visibility: hidden;
   opacity: 0;
-  transition: opacity var(--dur-fast) var(--ease-out), visibility var(--dur-fast);
+  transition: opacity var(--dur-fast) var(--ease-out) 250ms, visibility 0s 400ms;
 }
+.nav__sub--grades { grid-template-columns: repeat(6, 1fr); }
+.nav__sub--topics { grid-template-columns: repeat(4, 1fr); }
 .nav__group:hover .nav__sub,
-.nav__group:focus-within .nav__sub { visibility: visible; opacity: 1; }
-.nav__group.is-dismissed .nav__sub { visibility: hidden; opacity: 0; }
-.nav__sub li { background: var(--bg-raised); border-inline: 1px solid var(--border); }
-.nav__sub li:first-child { border-top: 1px solid var(--border); border-radius: var(--radius-md) var(--radius-md) 0 0; padding-top: var(--space-2); }
-.nav__sub li:last-child { border-bottom: 1px solid var(--border); border-radius: 0 0 var(--radius-md) var(--radius-md); padding-bottom: var(--space-2); }
-.nav__sub a { display: block; padding: var(--space-2) var(--space-4); border-bottom: 0; white-space: nowrap; }
+.nav__group:focus-within .nav__sub { z-index: 1; visibility: visible; opacity: 1; transition-delay: 120ms; }
+.nav__group.is-dismissed .nav__sub { visibility: hidden; opacity: 0; transition: none; }
+.nav__sub li { min-width: 0; }
+.nav__sub a { display: grid; justify-items: start; height: 100%; align-content: start; padding: 0; border: 0; }
+.nav__sub-title { font-family: var(--font-display); font-size: var(--fs-400); line-height: var(--lh-heading); }
+.nav__sub-size { margin-top: var(--space-1); font-family: var(--font-mono); font-size: var(--fs-100); color: var(--text-soft); }
+.nav__sub-text { margin-top: var(--space-2); font-size: var(--fs-100); line-height: 1.45; color: var(--text-soft); }
+/* Largest grain of each grade, to scale: 150 µm = 30 px. */
+.nav__grain { display: grid; place-items: end start; height: 30px; margin-bottom: var(--space-3); }
+.nav__grain::before { content: ""; width: calc(var(--grain) * 0.2px); aspect-ratio: 1; border-radius: 50%; background: var(--structure); transition: background var(--dur-fast) var(--ease-out); }
+.nav__sub a:is(:hover, [aria-current="page"]) .nav__grain::before { background: var(--accent); }
 
 .lang-switch {
   display: inline-flex;

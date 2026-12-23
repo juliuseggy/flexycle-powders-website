@@ -14,7 +14,7 @@ window.FLX_I18N = {
       accept: "Accept",
       decline: "Decline"
     },
-    nav: { home: "Home", products: "Products", knowledge: "Knowledge", knowledgeLpbf: "LPBF with infrared lasers", knowledgeEurope: "European residues", knowledgeCompare: "Mechanical or gas-atomised", knowledgeFaq: "Common questions", company: "Company", news: "News", career: "Career", contact: "Contact" },
+    nav: { sub: { electronics: "Electronics and pastes", jetting: "Binder jetting", additive: "Additive manufacturing", beam: "Electron beam melting", direct: "Direct sintering", press: "Pressing and sintering", lpbf: "Laser absorption and powder data", europe: "Raw materials and EU targets", compare: "Energy, absorption, availability", faq: "Purity, samples, certificates, price" }, home: "Home", products: "Products", knowledge: "Knowledge", knowledgeLpbf: "LPBF with infrared lasers", knowledgeEurope: "European residues", knowledgeCompare: "Mechanical or gas-atomised", knowledgeFaq: "Common questions", company: "Company", news: "News", career: "Career", contact: "Contact" },
     common: {
       skip: "Skip to content",
       readMore: "Learn more",
@@ -991,7 +991,7 @@ window.FLX_I18N = {
       accept: "Akzeptieren",
       decline: "Ablehnen"
     },
-    nav: { home: "Start", products: "Produkte", knowledge: "Wissen", knowledgeLpbf: "LPBF mit Infrarotlaser", knowledgeEurope: "Europäische Reststoffe", knowledgeCompare: "Mechanisch oder gasverdüst", knowledgeFaq: "Häufige Fragen", company: "Unternehmen", news: "Neuigkeiten", career: "Karriere", contact: "Kontakt" },
+    nav: { sub: { electronics: "Elektronik und Pasten", jetting: "Binder Jetting", additive: "Additive Fertigung", beam: "Elektronenstrahl­schmelzen", direct: "Direktes Sintern", press: "Pressen und Sintern", lpbf: "Laserabsorption und Kennwerte", europe: "Rohstoffe und EU-Ziele", compare: "Energie, Absorption, Verfügbarkeit", faq: "Reinheit, Muster, Zertifikate, Preis" }, home: "Start", products: "Produkte", knowledge: "Wissen", knowledgeLpbf: "LPBF mit Infrarotlaser", knowledgeEurope: "Europäische Reststoffe", knowledgeCompare: "Mechanisch oder gasverdüst", knowledgeFaq: "Häufige Fragen", company: "Unternehmen", news: "Neuigkeiten", career: "Karriere", contact: "Kontakt" },
     common: {
       skip: "Zum Inhalt springen",
       readMore: "Mehr erfahren",
