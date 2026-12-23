@@ -63,6 +63,30 @@
   .nav__list { display: flex; }
 }
 
+/* Submenu: opens on hover and keyboard focus; Escape closes it (main.js).
+   The padding bridges the gap to the menu item so the pointer never leaves. */
+.nav__group { position: relative; }
+.nav__group:has(.nav__sub [aria-current="page"]) > a { color: var(--accent); border-color: var(--accent); }
+.nav__sub {
+  position: absolute;
+  top: 100%;
+  left: calc(-1 * var(--space-4));
+  z-index: var(--z-nav);
+  margin: 0;
+  padding: var(--space-3) 0 0;
+  list-style: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out), visibility var(--dur-fast);
+}
+.nav__group:hover .nav__sub,
+.nav__group:focus-within .nav__sub { visibility: visible; opacity: 1; }
+.nav__group.is-dismissed .nav__sub { visibility: hidden; opacity: 0; }
+.nav__sub li { background: var(--bg-raised); border-inline: 1px solid var(--border); }
+.nav__sub li:first-child { border-top: 1px solid var(--border); border-radius: var(--radius-md) var(--radius-md) 0 0; padding-top: var(--space-2); }
+.nav__sub li:last-child { border-bottom: 1px solid var(--border); border-radius: 0 0 var(--radius-md) var(--radius-md); padding-bottom: var(--space-2); }
+.nav__sub a { display: block; padding: var(--space-2) var(--space-4); border-bottom: 0; white-space: nowrap; }
+
 .lang-switch {
   display: inline-flex;
   border: 1px solid var(--border);
@@ -117,6 +141,8 @@
   font-size: var(--fs-400);
   border-bottom: 1px solid var(--border-soft);
 }
+.nav__mobile a.nav__mobile-sub { padding: var(--space-2) 0 var(--space-2) var(--space-5); font-size: var(--fs-300); color: var(--text-soft); }
+.nav__mobile a[aria-current="page"] { color: var(--accent); }
 @media (min-width: 900px) {
   .nav__mobile { display: none !important; }
 }

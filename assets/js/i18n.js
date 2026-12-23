@@ -14,7 +14,7 @@ window.FLX_I18N = {
       accept: "Accept",
       decline: "Decline"
     },
-    nav: { home: "Home", products: "Products", knowledge: "Knowledge", company: "Company", news: "News", career: "Career", contact: "Contact" },
+    nav: { home: "Home", products: "Products", knowledge: "Knowledge", knowledgeLpbf: "LPBF with infrared lasers", knowledgeEurope: "European residues", knowledgeCompare: "Mechanical or gas-atomised", knowledgeFaq: "Common questions", company: "Company", news: "News", career: "Career", contact: "Contact" },
     common: {
       skip: "Skip to content",
       readMore: "Learn more",
@@ -783,7 +783,7 @@ window.FLX_I18N = {
       accept: "Akzeptieren",
       decline: "Ablehnen"
     },
-    nav: { home: "Start", products: "Produkte", knowledge: "Wissen", company: "Unternehmen", news: "Neuigkeiten", career: "Karriere", contact: "Kontakt" },
+    nav: { home: "Start", products: "Produkte", knowledge: "Wissen", knowledgeLpbf: "LPBF mit Infrarotlaser", knowledgeEurope: "Europäische Reststoffe", knowledgeCompare: "Mechanisch oder gasverdüst", knowledgeFaq: "Häufige Fragen", company: "Unternehmen", news: "Neuigkeiten", career: "Karriere", contact: "Kontakt" },
     common: {
       skip: "Zum Inhalt springen",
       readMore: "Mehr erfahren",

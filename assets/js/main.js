@@ -380,3 +380,20 @@
     initFundingMarquee();
   });
 })();
+
+// Submenu in the header: Escape closes it until pointer and focus have left.
+(function () {
+  var groups = document.querySelectorAll('.nav__group');
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    groups.forEach(function (g) {
+      if (g.matches(':hover, :focus-within')) g.classList.add('is-dismissed');
+    });
+  });
+  groups.forEach(function (g) {
+    g.addEventListener('mouseleave', function () { g.classList.remove('is-dismissed'); });
+    g.addEventListener('focusout', function (e) {
+      if (!g.contains(e.relatedTarget)) g.classList.remove('is-dismissed');
+    });
+  });
+})();
