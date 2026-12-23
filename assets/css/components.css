@@ -72,16 +72,14 @@
   font-size: var(--fs-100);
   letter-spacing: var(--tracking-wide);
 }
-.lang-switch button {
-  border: 0;
-  background: transparent;
+.lang-switch a {
+  text-decoration: none;
   padding: var(--space-1) var(--space-3);
   border-radius: 999px;
-  cursor: pointer;
   color: var(--text-soft);
   transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
-.lang-switch button[aria-pressed="true"] {
+.lang-switch a[aria-current="true"] {
   background: var(--accent);
   color: var(--paper);
 }

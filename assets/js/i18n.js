@@ -2,6 +2,8 @@
    MIONA Powders — i18n
    Elements are marked with data-i18n / data-i18n-html / data-i18n-placeholder
    / data-i18n-aria-label / data-i18n-alt attributes holding a dot-path into FLX_I18N[lang].
+   The German pages in de/ are built from these texts: after any change here or
+   in a root page, run  node tools/build-de.mjs
    ========================================================================== */
 
 window.FLX_I18N = {
@@ -885,19 +887,18 @@ window.FLX_I18N = {
       if (val !== null) el.setAttribute('alt', val);
     });
 
-    localStorage.setItem('flx-lang', lang);
-    document.querySelectorAll('.lang-switch button').forEach(function (btn) {
-      btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
-    });
     document.dispatchEvent(new CustomEvent('flx:langchange', { detail: { lang: lang } }));
   }
 
+  // The language is fixed by the URL (/ is English, /de/ is German). The switch
+  // is two links; only a click on it stores a choice, which the redirect script
+  // in the <head> of the English pages reads.
   function initLang() {
-    var stored = localStorage.getItem('flx-lang');
-    var browser = (navigator.language || 'en').toLowerCase().indexOf('de') === 0 ? 'de' : 'en';
-    applyLang(stored || browser);
-    document.querySelectorAll('.lang-switch button').forEach(function (btn) {
-      btn.addEventListener('click', function () { applyLang(btn.dataset.lang); });
+    applyLang(document.documentElement.lang === 'de' ? 'de' : 'en');
+    document.querySelectorAll('.lang-switch a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        try { localStorage.setItem('flx-lang', link.dataset.lang); } catch (e) { /* storage blocked */ }
+      });
     });
   }
 
