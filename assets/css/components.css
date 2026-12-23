@@ -1724,3 +1724,23 @@ a.stat__label { text-decoration: underline; text-underline-offset: 0.2em; }
   .spec-table--versus tbody th { grid-column: 1 / -1; }
   .spec-table--versus thead th:first-child { display: none; }
 }
+
+/* Element symbols such as Cu must keep their case. */
+.eyebrow.keep-case, .img-ph__caption.keep-case { text-transform: none; }
+
+/* Product pages: property, method and one column per grade. */
+.article-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+.article-section h2 + .spec-table { margin-top: var(--space-5); }
+.spec-table--grades th { text-transform: none; letter-spacing: 0; width: 32%; }
+.spec-table--grades thead th { color: var(--text); width: auto; }
+.spec-table--grades td:nth-child(2) { font-size: var(--fs-100); color: var(--text-soft); }
+.spec-table--grades tr > :nth-child(n+3) { text-align: right; }
+@media (max-width: 767px) {
+  .spec-table--grades, .spec-table--grades thead, .spec-table--grades tbody { display: block; }
+  .spec-table--grades tr { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1) var(--space-4); padding-block: var(--space-3); border-bottom: 1px solid var(--border-soft); }
+  .spec-table--grades tbody tr:last-child { border-bottom: 0; }
+  .spec-table--grades th, .spec-table--grades td { padding: 0; border: 0; width: auto; }
+  .spec-table--grades tr > :nth-child(n+3) { text-align: left; }
+  .spec-table--grades thead th:nth-child(-n+2) { display: none; }
+  .spec-table--grades td:nth-child(2) { text-align: right; }
+}

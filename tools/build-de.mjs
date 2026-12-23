@@ -14,7 +14,8 @@ import vm from 'node:vm';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SITE = 'https://www.miona-powders.com/';
 const PAGES = ['index', 'products', 'company', 'news', 'contact', 'career', 'imprint', 'privacy',
-  'knowledge', 'copper-powder-lpbf', 'european-copper-powder', 'mechanical-vs-gas-atomised', 'copper-powder-faq'];
+  'knowledge', 'copper-powder-lpbf', 'european-copper-powder', 'mechanical-vs-gas-atomised', 'copper-powder-faq',
+  'mp-am-copper-powder', 'mp-pm-copper-powder'];
 const NOINDEX = ['career'];
 
 // German <title> and meta description per page.
@@ -41,6 +42,10 @@ const META = {
     'Mechanisch hergestelltes und gasverdüstes Kupferpulver im Vergleich: Energiebedarf, Laserabsorption bei 1.070 nm, Leitfähigkeit nach dem Sintern und Verfügbarkeit.'],
   'copper-powder-faq': ['Häufige Fragen zu Kupferpulver | Miona Powders',
     'Kurze Antworten zum Kupferpulver von Miona Powders: Verfahren, Reinheit, Laserabsorption, Leitfähigkeit, Herkunft, Energiebedarf, Muster, Zertifikate und Preis.'],
+  'mp-am-copper-powder': ['Kupferpulver für die additive Fertigung: MP-AM | Miona Powders',
+    'MP-AM Kupferpulver für LPBF und DED: Klassen 20–63 µm und 63–100 µm, Kupfergehalt ≥ 99,95 %, 50 % Absorption bei 1.070 nm. Alle Kennwerte und Datenblatt.'],
+  'mp-pm-copper-powder': ['Kupferpulver zum Pressen und Sintern: MP-PM | Miona Powders',
+    'MP-PM Kupferpulver zum Pressen und Sintern: bis 98,9 % relative Dichte und 95 % IACS nach dem Sintern. Klassen 20–100 µm und 45–150 µm, alle Kennwerte und Datenblatt.'],
   'copper-powder-lpbf': ['Kupferpulver für LPBF mit Infrarotlaser | Miona Powders',
     'Kupferpulver für Laser Powder Bed Fusion bei 1.070 nm: MP-AM absorbiert 50 % des Laserlichts, gasverdüstes Referenzpulver 18 %. Kennwerte, Messmethode und aktueller Stand.'],
 };
@@ -262,6 +267,28 @@ function seoBlock(html, page, de) {
         author: ORG,
         publisher: ORG,
         ...article[1],
+      });
+    }
+    const grade = {
+      'mp-am-copper-powder': ['am', 'mp-am-powder.jpg', 'miona-powders-mp-am-cu-h-data-sheet.pdf'],
+      'mp-pm-copper-powder': ['pm', 'mp-pm-sem.jpg', 'miona-powders-mp-pm-cu-data-sheet.pdf'],
+    }[page];
+    if (grade) {
+      const g = t.prod[grade[0]];
+      graph.push({
+        '@type': 'Product',
+        '@id': url(page, de) + '#product',
+        name: g.code + (de ? ' Kupferpulver' : ' copper powder'),
+        url: url(page, de),
+        image: asset('img/' + grade[1]),
+        description: g.answer,
+        material: de ? 'Kupfer' : 'Copper',
+        brand: { '@type': 'Brand', name: 'MIONA Powders' },
+        manufacturer: ORG,
+        subjectOf: { '@type': 'DigitalDocument', name: t.prod.common.pdf, url: asset('pdf/' + grade[2]), encodingFormat: 'application/pdf', inLanguage: 'en' },
+        additionalProperty: Object.values(g.tables).flatMap(({ cols, rows }) => rows.flatMap((r) => cols.map((c, i) => ({
+          '@type': 'PropertyValue', name: `${r[0]} (${c})`, value: r[i + 2], ...(r[1] !== '–' && { measurementTechnique: r[1] }),
+        })))),
       });
     }
     if (page === 'copper-powder-faq') {

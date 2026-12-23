@@ -67,6 +67,7 @@ Google und KI-Systeme. Die Angaben stehen in `tools/build-de.mjs`.
 | `assets/js/i18n.js` | Alle Texte, Englisch und Deutsch |
 | `assets/css/`, `assets/js/` | Gestaltung und Funktionen |
 | `assets/img/`, `assets/video/` | Bilder und Videos |
+| `assets/pdf/` | Datenblätter. Bei neuer Version auch die Werte im Block `prod` in `i18n.js` und auf der Produktseite ändern |
 | `tools/build-de.mjs` | Erzeugt `de/`, `sitemap.xml` und die `seo`-Blöcke |
 | `sitemap.xml` | Seitenliste für Suchmaschinen, automatisch erzeugt |
 | `CNAME` | Domain für GitHub Pages, nicht ändern |

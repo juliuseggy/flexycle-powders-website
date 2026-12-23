@@ -252,6 +252,91 @@ window.FLX_I18N = {
         applications: "Press &amp; sinter components, bearings, structural parts"
       }
     },
+    prod: {
+      common: {
+        pdf: "Data sheet (PDF, English)",
+        cta: "Discuss requirements",
+        prop: "Property",
+        method: "Method",
+        spec: "Powder specification",
+        state: "What the values stand for",
+        link: "All values and data sheet",
+        navAm: "MP-AM for additive manufacturing",
+        navPm: "MP-PM for pressing and sintering",
+        sintered: "Properties after sintering"
+      },
+      am: {
+        code: "MP-AM Cu (H)",
+        title: "Copper powder for additive manufacturing: MP-AM",
+        answer: "MP-AM Cu (H) is a spherical copper powder for additive manufacturing and powder metallurgy. It comes in two grades, 20–63 µm and 63–100 µm, contains at least 99.95 % copper and absorbs 50 % of laser light at 1,070 nm. Miona Powders makes it from industrial residues of the electronics industry, purely mechanically and without melting.",
+        aboutTitle: "Two grades for different processes",
+        p1: "Grade 20/63 is the usual size range for laser powder bed fusion (LPBF). Grade 63/100 is coarser and suits processes that work with larger particles, such as directed energy deposition (DED).",
+        p2: "Production takes around 650 kWh per tonne. That is up to 97 % less energy than gas atomisation.",
+        alt: "Two heaps of MP-AM copper powder on a white surface",
+        caption: "MP-AM Cu (H) powder",
+        note: "Typical values, measured on laboratory and pilot batches at TU Bergakademie Freiberg. The data sheet is preliminary; qualification at production scale is under way.",
+        tables: {
+          spec: {
+            cols: ["Grade 20/63", "Grade 63/100"],
+            rows: [
+              ["Copper content", "Electrogravimetry", "≥ 99.95 %", "≥ 99.95 %"],
+              ["Oxygen content", "Carrier gas hot extraction", "0.02–0.04 %", "0.02–0.04 %"],
+              ["Other elements, total", "ICP-OES", "≤ 0.03 %", "≤ 0.03 %"],
+              ["Particle size range", "Air jet sieving", "20–63 µm", "63–100 µm"],
+              ["D10 / D50 / D90", "ISO 13322-2", "36 / 49 / 64 µm", "65 / 81 / 104 µm"],
+              ["Sphericity", "ISO 13322-2", "0.9", "0.9"],
+              ["Apparent density", "ISO 3923-1", "4.02 g/cm³", "3.85 g/cm³"],
+              ["Tap density", "ISO 3953", "4.8 g/cm³", "4.4 g/cm³"],
+              ["Hausner ratio", "Calculated", "1.20", "1.14"],
+              ["Flow rate (Hall)", "ISO 4490", "15.5 s/50 g", "17 s/50 g"]
+            ]
+          }
+        }
+      },
+      pm: {
+        code: "MP-PM Cu",
+        title: "Copper powder for pressing and sintering: MP-PM",
+        answer: "MP-PM Cu is a copper powder for pressing and sintering in the grades 20–100 µm and 45–150 µm. Sintered samples reach 92 % IACS after cold pressing and 95 % IACS after spark plasma sintering. Miona Powders makes it from industrial residues of the electronics industry, purely mechanically and without melting.",
+        aboutTitle: "Behaviour in pressing and sintering",
+        p1: "The powder compacts better than spherical gas-atomised copper. Cold pressing at 500 MPa gives a relative green density of about 88 %, and parts shrink by less than 1 % during sintering.",
+        p2: "After spark plasma sintering the microstructure is finer than with gas-atomised powder, which gives higher hardness and yield strength. Green strength reaches 90 % of water-atomised copper.",
+        alt: "Electron micrograph of rounded MP-PM copper particles, scale bar 100 µm",
+        caption: "MP-PM Cu powder, SEM at 432×, IEC TU Bergakademie Freiberg",
+        note: "Typical values, measured on laboratory and pilot batches at TU Bergakademie Freiberg and TU Chemnitz; some powder values are calculated. The data sheet is preliminary; qualification at production scale is under way.",
+        tables: {
+          sintered: {
+            cols: ["Cold pressed + sintered", "Spark plasma sintered"],
+            rows: [
+              ["Relative density", "Archimedes", "94.4 %", "98.9 %"],
+              ["Hardness", "Vickers", "42 HV 0.3", "58 HV 0.3"],
+              ["Electrical conductivity", "–", "53.5 MS/m", "55.2 MS/m"],
+              ["Conductivity in % IACS", "Calculated", "92 %", "95 %"],
+              ["Yield strength Rp0.2", "Mini tensile test", "62 MPa", "94 MPa"],
+              ["Proof stress Rp0.02", "Mini tensile test", "44 MPa", "63 MPa"],
+              ["Tensile strength Rm", "Mini tensile test", "100 MPa", "146 MPa"],
+              ["Uniform elongation Ag", "Mini tensile test", "5 %", "7 %"],
+              ["Young’s modulus", "Mini tensile test", "108 GPa", "108 GPa"]
+            ]
+          },
+          spec: {
+            cols: ["Grade 20/100", "Grade 45/150"],
+            rows: [
+              ["Copper content", "Electrogravimetry", "> 99.7 %", "> 99.7 %"],
+              ["Particle size range", "Air jet sieving", "20–100 µm", "45–150 µm"],
+              ["D10 / D50 / D90", "ISO 13322-2", "42 / 70 / 101 µm", "78 / 115 / 151 µm"],
+              ["SPAN (D90 − D10) / D50", "ISO 13322-2", "0.84", "0.63"],
+              ["Sphericity", "ISO 13322-2", "> 0.9", "> 0.9"],
+              ["Apparent density", "ISO 3923-1", "4.0 g/cm³", "3.8 g/cm³"],
+              ["Tap density", "ISO 3953", "4.56 g/cm³", "4.4 g/cm³"],
+              ["Hausner ratio", "Calculated", "1.14", "1.16"],
+              ["Flow rate (Hall)", "ISO 4490", "16 s/50 g", "17.5 s/50 g"],
+              ["Pycnometer density", "Gas pycnometry", "8.89 g/cm³", "8.89 g/cm³"],
+              ["Green strength vs. water-atomised copper", "–", "90 %", "90 %"]
+            ]
+          }
+        }
+      }
+    },
     know: {
       "more": "More on this topic",
       "cta": {
@@ -1019,6 +1104,91 @@ window.FLX_I18N = {
           feedstock: "100% recycelt"
         },
         applications: "Press-Sinter-Bauteile, Lager, Strukturbauteile"
+      }
+    },
+    prod: {
+      common: {
+        pdf: "Datenblatt (PDF, Englisch)",
+        cta: "Anforderungen besprechen",
+        prop: "Eigenschaft",
+        method: "Methode",
+        spec: "Pulverkennwerte",
+        state: "Wofür die Werte stehen",
+        link: "Alle Kennwerte und Datenblatt",
+        navAm: "MP-AM für additive Fertigung",
+        navPm: "MP-PM zum Pressen und Sintern",
+        sintered: "Eigenschaften nach dem Sintern"
+      },
+      am: {
+        code: "MP-AM Cu (H)",
+        title: "Kupferpulver für die additive Fertigung: MP-AM",
+        answer: "MP-AM Cu (H) ist ein sphärisches Kupferpulver für additive Fertigung und Pulvermetallurgie. Es gibt zwei Klassen, 20–63 µm und 63–100 µm. Das Pulver enthält mindestens 99,95 % Kupfer und absorbiert 50 % des Laserlichts bei 1.070 nm. Miona Powders stellt es aus industriellen Reststoffen der Elektronikindustrie her, rein mechanisch und ohne Einschmelzen.",
+        aboutTitle: "Zwei Klassen für verschiedene Verfahren",
+        p1: "Die Klasse 20/63 deckt den üblichen Korngrößenbereich für Laser Powder Bed Fusion (LPBF) ab. Die Klasse 63/100 ist gröber und passt zu Verfahren mit größeren Partikeln, etwa Directed Energy Deposition (DED).",
+        p2: "Die Herstellung braucht rund 650 kWh pro Tonne. Das sind bis zu 97 % weniger Energie als bei der Gasverdüsung.",
+        alt: "Zwei Häufchen MP-AM-Kupferpulver auf weißer Fläche",
+        caption: "Pulver MP-AM Cu (H)",
+        note: "Typische Werte, gemessen an Labor- und Pilotchargen an der TU Bergakademie Freiberg. Das Datenblatt ist vorläufig, die Qualifizierung im Produktionsmaßstab läuft.",
+        tables: {
+          spec: {
+            cols: ["Klasse 20/63", "Klasse 63/100"],
+            rows: [
+              ["Kupfergehalt", "Elektrogravimetrie", "≥ 99,95 %", "≥ 99,95 %"],
+              ["Sauerstoffgehalt", "Trägergas-Heißextraktion", "0,02–0,04 %", "0,02–0,04 %"],
+              ["Andere Elemente, Summe", "ICP-OES", "≤ 0,03 %", "≤ 0,03 %"],
+              ["Korngrößenbereich", "Luftstrahlsiebung", "20–63 µm", "63–100 µm"],
+              ["D10 / D50 / D90", "ISO 13322-2", "36 / 49 / 64 µm", "65 / 81 / 104 µm"],
+              ["Sphärizität", "ISO 13322-2", "0,9", "0,9"],
+              ["Fülldichte", "ISO 3923-1", "4,02 g/cm³", "3,85 g/cm³"],
+              ["Klopfdichte", "ISO 3953", "4,8 g/cm³", "4,4 g/cm³"],
+              ["Hausner-Faktor", "Berechnet", "1,20", "1,14"],
+              ["Fließrate (Hall)", "ISO 4490", "15,5 s/50 g", "17 s/50 g"]
+            ]
+          }
+        }
+      },
+      pm: {
+        code: "MP-PM Cu",
+        title: "Kupferpulver zum Pressen und Sintern: MP-PM",
+        answer: "MP-PM Cu ist ein Kupferpulver zum Pressen und Sintern in den Klassen 20–100 µm und 45–150 µm. Gesinterte Proben erreichen nach dem Kaltpressen 92 % IACS, nach dem Spark Plasma Sintering 95 % IACS. Miona Powders stellt es aus industriellen Reststoffen der Elektronikindustrie her, rein mechanisch und ohne Einschmelzen.",
+        aboutTitle: "Verhalten beim Pressen und Sintern",
+        p1: "Das Pulver lässt sich besser verdichten als sphärisches, gasverdüstes Kupfer. Kaltpressen bei 500 MPa ergibt eine relative Gründichte von etwa 88 %, und beim Sintern schwinden die Teile um weniger als 1 %.",
+        p2: "Nach dem Spark Plasma Sintering ist das Gefüge feiner als bei gasverdüstem Pulver. Das ergibt eine höhere Härte und Dehngrenze. Die Grünfestigkeit erreicht 90 % des Werts von wasserverdüstem Kupfer.",
+        alt: "Elektronenmikroskopie rundlicher MP-PM-Kupferpartikel, Maßstab 100 µm",
+        caption: "Pulver MP-PM Cu, REM bei 432×, IEC TU Bergakademie Freiberg",
+        note: "Typische Werte, gemessen an Labor- und Pilotchargen an der TU Bergakademie Freiberg und der TU Chemnitz, einige Pulverwerte sind berechnet. Das Datenblatt ist vorläufig, die Qualifizierung im Produktionsmaßstab läuft.",
+        tables: {
+          sintered: {
+            cols: ["Kaltgepresst + gesintert", "Spark Plasma Sintering"],
+            rows: [
+              ["Relative Dichte", "Archimedes", "94,4 %", "98,9 %"],
+              ["Härte", "Vickers", "42 HV 0,3", "58 HV 0,3"],
+              ["Elektrische Leitfähigkeit", "–", "53,5 MS/m", "55,2 MS/m"],
+              ["Leitfähigkeit in % IACS", "Berechnet", "92 %", "95 %"],
+              ["Dehngrenze Rp0,2", "Mini-Zugversuch", "62 MPa", "94 MPa"],
+              ["Dehngrenze Rp0,02", "Mini-Zugversuch", "44 MPa", "63 MPa"],
+              ["Zugfestigkeit Rm", "Mini-Zugversuch", "100 MPa", "146 MPa"],
+              ["Gleichmaßdehnung Ag", "Mini-Zugversuch", "5 %", "7 %"],
+              ["E-Modul", "Mini-Zugversuch", "108 GPa", "108 GPa"]
+            ]
+          },
+          spec: {
+            cols: ["Klasse 20/100", "Klasse 45/150"],
+            rows: [
+              ["Kupfergehalt", "Elektrogravimetrie", "> 99,7 %", "> 99,7 %"],
+              ["Korngrößenbereich", "Luftstrahlsiebung", "20–100 µm", "45–150 µm"],
+              ["D10 / D50 / D90", "ISO 13322-2", "42 / 70 / 101 µm", "78 / 115 / 151 µm"],
+              ["SPAN (D90 − D10) / D50", "ISO 13322-2", "0,84", "0,63"],
+              ["Sphärizität", "ISO 13322-2", "> 0,9", "> 0,9"],
+              ["Fülldichte", "ISO 3923-1", "4,0 g/cm³", "3,8 g/cm³"],
+              ["Klopfdichte", "ISO 3953", "4,56 g/cm³", "4,4 g/cm³"],
+              ["Hausner-Faktor", "Berechnet", "1,14", "1,16"],
+              ["Fließrate (Hall)", "ISO 4490", "16 s/50 g", "17,5 s/50 g"],
+              ["Pyknometerdichte", "Gaspyknometrie", "8,89 g/cm³", "8,89 g/cm³"],
+              ["Grünfestigkeit ggü. wasserverdüstem Kupfer", "–", "90 %", "90 %"]
+            ]
+          }
+        }
       }
     },
     know: {
