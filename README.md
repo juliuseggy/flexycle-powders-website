@@ -75,6 +75,9 @@ hat. Zum Korrigieren die Tabelle im Block `prod` in `i18n.js` (`en` und `de`) un
 der HTML-Datei ändern: Wert eintragen und „Zu prüfen“ durch die Messmethode ersetzen.
 Nach der Freigabe die Zeile mit `draft-note` in der HTML-Datei löschen.
 
+Die Vergleichstabelle in `products.html` nutzt dieselben Texte aus `prod`. Bei geänderten
+Werten dort auch den englischen Text anpassen und bei geprüften Werten das `*` entfernen.
+
 ## Neue Seite anlegen
 
 1. Eine bestehende HTML-Datei im Hauptordner kopieren. Canonical, `hreflang`-Links

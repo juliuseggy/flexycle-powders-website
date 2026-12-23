@@ -1,6 +1,6 @@
 /* ==========================================================================
    MIONA Powders — Main
-   Mobile nav, generic scroll-reveal, stat count-up, datasheet print trigger.
+   Mobile nav, generic scroll-reveal, stat count-up.
    Runs after i18n.js (loaded first) so translated text is already in place.
    ========================================================================== */
 
@@ -107,44 +107,10 @@
     els.forEach(function (el) { io.observe(el); });
   }
 
-  function initPrint() {
-    document.querySelectorAll('[data-print]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var grade = btn.getAttribute('data-print');
-        document.body.classList.add('printing-' + grade);
-        window.print();
-      });
-    });
-    window.addEventListener('afterprint', function () {
-      document.body.className = document.body.className.replace(/\bprinting-\S+/g, '').trim();
-    });
-  }
-
   function initBlurFadeStagger() {
     document.querySelectorAll('[data-blur-group]').forEach(function (group) {
       group.querySelectorAll('.blur-fade').forEach(function (el, i) {
         el.style.setProperty('--reveal-delay', (i * 90) + 'ms');
-      });
-    });
-  }
-
-  // Product tilt cards (products.html): mouse-reactive 3D tilt, ported from
-  // a pasted React component's pointer-tracked rotateX/rotateY handlers.
-  function initTiltCards() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    document.querySelectorAll('.tilt-card').forEach(function (card) {
-      card.addEventListener('mousemove', function (e) {
-        var rect = card.getBoundingClientRect();
-        var x = e.clientX - rect.left;
-        var y = e.clientY - rect.top;
-        var rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -8;
-        var rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 8;
-        card.style.transition = 'transform 100ms ease-out';
-        card.style.transform = 'perspective(1000px) rotateX(' + rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg) scale3d(1.03, 1.03, 1.03)';
-      });
-      card.addEventListener('mouseleave', function () {
-        card.style.transition = 'transform 400ms ease-in-out';
-        card.style.transform = '';
       });
     });
   }
@@ -371,10 +337,8 @@
     initReveal();
     initBlurFade();
     initStats();
-    initPrint();
     initSpotlightCards();
     initTeamShowcase();
-    initTiltCards();
     initGallery();
     initFilm();
     initFundingMarquee();

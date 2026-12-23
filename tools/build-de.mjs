@@ -27,8 +27,8 @@ const NOINDEX = ['career'];
 const META = {
   index: ['MIONA Powders — Kupferpulver aus recycelten Kupferreststoffen',
     'MIONA Powders macht aus dünnwandigen Kupferreststoffen Kupferpulver für additive Fertigung und Sintern — rein mechanisch und mit über 97 % weniger Energie als bei der Gasverdüsung.'],
-  products: ['MIONA Powders — Kupferpulver: sechs Klassen von <20 bis 150 µm',
-    'MP-20, -BJ, -AM, -EBM, -Si und -PM: sechs Klassen recyceltes Kupferpulver von unter 20 bis 150 µm für additive Fertigung, Pressen und Sintern.'],
+  products: ['Kupferpulver für 3D-Druck, Pressen und Sintern | Miona Powders',
+    'Recyceltes Kupferpulver von unter 20 bis 150 µm in sechs Klassen: Korngröße, Reinheit, Fülldichte und Fließrate im Vergleich, mit Datenblättern und Musteranfrage.'],
   company: ['MIONA Powders — Unternehmen',
     'MIONA Powders ist eine Ausgründung aus der TU Bergakademie Freiberg und macht aus metallischen Produktionsrückständen Kupferpulver.'],
   news: ['MIONA Powders — Neuigkeiten',
@@ -135,7 +135,8 @@ const plain = (s) => s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/
   .replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\u00ad/g, '');
 const asset = (path) => SITE + 'assets/' + path;
 const ORG = { '@id': SITE + '#organization' };
-const GRADES = { fcp20: 'MP-20', fcpbj: 'MP-BJ', fcpam: 'MP-AM', fcpebm: 'MP-EBM', fcpsi: 'MP-Si', fcppm: 'MP-PM' };
+const GRADES = ['mp-20', 'mp-bj', 'mp-am', 'mp-ebm', 'mp-si', 'mp-pm'];
+const GRADE_KEYS = ['g20', 'bj', 'am', 'ebm', 'si', 'pm'];
 
 // Matches the imprint. The company is not founded yet, so no legal form,
 // founding date or register number here. Update after incorporation.
@@ -185,29 +186,11 @@ const film = (t) => ({
   publisher: ORG,
 });
 
+// The overview only lists the grades; values are in the Product data of each product page.
 const products = (t, de) => ({
   '@type': 'ItemList',
   name: plain(t.products.title),
-  itemListElement: Object.entries(GRADES).map(([id, name], i) => ({
-    '@type': 'ListItem',
-    position: i + 1,
-    item: {
-      '@type': 'Product',
-      '@id': url('products', de) + '#' + id,
-      name: `${name} ${de ? 'Kupferpulver' : 'copper powder'}`,
-      url: url('products', de) + '#' + id,
-      image: asset(`img/product-${id}.jpg`),
-      description: plain(t.products[id].desc),
-      category: plain(t.products[id].eyebrow),
-      material: de ? 'Kupfer' : 'Copper',
-      brand: { '@type': 'Brand', name: 'MIONA Powders' },
-      manufacturer: ORG,
-      additionalProperty: [
-        ...Object.entries(t.products[id].specs).map(([k, v]) => [t.products.specLabels[k], v]),
-        [t.products.applicationsLabel, t.products[id].applications],
-      ].map(([label, value]) => ({ '@type': 'PropertyValue', name: plain(label), value: plain(value) })),
-    },
-  })),
+  itemListElement: GRADES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: url(g + '-copper-powder', de), name: t.prod[GRADE_KEYS[i]].title })),
 });
 
 // ---- Articles ----
@@ -376,7 +359,7 @@ function seoBlock(html, page, de, article_) {
       });
     }
     const article = {
-      'copper-powder-lpbf': [t.lpbf, { about: { '@id': url('products', de) + '#fcpam' }, citation: 'https://doi.org/10.3390/jmmp9090320' }],
+      'copper-powder-lpbf': [t.lpbf, { about: { '@id': url('mp-am-copper-powder', de) + '#product' }, citation: 'https://doi.org/10.3390/jmmp9090320' }],
       'european-copper-powder': [t.know.europe, {}],
       'mechanical-vs-gas-atomised': [t.know.compare, {}],
     }[page];

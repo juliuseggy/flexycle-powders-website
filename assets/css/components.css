@@ -974,78 +974,6 @@
 }
 
 /* ---------------------------------------------------------------------- */
-/* Product tilt card — mouse-reactive 3D tilt, morphology glyph as the      */
-/* full-bleed backdrop, headline particle-size spec as the standout tag.    */
-/* Adapted from a pasted React/Tailwind "InteractiveProductCard" prompt:    */
-/* same 3D-tilt-on-mousemove interaction and glass-header/tag/dots layout,  */
-/* rebuilt in plain CSS/JS (initTiltCards in main.js) with the product's    */
-/* own morphology-glyph art instead of stock photography, and the dots      */
-/* repurposed to mark this grade's position among the four (Si→AM→PM→G).   */
-/* ---------------------------------------------------------------------- */
-.tilt-card {
-  position: relative;
-  width: 100%;
-  max-width: 380px;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.55);
-  cursor: pointer;
-  transition: transform 400ms var(--ease-out);
-}
-.tilt-card__photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.tilt-card__scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(10, 36, 38, 0.92) 0%, rgba(10, 36, 38, 0.4) 55%, transparent 100%);
-}
-.tilt-card__content {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  padding: var(--space-5);
-}
-.tilt-card__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(251, 250, 248, 0.16);
-  background: rgba(251, 250, 248, 0.07);
-  backdrop-filter: blur(10px);
-}
-.tilt-card__title { font-size: var(--fs-500); color: var(--text); margin: 0; }
-.tilt-card__tagline { font-size: var(--fs-100); color: rgba(251, 250, 248, 0.72); margin: var(--space-1) 0 0; }
-.tilt-card__mark { width: 26px; height: auto; flex-shrink: 0; }
-.tilt-card__tag {
-  align-self: flex-start;
-  margin-top: var(--space-4);
-  padding: var(--space-2) var(--space-4);
-  border-radius: 999px;
-  background: rgba(10, 36, 38, 0.6);
-  backdrop-filter: blur(6px);
-  font-family: var(--font-mono);
-  font-size: var(--fs-200);
-  font-weight: 600;
-  color: var(--text);
-}
-.tilt-card__dots { margin-top: auto; display: flex; justify-content: center; gap: var(--space-2); padding-top: var(--space-4); }
-.tilt-card__dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(251, 250, 248, 0.3); }
-.tilt-card__dots span.is-active { background: var(--text); }
-@media (prefers-reduced-motion: reduce) {
-  .tilt-card { transition: none; }
-}
-
-/* ---------------------------------------------------------------------- */
 /* Spec table (datasheet)                                                  */
 /* ---------------------------------------------------------------------- */
 .spec-table {
@@ -1069,49 +997,6 @@
 }
 .spec-table td { font-family: var(--font-mono); }
 .spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: 0; }
-
-.product-section {
-  padding-block: var(--space-9);
-  position: relative;
-}
-/* Divider between grades. A full-bleed 1px border cuts the page into stacked
-   panels; this is the same rule with both ends dissolved, so it separates the
-   grades without drawing a hard edge across the layout. */
-.product-section::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--border-soft) 18%,
-    var(--border-soft) 82%,
-    transparent 100%
-  );
-}
-.product-section__grid {
-  display: grid;
-  gap: var(--space-7);
-}
-@media (min-width: 900px) {
-  .product-section__grid { grid-template-columns: 1fr 1.1fr; align-items: start; }
-  /* Alternates the image/card side per grade (Si/PM text-left, AM/G text-right)
-     via `order` rather than swapping markup, so reading/DOM order stays the
-     same regardless of which side the card visually lands on. */
-  .product-section--reverse .product-section__grid { grid-template-columns: 1.1fr 1fr; }
-  .product-section--reverse .product-section__grid > :first-child { order: 2; }
-  .product-section--reverse .product-section__grid > :last-child { order: 1; }
-}
-.product-section__meta {
-  font-family: var(--font-mono);
-  font-size: var(--fs-100);
-  color: var(--structure);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
-}
 
 /* ---------------------------------------------------------------------- */
 /* Forms                                                                    */
@@ -1351,14 +1236,6 @@
   .funding-marquee__group .funding-marquee__logo--iart { height: 42px; }
   .funding-marquee.is-running .funding-marquee__group { padding-right: var(--space-6); }
 }
-
-/* ---------------------------------------------------------------------- */
-/* Print button                                                             */
-/* ---------------------------------------------------------------------- */
-.print-btn svg { width: 16px; height: 16px; }
-/* Datasheet buttons are hidden for now (markup and print logic stay in place).
-   Delete this rule to show them again. */
-.btn.print-btn { display: none; }
 
 /* ---------------------------------------------------------------------- */
 /* Reveal-on-scroll (generic, respects reduced-motion via base.css)        */
@@ -1798,4 +1675,30 @@ a.stat__label { text-decoration: underline; text-underline-offset: 0.2em; }
 @media (max-width: 599px) {
   .range-chart__row { grid-template-columns: 1fr auto; gap: var(--space-2) var(--space-4); }
   .range-chart__track { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* Products overview: one row per grade, then the comparison table. */
+.grade-list { margin-top: var(--space-5); border-top: 1px solid var(--border); }
+.grade-row { display: grid; grid-template-columns: 5.5rem 1fr; gap: var(--space-3) var(--space-5); padding-block: var(--space-5); border-bottom: 1px solid var(--border); scroll-margin-top: 6rem; }
+.grade-row > img { width: 5.5rem; height: 5.5rem; object-fit: cover; border-radius: var(--radius-md); }
+.grade-row > div { min-width: 0; }
+.grade-row h3 { margin: var(--space-2) 0 0; font-size: var(--fs-400); hyphens: auto; overflow-wrap: break-word; }
+.grade-row h3 a { color: var(--text); text-decoration: none; }
+.grade-row h3 a:hover { color: var(--accent-soft); }
+.grade-row .article-meta { margin: 0; }
+.grade-row__text { grid-column: 1 / -1; color: var(--text-soft); }
+.grade-row__text p { margin: 0 0 var(--space-3); max-width: 60ch; }
+.grade-row__links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+.grade-row__text .grade-row__links { margin-bottom: 0; }
+.table-scroll { margin-top: var(--space-5); overflow-x: auto; }
+.spec-table--overview th { width: auto; text-transform: none; letter-spacing: 0; }
+.spec-table--overview thead th { color: var(--text); }
+.spec-table--overview td { white-space: nowrap; }
+.spec-table--overview tbody th { position: sticky; left: 0; background: var(--bg); white-space: nowrap; }
+.table-note { margin: var(--space-4) 0 0; max-width: 90ch; font-size: var(--fs-100); color: var(--text-soft); }
+@media (min-width: 600px) { .grade-row h3 { font-size: var(--fs-500); } }
+@media (min-width: 960px) {
+  .grade-row { grid-template-columns: 7rem 1fr 1.4fr; align-items: start; }
+  .grade-row > img { width: 7rem; height: 7rem; }
+  .grade-row__text { grid-column: auto; }
 }

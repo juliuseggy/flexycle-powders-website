@@ -21,7 +21,6 @@ window.FLX_I18N = {
       viewGrades: "View the powder grades",
       talkToUs: "Talk to us",
       requestQuote: "Request a quote",
-      printDatasheet: "Print / save as PDF",
       jumpTo: "Jump to"
     },
     footer: {
@@ -58,7 +57,7 @@ window.FLX_I18N = {
       eyebrow: "Deep tech · recycled copper powder",
       title: "From Scrap to Powder. From Waste to Value.",
       titleHtml: "From Scrap to Powder.<br>From Waste to Value.",
-      lede: "MIONA Powders turns thin-walled copper residues into high-performance powder. Our patented process is purely mechanical — no melting, no inert gas — and sorts the powder into six grades by particle size.",
+      lede: "Miona Powders makes copper powder for additive manufacturing, pressing and sintering: purely mechanically, from industrial residues of the electronics industry. Our patented process needs no melting and no inert gas.",
       spectrumLabel: "Particle-size spectrum",
       spectrumCta: "See all six grades →",
       stats: [
@@ -135,120 +134,62 @@ window.FLX_I18N = {
     },
     products: {
       eyebrow: "Product range",
-      title: "Six grades, one spectrum.",
-      lede: "Every MP grade sits at a defined position on the particle-size spectrum below — from ultrafine sintering powder to broad press-and-sinter granulate. Several grades' cuts overlap, so each gets its own row. Select a grade to jump to its datasheet.",
-      spectrumHint: "Click a grade for its full datasheet",
+      title: "Copper powder for additive manufacturing, pressing and sintering",
+      lede: "Miona Powders makes copper powder in six grades from under 20 to 150 µm: purely mechanically, without melting and from 100 % recycled copper. Select a grade to see its values and applications.",
+      spectrumHint: "Click a grade for all values",
       customFraction: "Need a cut outside these six? We also classify to custom particle-size fractions on request.",
-      specLabels: {
-        particleSize: "Particle size",
-        sphericity: "Sphericity",
-        morphology: "Morphology",
-        apparentDensity: "Apparent density",
-        tapDensity: "Tap density",
-        bulkDensity: "Bulk density",
-        specificSurface: "Specific surface",
-        flowability: "Flowability (Hall)",
-        greenStrength: "Green strength",
-        absorption: "Laser absorption (1070 nm)",
-        copperContent: "Copper content",
-        oxygenContent: "Oxygen content",
-        consolidationRoute: "Consolidation route",
-        feedstock: "Feedstock"
-      },
+      gradesTitle: "Choosing a copper powder by process",
+      tableTitle: "Key values compared",
+      grade: "Grade",
+      tableNote: "Typical values from laboratory and pilot batches. The values for MP-EBM and MP-Si come from the MP-AM and MP-PM data sheets. * Target or approximate value without a published measurement; open: not published yet.",
+      samplesTitle: "Samples and quantities",
+      samples: ["We are in the pilot phase and discuss test quantities individually. Tell us your process, machine, particle size and the quantity you need, and we will suggest a suitable grade.", "The price depends on grade, quantity and requirements."],
+      specLabels: { particleSize: "Particle size" },
       applicationsLabel: "Applications",
       fcp20: {
         photoAlt: "Micrograph of MP-20 particles",
         eyebrow: "Sintering &amp; electronics · ultrafine",
-        tagline: "Ultrafine powder for sinter-active electronics.",
-        desc: "MP-20 is classified below 20 µm for maximum specific surface area, giving it high sinter activity in conductive pastes, contacts and fine sintered structures.",
-        specs: {
-          particleSize: "&lt;20 µm",
-          sphericity: "&gt;0.9",
-          specificSurface: "High (BET)",
-          tapDensity: "~3.8 g/cm³",
-          copperContent: "&gt;99.9%",
-          feedstock: "100% recycled"
-        },
+        short: "Fine copper powder with a large surface. This helps sintering and allows thin layers and small structures.",
+        specs: { particleSize: "&lt;20 µm" },
         applications: "Electronics, sintered contacts, conductive pastes"
       },
       fcpbj: {
         photoAlt: "Micrograph of MP-BJ particles",
         eyebrow: "Additive manufacturing · Binder Jetting",
-        tagline: "Fine spherical powder for binder jetting.",
+        short: "Copper powder for even powder layers in binder jetting. The part is sintered after printing.",
         desc: "Classified for consistent recoating and high green density in binder-jet printing, MP-BJ supports fine feature resolution ahead of the sintering step to full density.",
-        specs: {
-          particleSize: "20–45 µm",
-          sphericity: "&gt;0.9",
-          flowability: "~16 s/50 g",
-          apparentDensity: "~4.5 g/cm³",
-          copperContent: "&gt;99.9%",
-          feedstock: "100% recycled"
-        },
+        specs: { particleSize: "20–45 µm" },
         applications: "Binder jetting, complex geometries, batch AM production"
       },
       fcpam: {
         photoAlt: "Micrograph of MP-AM particles",
         eyebrow: "Additive manufacturing · LPBF/DED",
-        tagline: "Spherical powder built for laser processing.",
-        desc: "Spheroidal and free-flowing, MP-AM is tailored to laser powder bed fusion and directed energy deposition. Its rough surface absorbs about twice as much 1070 nm laser light as gas-atomised powder, which widens the process window on standard infrared machines.",
-        specs: {
-          particleSize: "20–63 µm",
-          sphericity: "&gt;0.9",
-          apparentDensity: "~4.0 g/cm³",
-          tapDensity: "~4.8 g/cm³",
-          flowability: "~14 s/50 g",
-          copperContent: "&gt;99.9%",
-          oxygenContent: "≤400 ppm",
-          absorption: "~2× gas-atomised",
-          feedstock: "100% recycled"
-        },
+        short: "Spherical copper powder that absorbs 50 % of laser light at 1,070 nm, compared with 18 % for gas-atomised reference powder. Two grades are available for testing.",
+        specs: { particleSize: "20–63 µm" },
         applications: "LPBF of pure-copper parts, DED, high-conductivity components"
       },
       fcpebm: {
         photoAlt: "Micrograph of MP-EBM particles",
         eyebrow: "Additive manufacturing · Electron Beam Melting",
-        tagline: "Coarser spherical powder suited to electron-beam processing.",
+        short: "Coarser copper powder with few fines for electron beam melting in a vacuum.",
         desc: "Tailored to the larger beam spot and vacuum environment of electron beam melting, MP-EBM balances flowability with reduced fines for stable powder-bed spreading.",
-        specs: {
-          particleSize: "63–100 µm",
-          sphericity: "&gt;0.9",
-          apparentDensity: "~5.1 g/cm³",
-          copperContent: "&gt;99.9%",
-          feedstock: "100% recycled"
-        },
+        specs: { particleSize: "63–100 µm" },
         applications: "EBM of copper components, high-conductivity parts"
       },
       fcpsi: {
         photoAlt: "Micrograph of MP-Si particles",
         eyebrow: "Sintering · SPS &amp; pressureless",
-        tagline: "Engineered for spark plasma and pressureless sintering.",
+        short: "Copper powder that is compacted directly, without a separate pressing step. SPS samples reach 98.9 % relative density and 95 % IACS.",
         desc: "MP-Si is tailored to direct consolidation via spark plasma sintering (SPS) or pressureless sintering routes, reaching high density without a separate pressing step.",
-        specs: {
-          particleSize: "45–150 µm",
-          sphericity: "&gt;0.9",
-          consolidationRoute: "SPS / pressureless sintering",
-          apparentDensity: "~4.0 g/cm³",
-          greenStrength: "90 % of water-atomised powder",
-          flowability: "High",
-          copperContent: "&gt;99.9%",
-          feedstock: "100% recycled"
-        },
+        specs: { particleSize: "45–150 µm" },
         applications: "SPS-consolidated parts, pressureless-sintered components, functional structures"
       },
       fcppm: {
         photoAlt: "Micrograph of MP-PM particles",
         eyebrow: "Powder metallurgy · press &amp; sinter",
-        tagline: "Rough surface, built for green strength.",
+        short: "Copper powder for strong green compacts, with 90 % of the green strength of water-atomised copper. After pressing and sintering, samples reach 92 % IACS.",
         desc: "MP-PM's rough particle surfaces interlock under pressure, giving strong green compacts for classic press-and-sinter routes — 90 % of the green strength of water-atomised powder in first trials. The broadest of the six grades, for general powder-metallurgy use where a tight process-specific cut isn't required.",
-        specs: {
-          particleSize: "20–150 µm",
-          sphericity: "&gt;0.9",
-          morphology: "Rough, spheroidal",
-          apparentDensity: "~2.6 g/cm³",
-          greenStrength: "90 % of water-atomised powder",
-          copperContent: "&gt;99.9%",
-          feedstock: "100% recycled"
-        },
+        specs: { particleSize: "20–150 µm" },
         applications: "Press &amp; sinter components, bearings, structural parts"
       }
     },
@@ -361,7 +302,8 @@ window.FLX_I18N = {
               ["Tap density", "ISO 3953", "4.4 g/cm³"],
               ["Hausner ratio", "Calculated", "1.16"],
               ["Flow rate (Hall)", "ISO 4490", "17.5 s/50 g"],
-              ["Pycnometer density", "Gas pycnometry", "8.89 g/cm³"]
+              ["Pycnometer density", "Gas pycnometry", "8.89 g/cm³"],
+              ["Green strength vs. water-atomised copper", "–", "90 %"]
             ]
           }
         }
@@ -472,6 +414,7 @@ window.FLX_I18N = {
         "title": "Which copper powder suits your process?",
         "lede": "Two powders of the same purity can behave very differently in the laser, the press and the furnace. Here you can see which figures reveal the difference, how our powder compares and when another one is the better choice.",
         "links": {
+          "products": ["Copper powder: all six grades compared", "Particle sizes from under 20 to 150 µm, key values and applications at a glance."],
           "lpbf": [
             "Copper powder for LPBF with infrared lasers",
             "Gas-atomised copper powder absorbs 18 % of infrared laser light, MP-AM 50 %. What that changes in printing and what is still open."
@@ -971,7 +914,6 @@ window.FLX_I18N = {
       viewGrades: "Pulverklassen ansehen",
       talkToUs: "Kontakt aufnehmen",
       requestQuote: "Angebot anfragen",
-      printDatasheet: "Drucken / als PDF speichern",
       jumpTo: "Springen zu"
     },
     footer: {
@@ -1008,7 +950,7 @@ window.FLX_I18N = {
       eyebrow: "Deep-Tech · recyceltes Kupferpulver",
       title: "Von Schrott zu Pulver. Von Abfall zu Wert.",
       titleHtml: "Von Schrott zu Pulver.<br>Von Abfall zu Wert.",
-      lede: "MIONA Powders macht aus dünnwandigen Kupferreststoffen Hochleistungspulver. Unser patentiertes Verfahren ist rein mechanisch — ohne Schmelzen, ohne Inertgas — und sortiert das Pulver in sechs Korngrößen-Klassen.",
+      lede: "Miona Powders stellt Kupferpulver für additive Fertigung, Pressen und Sintern her: rein mechanisch, aus industriellen Reststoffen der Elektronikindustrie. Unser patentiertes Verfahren kommt ohne Schmelzen und ohne Inertgas aus.",
       spectrumLabel: "Korngrößen-Spektrum",
       spectrumCta: "Alle sechs Klassen ansehen →",
       stats: [
@@ -1085,120 +1027,62 @@ window.FLX_I18N = {
     },
     products: {
       eyebrow: "Produktpalette",
-      title: "Sechs Klassen, ein Spektrum.",
-      lede: "Jede MP-Klasse hat eine feste Position im Korngrößen-Spektrum unten — von ultrafeinem Sinterpulver bis zu breitem Press-Sinter-Granulat. Mehrere Klassen überschneiden sich im Korngrößenbereich, daher hat jede ihre eigene Zeile. Klasse anklicken, um zum Datenblatt zu springen.",
-      spectrumHint: "Klasse anklicken für das vollständige Datenblatt",
+      title: "Kupferpulver für additive Fertigung, Pressen und Sintern",
+      lede: "Miona Powders stellt Kupferpulver in sechs Klassen von unter 20 bis 150 µm her: rein mechanisch, ohne Einschmelzen und aus 100 % recyceltem Kupfer. Wählen Sie eine Klasse, um Kennwerte und Anwendungen zu sehen.",
+      spectrumHint: "Klasse anklicken für alle Kennwerte",
       customFraction: "Sie benötigen eine andere Fraktion? Auf Anfrage klassieren wir auch individuelle Korngrößenfraktionen.",
-      specLabels: {
-        particleSize: "Korngröße",
-        sphericity: "Sphärizität",
-        morphology: "Morphologie",
-        apparentDensity: "Schüttdichte",
-        tapDensity: "Stampfdichte",
-        bulkDensity: "Schüttdichte",
-        specificSurface: "Spezifische Oberfläche",
-        flowability: "Fließfähigkeit (Hall)",
-        greenStrength: "Grünfestigkeit",
-        absorption: "Laserabsorption (1070 nm)",
-        copperContent: "Kupfergehalt",
-        oxygenContent: "Sauerstoffgehalt",
-        consolidationRoute: "Konsolidierungsroute",
-        feedstock: "Einsatzstoff"
-      },
+      gradesTitle: "Kupferpulver nach Verfahren auswählen",
+      tableTitle: "Kennwerte im Vergleich",
+      grade: "Klasse",
+      tableNote: "Typische Werte aus Labor- und Pilotchargen. Die Werte für MP-EBM und MP-Si stammen aus den Datenblättern MP-AM und MP-PM. * Ziel- oder Näherungswert ohne veröffentlichte Messung; offen: noch nicht veröffentlicht.",
+      samplesTitle: "Muster und Mengen",
+      samples: ["Wir sind in der Pilotphase und stimmen Testmengen einzeln ab. Nennen Sie uns Verfahren, Anlage, Korngröße und gewünschte Menge, dann schlagen wir eine passende Klasse vor.", "Der Preis hängt von Klasse, Menge und Anforderungen ab."],
+      specLabels: { particleSize: "Korngröße" },
       applicationsLabel: "Anwendungen",
       fcp20: {
         photoAlt: "Mikroskopaufnahme von MP-20-Partikeln",
         eyebrow: "Sintern &amp; Elektronik · ultrafein",
-        tagline: "Ultrafeines Pulver für sinteraktive Elektronik.",
-        desc: "MP-20 wird unterhalb von 20 µm klassiert und erreicht dadurch eine hohe spezifische Oberfläche — das ergibt hohe Sinteraktivität für leitfähige Pasten, Kontakte und feine Sinterstrukturen.",
-        specs: {
-          particleSize: "&lt;20 µm",
-          sphericity: "&gt;0,9",
-          specificSurface: "Hoch (BET)",
-          tapDensity: "~3,8 g/cm³",
-          copperContent: "&gt;99,9%",
-          feedstock: "100% recycelt"
-        },
+        short: "Feines Kupferpulver mit großer Oberfläche. Das begünstigt das Sintern und ermöglicht dünne Schichten und kleine Strukturen.",
+        specs: { particleSize: "&lt;20 µm" },
         applications: "Elektronik, gesinterte Kontakte, leitfähige Pasten"
       },
       fcpbj: {
         photoAlt: "Mikroskopaufnahme von MP-BJ-Partikeln",
         eyebrow: "Additive Fertigung · Binder Jetting",
-        tagline: "Feines sphärisches Pulver für Binder Jetting.",
+        short: "Kupferpulver für gleichmäßige Pulverschichten beim Binder Jetting. Nach dem Drucken wird das Bauteil gesintert.",
         desc: "Für gleichmäßiges Recoating und hohe Gründichte beim Binder-Jetting-Druck klassiert, unterstützt MP-BJ feine Detailauflösung vor dem abschließenden Sinterschritt zur vollen Dichte.",
-        specs: {
-          particleSize: "20–45 µm",
-          sphericity: "&gt;0,9",
-          flowability: "~16 s/50 g",
-          apparentDensity: "~4,5 g/cm³",
-          copperContent: "&gt;99,9%",
-          feedstock: "100% recycelt"
-        },
+        specs: { particleSize: "20–45 µm" },
         applications: "Binder Jetting, komplexe Geometrien, Serien-AM-Produktion"
       },
       fcpam: {
         photoAlt: "Mikroskopaufnahme von MP-AM-Partikeln",
         eyebrow: "Additive Fertigung · LPBF/DED",
-        tagline: "Sphärisches Pulver für die Laserverarbeitung.",
-        desc: "Verkugelt und rieselfähig ist MP-AM auf Laser Powder Bed Fusion und Directed Energy Deposition abgestimmt. Seine raue Oberfläche absorbiert etwa doppelt so viel Laserlicht bei 1070 nm wie gasverdüstes Pulver und erweitert so das Prozessfenster auf gängigen Infrarot-Anlagen.",
-        specs: {
-          particleSize: "20–63 µm",
-          sphericity: "&gt;0,9",
-          apparentDensity: "~4,0 g/cm³",
-          tapDensity: "~4,8 g/cm³",
-          flowability: "~14 s/50 g",
-          copperContent: "&gt;99,9%",
-          oxygenContent: "≤400 ppm",
-          absorption: "~2× gasverdüst",
-          feedstock: "100% recycelt"
-        },
+        short: "Sphärisches Kupferpulver, das bei 1.070 nm 50 % des Laserlichts absorbiert, gasverdüstes Referenzpulver 18 %. Für Versuche gibt es zwei Klassen.",
+        specs: { particleSize: "20–63 µm" },
         applications: "LPBF von Reinkupfer-Bauteilen, DED, hochleitfähige Komponenten"
       },
       fcpebm: {
         photoAlt: "Mikroskopaufnahme von MP-EBM-Partikeln",
         eyebrow: "Additive Fertigung · Electron Beam Melting",
-        tagline: "Gröberes sphärisches Pulver für die Elektronenstrahlverarbeitung.",
+        short: "Gröberes Kupferpulver mit wenig Feinanteil für das Elektronenstrahlschmelzen im Vakuum.",
         desc: "Abgestimmt auf den größeren Strahlfleck und die Vakuumumgebung des Elektronenstrahlschmelzens (EBM), verbindet MP-EBM gute Fließfähigkeit mit reduziertem Feinanteil für eine stabile Pulverbett-Verteilung.",
-        specs: {
-          particleSize: "63–100 µm",
-          sphericity: "&gt;0,9",
-          apparentDensity: "~5,1 g/cm³",
-          copperContent: "&gt;99,9%",
-          feedstock: "100% recycelt"
-        },
+        specs: { particleSize: "63–100 µm" },
         applications: "EBM von Kupferbauteilen, hochleitfähige Komponenten"
       },
       fcpsi: {
         photoAlt: "Mikroskopaufnahme von MP-Si-Partikeln",
         eyebrow: "Sintern · SPS &amp; drucklos",
-        tagline: "Entwickelt für Spark-Plasma- und drucklose Sinterung.",
+        short: "Kupferpulver, das sich ohne eigenen Pressschritt direkt verdichten lässt. SPS-Proben erreichen 98,9 % relative Dichte und 95 % IACS.",
         desc: "MP-Si ist auf die direkte Verdichtung mittels Spark-Plasma-Sintern (SPS) oder drucklosem Sintern abgestimmt und erreicht hohe Dichten ohne separaten Pressschritt.",
-        specs: {
-          particleSize: "45–150 µm",
-          sphericity: "&gt;0,9",
-          consolidationRoute: "SPS / drucklose Sinterung",
-          apparentDensity: "~4,0 g/cm³",
-          greenStrength: "90 % von wasserverdüstem Pulver",
-          flowability: "Hoch",
-          copperContent: "&gt;99,9%",
-          feedstock: "100% recycelt"
-        },
+        specs: { particleSize: "45–150 µm" },
         applications: "SPS-verdichtete Bauteile, drucklos gesinterte Komponenten, Funktionsbauteile"
       },
       fcppm: {
         photoAlt: "Mikroskopaufnahme von MP-PM-Partikeln",
         eyebrow: "Pulvermetallurgie · Pressen &amp; Sintern",
-        tagline: "Raue Oberfläche für hohe Grünfestigkeit.",
+        short: "Kupferpulver für feste Grünlinge mit 90 % der Grünfestigkeit von wasserverdüstem Kupfer. Nach dem Pressen und Sintern erreichen Proben 92 % IACS.",
         desc: "Die rauen Partikeloberflächen von MP-PM verklammern sich unter Druck und ergeben feste Grünlinge für klassische Press-Sinter-Verfahren — in ersten Versuchen 90 % der Grünfestigkeit von wasserverdüstem Pulver. Die breiteste der sechs Klassen, für allgemeine pulvermetallurgische Anwendungen ohne engen prozessspezifischen Schnitt.",
-        specs: {
-          particleSize: "20–150 µm",
-          sphericity: "&gt;0,9",
-          morphology: "Rau, verkugelt",
-          apparentDensity: "~2,6 g/cm³",
-          greenStrength: "90 % von wasserverdüstem Pulver",
-          copperContent: "&gt;99,9%",
-          feedstock: "100% recycelt"
-        },
+        specs: { particleSize: "20–150 µm" },
         applications: "Press-Sinter-Bauteile, Lager, Strukturbauteile"
       }
     },
@@ -1311,7 +1195,8 @@ window.FLX_I18N = {
               ["Klopfdichte", "ISO 3953", "4,4 g/cm³"],
               ["Hausner-Faktor", "Berechnet", "1,16"],
               ["Fließrate (Hall)", "ISO 4490", "17,5 s/50 g"],
-              ["Pyknometerdichte", "Gaspyknometrie", "8,89 g/cm³"]
+              ["Pyknometerdichte", "Gaspyknometrie", "8,89 g/cm³"],
+              ["Grünfestigkeit ggü. wasserverdüstem Kupfer", "–", "90 %"]
             ]
           }
         }
@@ -1422,6 +1307,7 @@ window.FLX_I18N = {
         "title": "Welches Kupferpulver passt zu Ihrem Prozess?",
         "lede": "Zwei Pulver mit gleicher Reinheit können sich im Laser, in der Presse und im Ofen ganz unterschiedlich verhalten. Hier steht, welche Kennwerte den Unterschied verraten, wie unser Pulver abschneidet und wann ein anderes die bessere Wahl ist.",
         "links": {
+          "products": ["Kupferpulver: alle sechs Klassen im Vergleich", "Korngrößen von unter 20 bis 150 µm, wichtige Kennwerte und Anwendungen auf einen Blick."],
           "lpbf": [
             "Kupferpulver für LPBF mit Infrarotlaser",
             "Gasverdüstes Kupferpulver nimmt 18 % des Infrarotlichts auf, MP-AM 50 %. Was das beim Drucken ändert und was noch offen ist."

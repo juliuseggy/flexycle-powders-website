@@ -1,8 +1,20 @@
 {
   "date": "2026-12-23",
-  "image": { "src": "assets/img/mp-am-powder.jpg", "width": 1200, "height": 847 },
-  "products": ["mp-am-copper-powder", "mp-pm-copper-powder"],
-  "related": ["mp-am-copper-powder", "mp-pm-copper-powder", "copper-powder-faq"],
+  "image": {
+    "src": "assets/img/mp-am-powder.jpg",
+    "width": 1200,
+    "height": 847
+  },
+  "products": [
+    "mp-am-copper-powder",
+    "mp-pm-copper-powder"
+  ],
+  "related": [
+    "products",
+    "mp-am-copper-powder",
+    "mp-pm-copper-powder",
+    "copper-powder-faq"
+  ],
   "en": {
     "slug": "reading-a-powder-data-sheet",
     "topic": "Powder basics",
