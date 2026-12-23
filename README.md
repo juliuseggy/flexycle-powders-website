@@ -50,6 +50,13 @@ Google und KI-Systeme. Die Angaben stehen in `tools/build-de.mjs`.
 - **Nach der Gründung:** Firmierung und Adresse in `organization` anpassen.
 - **Vorschaubilder:** `assets/img/og-en.jpg`, `og-de.jpg`, `og-news.jpg` (1200 × 630).
 
+### Produktseiten im Entwurf
+
+Seiten mit `class="draft-note"` enthalten Werte, die das Team noch nicht freigegeben
+hat. Zum Korrigieren die Tabelle im Block `prod` in `i18n.js` (`en` und `de`) und in
+der HTML-Datei ändern: Wert eintragen und „Zu prüfen“ durch die Messmethode ersetzen.
+Nach der Freigabe die Zeile mit `draft-note` in der HTML-Datei löschen.
+
 ## Neue Seite anlegen
 
 1. Eine bestehende HTML-Datei im Hauptordner kopieren. Canonical, `hreflang`-Links

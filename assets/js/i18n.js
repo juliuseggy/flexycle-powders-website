@@ -253,7 +253,130 @@ window.FLX_I18N = {
       }
     },
     prod: {
+      g20: {
+        code: "MP-20",
+        title: "Fine copper powder for electronics and pastes: MP-20",
+        answer: "MP-20 is a fine copper powder below 20 µm for conductive pastes, sintered contacts and fine sintered structures. Miona Powders makes it from industrial residues of the electronics industry, purely mechanically and without melting.",
+        aboutTitle: "Fine particles for sintering",
+        p1: "Fine particles have a large surface relative to their mass. This helps sintering and allows thin layers and small structures.",
+        p2: "Production takes around 650 kWh per tonne. That is up to 97 % less energy than gas atomisation.",
+        note: "Values marked “To be confirmed” are target or approximate values without a published measurement. Values marked “open” have not been published yet.",
+        tables: {
+          spec: {
+            cols: ["Value"],
+            rows: [
+              ["Particle size range", "To be confirmed", "< 20 µm"],
+              ["Copper content", "To be confirmed", "> 99.9 %"],
+              ["Oxygen content", "To be confirmed", "open"],
+              ["D10 / D50 / D90", "To be confirmed", "open"],
+              ["Sphericity", "To be confirmed", "> 0.9"],
+              ["Specific surface (BET)", "To be confirmed", "open"],
+              ["Apparent density", "To be confirmed", "open"],
+              ["Tap density", "To be confirmed", "~ 3.8 g/cm³"]
+            ]
+          }
+        }
+      },
+      bj: {
+        code: "MP-BJ",
+        title: "Copper powder for binder jetting: MP-BJ",
+        answer: "MP-BJ is a copper powder in the size range 20–45 µm for binder jetting. Miona Powders makes it from industrial residues of the electronics industry, purely mechanically and without melting.",
+        aboutTitle: "Printing first, sintering afterwards",
+        p1: "In binder jetting a binder joins the powder layer by layer, and the part is sintered afterwards. The process works without a laser, so the reflectivity of copper plays no role in printing. What counts is an even powder layer and good sintering behaviour.",
+        p2: "Production takes around 650 kWh per tonne. That is up to 97 % less energy than gas atomisation.",
+        note: "Values marked “To be confirmed” are target or approximate values without a published measurement. Values marked “open” have not been published yet.",
+        tables: {
+          spec: {
+            cols: ["Value"],
+            rows: [
+              ["Particle size range", "To be confirmed", "20–45 µm"],
+              ["Copper content", "To be confirmed", "> 99.9 %"],
+              ["Oxygen content", "To be confirmed", "open"],
+              ["D10 / D50 / D90", "To be confirmed", "open"],
+              ["Sphericity", "To be confirmed", "> 0.9"],
+              ["Apparent density", "To be confirmed", "~ 4.5 g/cm³"],
+              ["Tap density", "To be confirmed", "open"],
+              ["Flow rate (Hall)", "To be confirmed", "~ 16 s/50 g"],
+              ["Density after sintering", "To be confirmed", "open"]
+            ]
+          }
+        }
+      },
+      ebm: {
+        code: "MP-EBM",
+        title: "Copper powder for electron beam melting: MP-EBM",
+        answer: "MP-EBM is a copper powder in the size range 63–100 µm for electron beam melting (EBM). It contains at least 99.95 % copper. Miona Powders makes it from industrial residues of the electronics industry, purely mechanically and without melting.",
+        aboutTitle: "Coarser powder for the electron beam",
+        p1: "In electron beam melting an electron beam melts the powder in a vacuum. The process therefore does not depend on how much laser light copper absorbs. It usually works with coarser powder than laser powder bed fusion.",
+        p2: "Production takes around 650 kWh per tonne. That is up to 97 % less energy than gas atomisation.",
+        note: "Preliminary values from the MP-AM Cu (H) data sheet, grade 63/100, measured on laboratory and pilot batches at TU Bergakademie Freiberg. We are not publishing values for parts made by electron beam melting yet.",
+        tables: {
+          spec: {
+            cols: ["Value"],
+            rows: [
+              ["Copper content", "Electrogravimetry", "≥ 99.95 %"],
+              ["Oxygen content", "Carrier gas hot extraction", "0.02–0.04 %"],
+              ["Other elements, total", "ICP-OES", "≤ 0.03 %"],
+              ["Particle size range", "Air jet sieving", "63–100 µm"],
+              ["D10 / D50 / D90", "ISO 13322-2", "65 / 81 / 104 µm"],
+              ["Sphericity", "ISO 13322-2", "0.9"],
+              ["Apparent density", "ISO 3923-1", "3.85 g/cm³"],
+              ["Tap density", "ISO 3953", "4.4 g/cm³"],
+              ["Hausner ratio", "Calculated", "1.14"],
+              ["Flow rate (Hall)", "ISO 4490", "17 s/50 g"]
+            ]
+          }
+        }
+      },
+      si: {
+        code: "MP-Si",
+        title: "Copper powder for direct sintering: MP-Si",
+        answer: "MP-Si is a copper powder in the size range 45–150 µm for spark plasma sintering (SPS) and pressureless sintering. SPS samples made from our powder reach 98.9 % relative density and 95 % IACS. Miona Powders makes it from industrial residues of the electronics industry, purely mechanically and without melting.",
+        aboutTitle: "Sintering without a separate pressing step",
+        p1: "In spark plasma sintering, pressure and electric current act on the powder at the same time and compact it directly. In pressureless sintering the loose powder is densified by heat alone.",
+        p2: "Production takes around 650 kWh per tonne. That is up to 97 % less energy than gas atomisation.",
+        note: "Preliminary values from the MP-PM Cu data sheet: powder values for grade 45/150, sintered values from SPS samples. Measured on laboratory and pilot batches at TU Bergakademie Freiberg and TU Chemnitz; some powder values are calculated. We are not publishing values for pressureless sintering yet.",
+        tables: {
+          spsValues: {
+            cols: ["Value"],
+            rows: [
+              ["Relative density", "Archimedes", "98.9 %"],
+              ["Hardness", "Vickers", "58 HV 0.3"],
+              ["Electrical conductivity", "–", "55.2 MS/m"],
+              ["Conductivity in % IACS", "Calculated", "95 %"],
+              ["Yield strength Rp0.2", "Mini tensile test", "94 MPa"],
+              ["Tensile strength Rm", "Mini tensile test", "146 MPa"],
+              ["Uniform elongation Ag", "Mini tensile test", "7 %"]
+            ]
+          },
+          spec: {
+            cols: ["Value"],
+            rows: [
+              ["Copper content", "Electrogravimetry", "> 99.7 %"],
+              ["Particle size range", "Air jet sieving", "45–150 µm"],
+              ["D10 / D50 / D90", "ISO 13322-2", "78 / 115 / 151 µm"],
+              ["SPAN (D90 − D10) / D50", "ISO 13322-2", "0.63"],
+              ["Sphericity", "ISO 13322-2", "> 0.9"],
+              ["Apparent density", "ISO 3923-1", "3.8 g/cm³"],
+              ["Tap density", "ISO 3953", "4.4 g/cm³"],
+              ["Hausner ratio", "Calculated", "1.16"],
+              ["Flow rate (Hall)", "ISO 4490", "17.5 s/50 g"],
+              ["Pycnometer density", "Gas pycnometry", "8.89 g/cm³"]
+            ]
+          }
+        }
+      },
       common: {
+        value: "Value",
+        check: "To be confirmed",
+        open: "open",
+        draft: "Draft: values are still being reviewed by the team",
+        linkPlain: "All values",
+        nav20: "MP-20 for electronics and pastes",
+        navBj: "MP-BJ for binder jetting",
+        navEbm: "MP-EBM for electron beam melting",
+        navSi: "MP-Si for direct sintering",
+        spsValues: "Properties after spark plasma sintering",
         pdf: "Data sheet (PDF, English)",
         cta: "Discuss requirements",
         prop: "Property",
@@ -1107,7 +1230,130 @@ window.FLX_I18N = {
       }
     },
     prod: {
+      g20: {
+        code: "MP-20",
+        title: "Feines Kupferpulver für Elektronik und Pasten: MP-20",
+        answer: "MP-20 ist ein feines Kupferpulver unter 20 µm für leitfähige Pasten, gesinterte Kontakte und feine Sinterstrukturen. Miona Powders stellt es aus industriellen Reststoffen der Elektronikindustrie her, rein mechanisch und ohne Einschmelzen.",
+        aboutTitle: "Feine Partikel zum Sintern",
+        p1: "Feine Partikel haben im Verhältnis zur Masse eine große Oberfläche. Das begünstigt das Sintern und ermöglicht dünne Schichten und kleine Strukturen.",
+        p2: "Die Herstellung braucht rund 650 kWh pro Tonne. Das sind bis zu 97 % weniger Energie als bei der Gasverdüsung.",
+        note: "Mit „Zu prüfen“ markierte Werte sind Ziel- oder Näherungswerte ohne veröffentlichte Messung. Mit „offen“ markierte Werte sind noch nicht veröffentlicht.",
+        tables: {
+          spec: {
+            cols: ["Wert"],
+            rows: [
+              ["Korngrößenbereich", "Zu prüfen", "< 20 µm"],
+              ["Kupfergehalt", "Zu prüfen", "> 99,9 %"],
+              ["Sauerstoffgehalt", "Zu prüfen", "offen"],
+              ["D10 / D50 / D90", "Zu prüfen", "offen"],
+              ["Sphärizität", "Zu prüfen", "> 0,9"],
+              ["Spezifische Oberfläche (BET)", "Zu prüfen", "offen"],
+              ["Fülldichte", "Zu prüfen", "offen"],
+              ["Klopfdichte", "Zu prüfen", "~ 3,8 g/cm³"]
+            ]
+          }
+        }
+      },
+      bj: {
+        code: "MP-BJ",
+        title: "Kupferpulver für Binder Jetting: MP-BJ",
+        answer: "MP-BJ ist ein Kupferpulver im Korngrößenbereich 20–45 µm für Binder Jetting. Miona Powders stellt es aus industriellen Reststoffen der Elektronikindustrie her, rein mechanisch und ohne Einschmelzen.",
+        aboutTitle: "Erst drucken, dann sintern",
+        p1: "Beim Binder Jetting verbindet ein Binder das Pulver Schicht für Schicht, danach wird das Bauteil gesintert. Das Verfahren kommt ohne Laser aus, die Reflexion von Kupfer spielt beim Drucken also keine Rolle. Wichtig sind eine gleichmäßige Pulverschicht und gutes Sinterverhalten.",
+        p2: "Die Herstellung braucht rund 650 kWh pro Tonne. Das sind bis zu 97 % weniger Energie als bei der Gasverdüsung.",
+        note: "Mit „Zu prüfen“ markierte Werte sind Ziel- oder Näherungswerte ohne veröffentlichte Messung. Mit „offen“ markierte Werte sind noch nicht veröffentlicht.",
+        tables: {
+          spec: {
+            cols: ["Wert"],
+            rows: [
+              ["Korngrößenbereich", "Zu prüfen", "20–45 µm"],
+              ["Kupfergehalt", "Zu prüfen", "> 99,9 %"],
+              ["Sauerstoffgehalt", "Zu prüfen", "offen"],
+              ["D10 / D50 / D90", "Zu prüfen", "offen"],
+              ["Sphärizität", "Zu prüfen", "> 0,9"],
+              ["Fülldichte", "Zu prüfen", "~ 4,5 g/cm³"],
+              ["Klopfdichte", "Zu prüfen", "offen"],
+              ["Fließrate (Hall)", "Zu prüfen", "~ 16 s/50 g"],
+              ["Dichte nach dem Sintern", "Zu prüfen", "offen"]
+            ]
+          }
+        }
+      },
+      ebm: {
+        code: "MP-EBM",
+        title: "Kupferpulver für Elektronenstrahlschmelzen: MP-EBM",
+        answer: "MP-EBM ist ein Kupferpulver im Korngrößenbereich 63–100 µm für das Elektronenstrahlschmelzen (EBM). Es enthält mindestens 99,95 % Kupfer. Miona Powders stellt es aus industriellen Reststoffen der Elektronikindustrie her, rein mechanisch und ohne Einschmelzen.",
+        aboutTitle: "Gröberes Pulver für den Elektronenstrahl",
+        p1: "Beim Elektronenstrahlschmelzen schmilzt ein Elektronenstrahl das Pulver im Vakuum. Das Verfahren hängt deshalb nicht davon ab, wie viel Laserlicht Kupfer absorbiert. Es arbeitet meist mit gröberem Pulver als Laser Powder Bed Fusion.",
+        p2: "Die Herstellung braucht rund 650 kWh pro Tonne. Das sind bis zu 97 % weniger Energie als bei der Gasverdüsung.",
+        note: "Vorläufige Werte aus dem Datenblatt MP-AM Cu (H), Klasse 63/100, gemessen an Labor- und Pilotchargen an der TU Bergakademie Freiberg. Werte für Bauteile aus dem Elektronenstrahlschmelzen veröffentlichen wir noch nicht.",
+        tables: {
+          spec: {
+            cols: ["Wert"],
+            rows: [
+              ["Kupfergehalt", "Elektrogravimetrie", "≥ 99,95 %"],
+              ["Sauerstoffgehalt", "Trägergas-Heißextraktion", "0,02–0,04 %"],
+              ["Andere Elemente, Summe", "ICP-OES", "≤ 0,03 %"],
+              ["Korngrößenbereich", "Luftstrahlsiebung", "63–100 µm"],
+              ["D10 / D50 / D90", "ISO 13322-2", "65 / 81 / 104 µm"],
+              ["Sphärizität", "ISO 13322-2", "0,9"],
+              ["Fülldichte", "ISO 3923-1", "3,85 g/cm³"],
+              ["Klopfdichte", "ISO 3953", "4,4 g/cm³"],
+              ["Hausner-Faktor", "Berechnet", "1,14"],
+              ["Fließrate (Hall)", "ISO 4490", "17 s/50 g"]
+            ]
+          }
+        }
+      },
+      si: {
+        code: "MP-Si",
+        title: "Kupferpulver zum direkten Sintern: MP-Si",
+        answer: "MP-Si ist ein Kupferpulver im Korngrößenbereich 45–150 µm für Spark Plasma Sintering (SPS) und druckloses Sintern. SPS-Proben aus unserem Pulver erreichen 98,9 % relative Dichte und 95 % IACS. Miona Powders stellt es aus industriellen Reststoffen der Elektronikindustrie her, rein mechanisch und ohne Einschmelzen.",
+        aboutTitle: "Sintern ohne eigenen Pressschritt",
+        p1: "Beim Spark Plasma Sintering wirken Druck und elektrischer Strom gleichzeitig auf das Pulver und verdichten es direkt. Beim drucklosen Sintern verdichtet sich das lose Pulver allein durch Wärme.",
+        p2: "Die Herstellung braucht rund 650 kWh pro Tonne. Das sind bis zu 97 % weniger Energie als bei der Gasverdüsung.",
+        note: "Vorläufige Werte aus dem Datenblatt MP-PM Cu: Pulverwerte der Klasse 45/150, Sinterwerte von SPS-Proben. Gemessen an Labor- und Pilotchargen an der TU Bergakademie Freiberg und der TU Chemnitz, einige Pulverwerte sind berechnet. Werte zum drucklosen Sintern veröffentlichen wir noch nicht.",
+        tables: {
+          spsValues: {
+            cols: ["Wert"],
+            rows: [
+              ["Relative Dichte", "Archimedes", "98,9 %"],
+              ["Härte", "Vickers", "58 HV 0,3"],
+              ["Elektrische Leitfähigkeit", "–", "55,2 MS/m"],
+              ["Leitfähigkeit in % IACS", "Berechnet", "95 %"],
+              ["Dehngrenze Rp0,2", "Mini-Zugversuch", "94 MPa"],
+              ["Zugfestigkeit Rm", "Mini-Zugversuch", "146 MPa"],
+              ["Gleichmaßdehnung Ag", "Mini-Zugversuch", "7 %"]
+            ]
+          },
+          spec: {
+            cols: ["Wert"],
+            rows: [
+              ["Kupfergehalt", "Elektrogravimetrie", "> 99,7 %"],
+              ["Korngrößenbereich", "Luftstrahlsiebung", "45–150 µm"],
+              ["D10 / D50 / D90", "ISO 13322-2", "78 / 115 / 151 µm"],
+              ["SPAN (D90 − D10) / D50", "ISO 13322-2", "0,63"],
+              ["Sphärizität", "ISO 13322-2", "> 0,9"],
+              ["Fülldichte", "ISO 3923-1", "3,8 g/cm³"],
+              ["Klopfdichte", "ISO 3953", "4,4 g/cm³"],
+              ["Hausner-Faktor", "Berechnet", "1,16"],
+              ["Fließrate (Hall)", "ISO 4490", "17,5 s/50 g"],
+              ["Pyknometerdichte", "Gaspyknometrie", "8,89 g/cm³"]
+            ]
+          }
+        }
+      },
       common: {
+        value: "Wert",
+        check: "Zu prüfen",
+        open: "offen",
+        draft: "Entwurf: Werte werden noch vom Team geprüft",
+        linkPlain: "Alle Kennwerte",
+        nav20: "MP-20 für Elektronik und Pasten",
+        navBj: "MP-BJ für Binder Jetting",
+        navEbm: "MP-EBM für Elektronenstrahlschmelzen",
+        navSi: "MP-Si zum direkten Sintern",
+        spsValues: "Eigenschaften nach dem Spark Plasma Sintering",
         pdf: "Datenblatt (PDF, Englisch)",
         cta: "Anforderungen besprechen",
         prop: "Eigenschaft",

@@ -15,7 +15,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SITE = 'https://www.miona-powders.com/';
 const PAGES = ['index', 'products', 'company', 'news', 'contact', 'career', 'imprint', 'privacy',
   'knowledge', 'copper-powder-lpbf', 'european-copper-powder', 'mechanical-vs-gas-atomised', 'copper-powder-faq',
-  'mp-am-copper-powder', 'mp-pm-copper-powder'];
+  'mp-20-copper-powder', 'mp-bj-copper-powder', 'mp-am-copper-powder', 'mp-ebm-copper-powder', 'mp-si-copper-powder', 'mp-pm-copper-powder'];
 const NOINDEX = ['career'];
 
 // German <title> and meta description per page.
@@ -42,6 +42,14 @@ const META = {
     'Mechanisch hergestelltes und gasverdüstes Kupferpulver im Vergleich: Energiebedarf, Laserabsorption bei 1.070 nm, Leitfähigkeit nach dem Sintern und Verfügbarkeit.'],
   'copper-powder-faq': ['Häufige Fragen zu Kupferpulver | Miona Powders',
     'Kurze Antworten zum Kupferpulver von Miona Powders: Verfahren, Reinheit, Laserabsorption, Leitfähigkeit, Herkunft, Energiebedarf, Muster, Zertifikate und Preis.'],
+  'mp-20-copper-powder': ['Feines Kupferpulver für Elektronik und Pasten: MP-20 | Miona Powders',
+    'MP-20 Kupferpulver unter 20 µm für leitfähige Pasten, gesinterte Kontakte und Elektronik. Aus industriellen Reststoffen, ohne Einschmelzen. Kennwerte und Stand.'],
+  'mp-bj-copper-powder': ['Kupferpulver für Binder Jetting: MP-BJ | Miona Powders',
+    'MP-BJ Kupferpulver für Binder Jetting, Korngrößenbereich 20–45 µm. Aus industriellen Reststoffen der Elektronikindustrie, ohne Einschmelzen. Kennwerte und Stand.'],
+  'mp-ebm-copper-powder': ['Kupferpulver für Elektronenstrahlschmelzen: MP-EBM | Miona Powders',
+    'MP-EBM Kupferpulver für Elektronenstrahlschmelzen: 63–100 µm, Kupfergehalt ≥ 99,95 %, Fülldichte 3,85 g/cm³. Aus Reststoffen, ohne Einschmelzen.'],
+  'mp-si-copper-powder': ['Kupferpulver zum direkten Sintern: MP-Si | Miona Powders',
+    'MP-Si Kupferpulver für Spark Plasma Sintering und druckloses Sintern: 45–150 µm, 98,9 % relative Dichte und 95 % IACS nach dem SPS.'],
   'mp-am-copper-powder': ['Kupferpulver für die additive Fertigung: MP-AM | Miona Powders',
     'MP-AM Kupferpulver für LPBF und DED: Klassen 20–63 µm und 63–100 µm, Kupfergehalt ≥ 99,95 %, 50 % Absorption bei 1.070 nm. Alle Kennwerte und Datenblatt.'],
   'mp-pm-copper-powder': ['Kupferpulver zum Pressen und Sintern: MP-PM | Miona Powders',
@@ -270,9 +278,14 @@ function seoBlock(html, page, de) {
       });
     }
     const grade = {
+      'mp-20-copper-powder': ['g20', 'product-fcp20.jpg'],
+      'mp-bj-copper-powder': ['bj', 'product-fcpbj.jpg'],
+      'mp-ebm-copper-powder': ['ebm', 'product-fcpebm.jpg'],
+      'mp-si-copper-powder': ['si', 'product-fcpsi.jpg'],
       'mp-am-copper-powder': ['am', 'mp-am-powder.jpg', 'miona-powders-mp-am-cu-h-data-sheet.pdf'],
       'mp-pm-copper-powder': ['pm', 'mp-pm-sem.jpg', 'miona-powders-mp-pm-cu-data-sheet.pdf'],
     }[page];
+    // Values still marked "to be confirmed" stay out of the structured data.
     if (grade) {
       const g = t.prod[grade[0]];
       graph.push({
@@ -285,9 +298,9 @@ function seoBlock(html, page, de) {
         material: de ? 'Kupfer' : 'Copper',
         brand: { '@type': 'Brand', name: 'MIONA Powders' },
         manufacturer: ORG,
-        subjectOf: { '@type': 'DigitalDocument', name: t.prod.common.pdf, url: asset('pdf/' + grade[2]), encodingFormat: 'application/pdf', inLanguage: 'en' },
-        additionalProperty: Object.values(g.tables).flatMap(({ cols, rows }) => rows.flatMap((r) => cols.map((c, i) => ({
-          '@type': 'PropertyValue', name: `${r[0]} (${c})`, value: r[i + 2], ...(r[1] !== '–' && { measurementTechnique: r[1] }),
+        ...(grade[2] && { subjectOf: { '@type': 'DigitalDocument', name: t.prod.common.pdf, url: asset('pdf/' + grade[2]), encodingFormat: 'application/pdf', inLanguage: 'en' } }),
+        additionalProperty: Object.values(g.tables).flatMap(({ cols, rows }) => rows.filter((r) => r[1] !== t.prod.common.check).flatMap((r) => cols.map((c, i) => ({
+          '@type': 'PropertyValue', name: cols.length > 1 ? `${r[0]} (${c})` : r[0], value: r[i + 2], ...(r[1] !== '–' && { measurementTechnique: r[1] }),
         })))),
       });
     }
