@@ -858,35 +858,7 @@ window.FLX_I18N = {
       pageTitle: "MIONA Powders — News",
       eyebrow: "News",
       title: "What's happening at MIONA Powders",
-      lede: "Press, milestones and updates from our team.",
-      posts: {
-        formnext: {
-          date: "21 November 2026",
-          category: "Press release",
-          title: "MIONA Powders wins the formnext Sustainability Award 2026",
-          awardAlt: "The MIONA Powders team on stage at Formnext with the Sustainability Award trophy and a cheque for 4,000 euros",
-          awardCaption: "Award ceremony at Formnext 2026, Frankfurt am Main",
-          trophiesAlt: "The six formnext Awards 2026 trophies: Design, Sustainability, Rookie, Ambassador, Revolution and Start-up",
-          trophiesCaption: "The formnext Awards 2026 — we were nominated for Rookie and Sustainability",
-          trophiesCredit: "Photo: Formnext – Mesago Messe Frankfurt GmbH / Mathias Kutt",
-          p1: "From 17 to 20 November 2026 our team spent the whole week at Formnext in Frankfurt am Main, the world's leading trade fair for additive manufacturing. We were nominated for two of the formnext Awards, the Rookie Award and the Sustainability Award, and won the Sustainability Award, which comes with prize money of €4,000. Back then we were still competing under our project name FlexCycle Solutions.",
-          p2: "We see the award as recognition of our approach: we make copper powder for additive manufacturing and sintering from thin-walled copper residues — purely mechanically, without melting and without inert gas. Having that recognised on the industry's most important stage means a great deal to us and gives us momentum for the next steps.",
-          p3: "Formnext is one of the most important trade fairs for us and for our future start-up. Over four days we had a great many good conversations and gathered important information. We made valuable contacts with equipment manufacturers and potential customers, explored new trends in additive manufacturing and took several ideas straight back into our business development.",
-          p4: "All in all, we came home with considerably more work than we left with — and that is exactly how it should be. The prize money and above all the many new contacts go straight into our next phase: from December 2026 we are building our pilot line within the EXIST research transfer programme.",
-          p5: "Many thanks to the organisers of the formnext Awards, to everyone who talked to us in Frankfurt, and to everyone at TU Bergakademie Freiberg who supports us along the way."
-        },
-        mdr: {
-          date: "10 November 2026",
-          category: "Press",
-          title: "MDR Sachsenspiegel reports on our spin-off from TU Bergakademie Freiberg",
-          play: "Watch the report",
-          videoAria: "MDR Sachsenspiegel report on MIONA Powders",
-          credit: "Video: MDR Sachsenspiegel · Report: Monika Di Carlo",
-          p1: "MDR visited us for its regional news programme Sachsenspiegel at the Institute of Mineral Processing Machines and Recycling Systems Technology (IART) of TU Bergakademie Freiberg. The report shows how we turn copper scrap into high-quality copper powder for additive manufacturing and sintering — purely mechanically, without melting and without inert gas.",
-          p2: "Alongside Eric Trebeck and Julius Eik Grimmenstein from our founding team, Karina Sopp, Vice-Rector for Sustainability and Entrepreneurship at TU Bergakademie Freiberg, also speaks in the report. For us it marks a milestone on the way from research to our own company: from December 2026 we are building our pilot line within the EXIST research transfer programme, and the company is set to be founded in 2028.",
-          p3: "Many thanks to the MDR team and to everyone at TU Bergakademie Freiberg who supports us along the way."
-        }
-      }
+      lede: "Press, milestones and updates from our team."
     },
     career: {
       eyebrow: "Career",
@@ -1836,35 +1808,7 @@ window.FLX_I18N = {
       pageTitle: "MIONA Powders — Neuigkeiten",
       eyebrow: "Neuigkeiten",
       title: "Was bei MIONA Powders passiert",
-      lede: "Presse, Meilensteine und Neuigkeiten aus unserem Team.",
-      posts: {
-        formnext: {
-          date: "21. November 2026",
-          category: "Pressemitteilung",
-          title: "MIONA Powders gewinnt den formnext Sustainability Award 2026",
-          awardAlt: "Das Team von MIONA Powders auf der Bühne der Formnext mit der Trophäe des Sustainability Award und einem Scheck über 4.000 Euro",
-          awardCaption: "Preisverleihung auf der Formnext 2026, Frankfurt am Main",
-          trophiesAlt: "Die sechs Trophäen der formnext Awards 2026: Design, Sustainability, Rookie, Ambassador, Revolution und Start-up",
-          trophiesCaption: "Die formnext Awards 2026 — nominiert waren wir für Rookie und Sustainability",
-          trophiesCredit: "Foto: Formnext – Mesago Messe Frankfurt GmbH / Mathias Kutt",
-          p1: "Vom 17. bis 20. November 2026 war unser Team die gesamte Woche auf der Formnext in Frankfurt am Main, der Weltleitmesse für die additive Fertigung. Dort waren wir für zwei der formnext Awards nominiert, den Rookie Award und den Sustainability Award. Den Sustainability Award konnten wir gewinnen, verbunden mit einem Preisgeld von 4.000 €. Damals traten wir noch unter unserem Projektnamen FlexCycle Solutions an.",
-          p2: "Die Auszeichnung bestätigt unseren Ansatz: Wir stellen Kupferpulver für die additive Fertigung und das Sintern aus dünnwandigen Kupferreststoffen her — rein mechanisch, ohne Schmelzen und ohne Inertgas. Dass dieser Weg auf der wichtigsten Bühne der Branche gewürdigt wird, freut uns sehr und gibt uns Rückenwind für die nächsten Schritte.",
-          p3: "Für uns und das zukünftige Start-up ist die Formnext eine der wichtigsten Messen überhaupt. In vier Tagen konnten wir extrem viele gute Gespräche führen und wichtige Informationen sammeln. Wir haben wertvolle Kontakte zu Anlagenherstellern und potenziellen Kunden geknüpft, neue Trends in der additiven Fertigung ergründet und die eine oder andere Idee direkt für unsere Geschäftsentwicklung mitgenommen.",
-          p4: "Unterm Strich sind wir mit deutlich mehr Arbeit heimgefahren als hin — und das ist auch gut so. Das Preisgeld und vor allem die vielen neuen Kontakte nehmen wir direkt mit in die nächste Phase: Ab Dezember 2026 bauen wir im Rahmen des EXIST-Forschungstransfers unsere Pilotlinie auf.",
-          p5: "Herzlichen Dank an die Veranstalter der formnext Awards, an alle, die in Frankfurt mit uns gesprochen haben, und an alle an der TU Bergakademie Freiberg, die uns auf diesem Weg unterstützen."
-        },
-        mdr: {
-          date: "10. November 2026",
-          category: "Presse",
-          title: "MDR Sachsenspiegel berichtet über unsere Ausgründung aus der TU Bergakademie Freiberg",
-          play: "Beitrag ansehen",
-          videoAria: "Beitrag des MDR Sachsenspiegel über MIONA Powders",
-          credit: "Video: MDR Sachsenspiegel · Bericht: Monika Di Carlo",
-          p1: "Der MDR hat uns für den Sachsenspiegel am Institut für Aufbereitungsmaschinen und Recyclingsystemtechnik (IART) der TU Bergakademie Freiberg besucht. Der Beitrag zeigt, wie wir aus Kupferschrott hochwertiges Kupferpulver für die additive Fertigung und das Sintern herstellen — rein mechanisch, ohne Schmelzen und ohne Inertgas.",
-          p2: "Neben Eric Trebeck und Julius Eik Grimmenstein aus unserem Gründungsteam kommt auch Karina Sopp zu Wort, Prorektorin für Nachhaltigkeit und Entrepreneurship der TU Bergakademie Freiberg. Für uns ist der Beitrag ein Meilenstein auf dem Weg von der Forschung zum eigenen Unternehmen: Ab Dezember 2026 bauen wir im Rahmen des EXIST-Forschungstransfers unsere Pilotlinie auf, die Gründung der GmbH ist für 2028 geplant.",
-          p3: "Vielen Dank an das Team des MDR und an alle an der TU Bergakademie Freiberg, die uns auf diesem Weg unterstützen."
-        }
-      }
+      lede: "Presse, Meilensteine und Neuigkeiten aus unserem Team."
     },
     career: {
       eyebrow: "Karriere",

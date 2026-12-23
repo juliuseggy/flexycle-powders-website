@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-10",
+  "anchor": "mdr-sachsenspiegel",
+  "image": {
+    "src": "assets/video/news-mdr-sachsenspiegel-poster.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "preview": {
+    "src": "assets/video/news-mdr-sachsenspiegel-poster.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "video": {
+    "en": "assets/video/news-mdr-sachsenspiegel-en.mp4",
+    "de": "assets/video/news-mdr-sachsenspiegel.mp4",
+    "duration": "PT2M30S",
+    "creator": "MDR Sachsenspiegel"
+  },
+  "related": [
+    "european-copper-powder",
+    "mechanical-vs-gas-atomised"
+  ],
+  "en": {
+    "slug": "mdr-sachsenspiegel-report",
+    "topic": "Press · Video 2:30",
+    "title": "MDR Sachsenspiegel reports on our spin-off from TU Bergakademie Freiberg",
+    "summary": "MDR visited us at the institute in Freiberg. In two and a half minutes, the report shows how copper residues become copper powder.",
+    "imageAlt": "MDR Sachsenspiegel report on MIONA Powders"
+  },
+  "de": {
+    "slug": "mdr-sachsenspiegel-bericht",
+    "topic": "Presse · Video 2:30",
+    "title": "MDR Sachsenspiegel berichtet über unsere Ausgründung aus der TU Bergakademie Freiberg",
+    "summary": "Der MDR hat uns am Institut in Freiberg besucht. In zweieinhalb Minuten zeigt der Beitrag, wie aus Kupferreststoffen Kupferpulver wird.",
+    "imageAlt": "Beitrag des MDR Sachsenspiegel über MIONA Powders"
+  }
+}

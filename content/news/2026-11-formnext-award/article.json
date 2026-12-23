@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-21",
+  "anchor": "formnext-2026",
+  "image": {
+    "src": "assets/img/news-formnext-award.jpg",
+    "width": 960,
+    "height": 720
+  },
+  "preview": {
+    "src": "assets/img/og-news.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "related": [
+    "copper-powder-lpbf",
+    "mechanical-vs-gas-atomised"
+  ],
+  "en": {
+    "slug": "formnext-sustainability-award-2026",
+    "topic": "Press release",
+    "title": "MIONA Powders wins the formnext Sustainability Award 2026",
+    "summary": "We won the Sustainability Award at the world's leading trade fair for additive manufacturing. What the award means to us and what we took home from four days in Frankfurt.",
+    "imageAlt": "The MIONA Powders team on stage at Formnext with the Sustainability Award trophy and a cheque for 4,000 euros"
+  },
+  "de": {
+    "slug": "formnext-sustainability-award-2026",
+    "topic": "Pressemitteilung",
+    "title": "MIONA Powders gewinnt den formnext Sustainability Award 2026",
+    "summary": "Auf der Weltleitmesse für additive Fertigung haben wir den Sustainability Award gewonnen. Was uns die Auszeichnung bedeutet und was wir aus vier Messetagen in Frankfurt mitnehmen.",
+    "imageAlt": "Das Team von MIONA Powders auf der Bühne der Formnext mit der Trophäe des Sustainability Award und einem Scheck über 4.000 Euro"
+  }
+}

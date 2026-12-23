@@ -7,9 +7,10 @@
 // assets/js/i18n.js. Never edit de/*.html by hand; run this after every change
 // to a root page or to i18n.js. No dependencies.
 //
-// Articles: every folder in content/articles becomes one page per language
-// (knowledge/<slug>.html and de/wissen/<slug>.html). They are listed on the
-// knowledge page and linked from the product pages named in article.json.
+// Articles and news: every folder in content/articles and content/news becomes
+// one page per language, e.g. knowledge/<slug>.html and de/wissen/<slug>.html.
+// They are listed on the knowledge and news page; articles are also linked from
+// the product pages named in article.json.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -209,42 +210,16 @@ const products = (t, de) => ({
   })),
 });
 
-// One entry per news post; add new posts here as well (newest first).
-function news(t, de) {
-  const post = (anchor, key, date, image, more) => ({
-    '@type': 'NewsArticle',
-    '@id': url('news', de) + '#' + anchor,
-    url: url('news', de) + '#' + anchor,
-    headline: plain(t.news.posts[key].title),
-    datePublished: date,
-    image: asset(image),
-    inLanguage: de ? 'de' : 'en',
-    author: ORG,
-    publisher: ORG,
-    ...more,
-  });
-  return [
-    post('formnext-2026', 'formnext', '2026-11-21', 'img/news-formnext-award.jpg'),
-    post('mdr-sachsenspiegel', 'mdr', '2026-11-10', 'video/news-mdr-sachsenspiegel-poster.jpg', {
-      video: {
-        '@type': 'VideoObject',
-        name: plain(t.news.posts.mdr.videoAria),
-        description: plain(t.news.posts.mdr.title),
-        thumbnailUrl: asset('video/news-mdr-sachsenspiegel-poster.jpg'),
-        contentUrl: asset(`video/news-mdr-sachsenspiegel${de ? '' : '-en'}.mp4`),
-        uploadDate: '2026-11-10T12:00:00+01:00',
-        duration: 'PT2M30S',
-        creator: { '@type': 'Organization', name: 'MDR Sachsenspiegel', url: 'https://www.mdr.de/sachsenspiegel' },
-      },
-    }),
-  ];
-}
-
 // ---- Articles ----
 
-const ARTICLES = readdirSync(ROOT + 'content/articles', { withFileTypes: true }).filter((d) => d.isDirectory()).map(({ name }) => {
-  const dir = `content/articles/${name}/`;
-  const a = { dir, ...JSON.parse(readFileSync(ROOT + dir + 'article.json', 'utf8')) };
+// Folder of the pages per language and the page that lists them.
+const KINDS = {
+  articles: { en: 'knowledge/', de: 'wissen/', hub: 'knowledge' },
+  news: { en: 'news/', de: 'neuigkeiten/', hub: 'news' },
+};
+const load = (kind) => readdirSync(ROOT + 'content/' + kind, { withFileTypes: true }).filter((d) => d.isDirectory()).map(({ name }) => {
+  const dir = `content/${kind}/${name}/`;
+  const a = { kind, dir, products: [], ...JSON.parse(readFileSync(ROOT + dir + 'article.json', 'utf8')) };
   for (const l of ['en', 'de']) {
     for (const k of ['slug', 'topic', 'title', 'summary', 'imageAlt']) if (!a[l]?.[k]) problems.push(`${dir}article.json: ${l}.${k} missing`);
     if (!/^[a-z0-9-]+$/.test(a[l]?.slug)) problems.push(`${dir}article.json: ${l}.slug may only contain a-z, 0-9 and -`);
@@ -253,10 +228,11 @@ const ARTICLES = readdirSync(ROOT + 'content/articles', { withFileTypes: true })
   if (!/^\d{4}-\d\d-\d\d$/.test(a.date)) problems.push(`${dir}article.json: date must be YYYY-MM-DD`);
   return a;
 }).sort((a, b) => b.date.localeCompare(a.date));
+const ARTICLES = load('articles'), NEWS = load('news');
 
-const articlePath = (a, de) => (de ? 'de/wissen/' + a.de.slug : 'knowledge/' + a.en.slug) + '.html';
 // Link from a page in / or /de/ to the article in the same language.
-const articleHref = (a, de) => (de ? 'wissen/' + a.de.slug : 'knowledge/' + a.en.slug) + '.html';
+const articleHref = (a, de) => KINDS[a.kind][de ? 'de' : 'en'] + a[de ? 'de' : 'en'].slug + '.html';
+const articlePath = (a, de) => (de ? 'de/' : '') + articleHref(a, de);
 const day = (date, de) => new Intl.DateTimeFormat(de ? 'de-DE' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date));
 const articleMeta = (a, de) => `<time datetime="${a.date}">${day(a.date, de)}</time> · ${text(a[de ? 'de' : 'en'].topic)}`;
 const articleRow = (a, de, withMeta) => {
@@ -264,29 +240,34 @@ const articleRow = (a, de, withMeta) => {
   return `        <li><a href="${articleHref(a, de)}"><span class="topic-list__title">${withMeta ? `<span class="article-meta">${articleMeta(a, de)}</span>` : ''}${text(t.title)}</span><span class="topic-list__text">${text(t.summary)}</span></a></li>\n`;
 };
 
+// Preview with picture. "anchor" keeps old links such as news.html#formnext-2026 working.
+const articleLead = (a, de) => {
+  const t = a[de ? 'de' : 'en'];
+  return `      <a class="article-lead"${a.anchor ? ` id="${a.anchor}"` : ''} href="${articleHref(a, de)}">
+        <img src="${de ? '../' : ''}${a.image.src}" width="${a.image.width}" height="${a.image.height}" loading="lazy" decoding="async" alt="${attr(t.imageAlt)}">
+        <span class="article-lead__body"><span class="article-meta">${articleMeta(a, de)}</span><span class="topic-list__title">${text(t.title)}</span><span class="topic-list__text">${text(t.summary)}</span></span>
+      </a>\n`;
+};
+
 // Fills the articles:start / articles:end block of a page, if it has one.
 function listArticles(html, page, de) {
-  let block = '';
-  if (page === 'knowledge') {
+  let block;
+  if (page === 'news') {
+    block = '\n' + NEWS.map((a) => articleLead(a, de)).join('') + '      ';
+  } else if (page === 'knowledge') {
     const [first, ...rest] = ARTICLES;
-    const t = first[de ? 'de' : 'en'];
-    block = `
-      <a class="article-lead" href="${articleHref(first, de)}">
-        <img src="${de ? '../' : ''}${first.image.src}" width="${first.image.width}" height="${first.image.height}" loading="lazy" decoding="async" alt="${attr(t.imageAlt)}">
-        <span class="article-lead__body"><span class="article-meta">${articleMeta(first, de)}</span><span class="topic-list__title">${text(t.title)}</span><span class="topic-list__text">${text(t.summary)}</span></span>
-      </a>
-` + (rest.length ? `      <ul class="topic-list">\n${rest.map((a) => articleRow(a, de, true)).join('')}      </ul>\n` : '') + '      ';
+    block = '\n' + articleLead(first, de) + (rest.length ? `      <ul class="topic-list">\n${rest.map((a) => articleRow(a, de, true)).join('')}      </ul>\n` : '') + '      ';
   } else {
     block = '\n' + ARTICLES.filter((a) => a.products.includes(page)).slice(0, 3).map((a) => articleRow(a, de)).join('') + '        ';
   }
   return html.replace(/(<!-- articles:start -->)[\s\S]*?(<!-- articles:end -->)/, (_, x, y) => x + block + y);
 }
 
-// Uses the finished knowledge page of the same language as the frame.
+// Uses the finished knowledge or news page of the same language as the frame.
 function articlePage(a, de, frame) {
-  const l = de ? 'de' : 'en', t = a[l], T = TEXTS[l], src = a.dir + l + '.html';
+  const l = de ? 'de' : 'en', t = a[l], T = TEXTS[l], src = a.dir + l + '.html', isNews = a.kind === 'news';
   const toc = [];
-  const body = t.body.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, h) => {
+  const body = (de ? t.body.replace(/(\s(?:href|src|poster)=")assets\//g, '$1../assets/') : t.body).replace(/<h2>([\s\S]*?)<\/h2>/g, (_, h) => {
     toc.push(h);
     return `<h2 id="s${toc.length}">${h}</h2>`;
   }).replace(/(\d) (?=(?:%|µm|nm|ppm|g\/cm³|MS\/m|g\b))/g, '$1\u00a0').replace(/ ([−/]) (?=\d)/g, '\u00a0$1\u00a0').trim(); // keep numbers and units together
@@ -300,6 +281,13 @@ function articlePage(a, de, frame) {
     const [title, summary] = titleOf(page);
     return `        <li><a href="${page}.html"><span class="topic-list__title">${title}</span><span class="topic-list__text">${summary}</span></a></li>\n`;
   }).join('');
+  // Short texts without subheadings need no table of contents.
+  const contents = toc.length ? `      <nav class="article-toc" aria-label="${attr(T.know.articles.contents)}">
+        <p>${text(T.know.articles.contents)}</p>
+        <ol>
+${toc.map((h, i) => `          <li><a href="#s${i + 1}">${h}</a></li>\n`).join('')}        </ol>
+      </nav>
+` : '';
   const main = `<main id="main">
 
   <article>
@@ -307,21 +295,15 @@ function articlePage(a, de, frame) {
     <div class="hero__grain" data-hero-grain aria-hidden="true"></div>
     <div class="hero__nebula" data-hero-nebula aria-hidden="true"></div>
     <div class="container">
-      <p class="eyebrow">${text(T.know.articles.label)} · ${text(t.topic)}</p>
+      <p class="eyebrow">${text(isNews ? T.nav.news : T.know.articles.label)} · ${text(t.topic)}</p>
       <h1>${text(t.title)}</h1>
-      <p class="hero__lede">${text(t.summary)}</p>
-      <p class="article-meta">Miona Powders · <time datetime="${a.date}">${day(a.date, de)}</time></p>
+${isNews ? '' : `      <p class="hero__lede">${text(t.summary)}</p>\n`}      <p class="article-meta">Miona Powders · <time datetime="${a.date}">${day(a.date, de)}</time></p>
     </div>
   </section>
 
   <section class="article-section">
-    <div class="container article-layout">
-      <nav class="article-toc" aria-label="${attr(T.know.articles.contents)}">
-        <p>${text(T.know.articles.contents)}</p>
-        <ol>
-${toc.map((h, i) => `          <li><a href="#s${i + 1}">${h}</a></li>\n`).join('')}        </ol>
-      </nav>
-      <div class="article-body">
+    <div class="container${toc.length ? ' article-layout' : ''}">
+${contents}      <div class="article-body">
 ${body}
       </div>
     </div>
@@ -368,12 +350,14 @@ function seoBlock(html, page, de, article_) {
   const title = html.match(/<title>([\s\S]*?)<\/title>/)[1].replace(/"/g, '&quot;');
   const description = html.match(/<meta name="description" content="([^"]*)">/)[1];
   const pageUrl = article_ ? SITE + articlePath(article_, de) : url(page, de);
-  const image = asset(page === 'news' ? 'img/og-news.jpg' : `img/og-${de ? 'de' : 'en'}.jpg`);
-  const imageAlt = attr(plain(page === 'news' ? t.news.posts.formnext.awardAlt : 'MIONA Powders — ' + t.footer.tagline));
+  const preview = article_?.preview ?? { src: page === 'news' ? 'assets/img/og-news.jpg' : `assets/img/og-${de ? 'de' : 'en'}.jpg`, width: 1200, height: 630 };
+  const image = SITE + preview.src;
+  const shown = article_?.preview ? article_ : page === 'news' ? NEWS[0] : null;
+  const imageAlt = attr(shown ? shown[de ? 'de' : 'en'].imageAlt : plain('MIONA Powders — ' + t.footer.tagline));
   const tags = [
     ['og:type', article_ ? 'article' : 'website'], ['og:site_name', 'MIONA Powders'], ['og:title', title], ['og:description', description],
     ['og:url', pageUrl], ['og:locale', de ? 'de_DE' : 'en_GB'], ['og:locale:alternate', de ? 'en_GB' : 'de_DE'],
-    ['og:image', image], ['og:image:width', '1200'], ['og:image:height', '630'], ['og:image:alt', imageAlt],
+    ['og:image', image], ['og:image:width', preview.width], ['og:image:height', preview.height], ['og:image:alt', imageAlt],
   ].map(([p, c]) => `<meta property="${p}" content="${c}">\n`).join('') + '<meta name="twitter:card" content="summary_large_image">\n';
 
   let data = '';
@@ -384,7 +368,13 @@ function seoBlock(html, page, de, article_) {
     }
     if (page === 'company') graph.push(film(t));
     if (page === 'products') graph.push(products(t, de));
-    if (page === 'news') graph.push(...news(t, de));
+    if (page === 'news') {
+      graph.push({
+        '@type': 'ItemList',
+        name: plain(t.news.title),
+        itemListElement: NEWS.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + articlePath(a, de), name: a[de ? 'de' : 'en'].title })),
+      });
+    }
     const article = {
       'copper-powder-lpbf': [t.lpbf, { about: { '@id': url('products', de) + '#fcpam' }, citation: 'https://doi.org/10.3390/jmmp9090320' }],
       'european-copper-powder': [t.know.europe, {}],
@@ -435,7 +425,7 @@ function seoBlock(html, page, de, article_) {
     if (article_) {
       const a = article_[de ? 'de' : 'en'];
       graph.push({
-        '@type': 'TechArticle',
+        '@type': article_.kind === 'news' ? 'NewsArticle' : 'TechArticle',
         '@id': pageUrl + '#article',
         url: pageUrl,
         headline: a.title,
@@ -447,7 +437,17 @@ function seoBlock(html, page, de, article_) {
         inLanguage: de ? 'de' : 'en',
         author: ORG,
         publisher: ORG,
-        isPartOf: { '@type': 'WebPage', '@id': url('knowledge', de), name: t.nav.knowledge },
+        isPartOf: { '@type': 'WebPage', '@id': url(KINDS[article_.kind].hub, de), name: t.nav[KINDS[article_.kind].hub] },
+        ...(article_.video && { video: {
+          '@type': 'VideoObject',
+          name: a.imageAlt,
+          description: a.summary,
+          thumbnailUrl: SITE + article_.image.src,
+          contentUrl: SITE + article_.video[de ? 'de' : 'en'],
+          uploadDate: article_.date + 'T12:00:00+01:00',
+          duration: article_.video.duration,
+          creator: { '@type': 'Organization', name: article_.video.creator },
+        } }),
       });
     }
     if (page === 'copper-powder-faq') {
@@ -489,18 +489,20 @@ for (const page of PAGES) {
   for (const [en, de] of Object.entries(LABELS)) html = html.replaceAll(en, de);
   html = html.replace(/((?:src|href|poster|data-src-en|data-src-de)=")assets\//g, '$1../assets/');
   html = html.replaceAll("import('./assets/", "import('../assets/");
-  // News video: start with the German version.
-  html = html.replace(/<video\b[^>]*>/g, (tag) => {
-    const de = tag.match(/data-src-de="([^"]+)"/);
-    return de ? tag.replace(/(\s)src="[^"]*"/, (_, s) => `${s}src="${de[1]}"`) : tag;
-  });
   output['de/' + file] = listArticles(seoBlock(html, page, true), page, true);
 }
-for (const a of ARTICLES) {
+for (const a of [...ARTICLES, ...NEWS]) {
   for (const de of [false, true]) {
     const file = articlePath(a, de);
     if (output[file]) problems.push(`${a.dir}: ${file} exists twice`);
-    output[file] = articlePage(a, de, output[(de ? 'de/' : '') + 'knowledge.html']);
+    output[file] = articlePage(a, de, output[(de ? 'de/' : '') + KINDS[a.kind].hub + '.html']);
+  }
+}
+
+// Someone who shortens an address to its folder lands on the overview.
+for (const { en, de, hub } of Object.values(KINDS)) {
+  for (const [dir, isDe] of [[en, false], ['de/' + de, true]]) {
+    output[dir + 'index.html'] = `<!DOCTYPE html>\n<!-- Generated by tools/build-de.mjs. Do not edit. -->\n<html lang="${isDe ? 'de' : 'en'}">\n<meta charset="UTF-8">\n<title>Miona Powders</title>\n<meta name="robots" content="noindex">\n<link rel="canonical" href="${url(hub, isDe)}">\n<meta http-equiv="refresh" content="0; url=../${hub}.html">\n<a href="../${hub}.html">Miona Powders</a>\n</html>\n`;
   }
 }
 
@@ -508,7 +510,7 @@ if (problems.length) {
   console.error('Nothing written:\n' + problems.join('\n'));
   process.exit(1);
 }
-for (const dir of ['knowledge/', 'de/wissen/']) {
+for (const dir of Object.values(KINDS).flatMap((k) => [k.en, 'de/' + k.de])) {
   mkdirSync(ROOT + dir, { recursive: true });
   // Pages of deleted or renamed articles.
   for (const f of readdirSync(ROOT + dir)) {
@@ -524,7 +526,7 @@ const lastmod = (file) => (git('status', '--porcelain', '--', file) ? today : gi
 let sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
 const entries = [
   ...PAGES.filter((p) => !NOINDEX.includes(p)).map((p) => [url(p, false), url(p, true), p + '.html']),
-  ...ARTICLES.map((a) => [SITE + articlePath(a, false), SITE + articlePath(a, true), a.dir]),
+  ...[...ARTICLES, ...NEWS].map((a) => [SITE + articlePath(a, false), SITE + articlePath(a, true), a.dir]),
 ];
 for (const [en, de, source] of entries) {
   const links = [['en', en], ['de', de], ['x-default', en]]
