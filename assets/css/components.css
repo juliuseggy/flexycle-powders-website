@@ -74,8 +74,11 @@
   inset: 100% 0 auto;
   display: grid;
   gap: var(--space-5);
+  /* Same height for every panel; the narrow layout needs room for a second text line. */
+  box-sizing: border-box;
+  height: 6.75rem;
   margin: 0;
-  padding: var(--space-5) max(var(--container-pad), calc((100% - var(--container-max)) / 2 + var(--container-pad))) var(--space-6);
+  padding: var(--space-3) max(var(--container-pad), calc((100% - var(--container-max)) / 2 + var(--container-pad))) var(--space-5);
   list-style: none;
   background: var(--bg);
   border-bottom: 1px solid var(--border-soft);
@@ -85,17 +88,22 @@
 }
 .nav__sub--grades { grid-template-columns: repeat(6, 1fr); }
 .nav__sub--topics { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1199px) { .nav__sub { height: 7.75rem; } }
 .nav__group:hover .nav__sub,
 .nav__group:focus-within .nav__sub { z-index: 1; visibility: visible; opacity: 1; transition-delay: 120ms; }
 .nav__group.is-dismissed .nav__sub { visibility: hidden; opacity: 0; transition: none; }
 .nav__sub li { min-width: 0; }
-.nav__sub a { display: grid; justify-items: start; height: 100%; align-content: start; padding: 0; border: 0; }
+.nav__sub a { display: grid; justify-items: start; align-content: start; padding: 0; border: 0; }
+.nav__sub--topics .nav__sub-text { max-width: 18ch; }
+.nav__sub--grades a { grid-template-columns: auto 1fr; column-gap: var(--space-3); }
+.nav__sub--grades :is(.nav__sub-size, .nav__sub-text) { grid-column: 1 / -1; }
 .nav__sub-title { font-family: var(--font-display); font-size: var(--fs-400); line-height: var(--lh-heading); }
 .nav__sub-size { margin-top: var(--space-1); font-family: var(--font-mono); font-size: var(--fs-100); color: var(--text-soft); }
-.nav__sub-text { margin-top: var(--space-2); font-size: var(--fs-100); line-height: 1.45; color: var(--text-soft); }
-/* Largest grain of each grade, to scale: 150 µm = 30 px. */
-.nav__grain { display: grid; place-items: end start; height: 30px; margin-bottom: var(--space-3); }
-.nav__grain::before { content: ""; width: calc(var(--grain) * 0.2px); aspect-ratio: 1; border-radius: 50%; background: var(--structure); transition: background var(--dur-fast) var(--ease-out); }
+.nav__sub-text { margin-top: var(--space-1); font-size: var(--fs-100); line-height: 1.45; color: var(--text-soft); }
+/* Largest grain of each grade, to scale: 150 µm = 21 px. */
+.nav__grain { order: 1; align-self: center; }
+.nav__sub--grades :is(.nav__sub-size, .nav__sub-text) { order: 2; }
+.nav__grain::before { content: ""; display: block; width: calc(var(--grain) * 0.14px); aspect-ratio: 1; border-radius: 50%; background: var(--structure); transition: background var(--dur-fast) var(--ease-out); }
 .nav__sub a:is(:hover, [aria-current="page"]) .nav__grain::before { background: var(--accent); }
 
 .lang-switch {
