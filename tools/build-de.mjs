@@ -206,7 +206,7 @@ function news(t, de) {
         contentUrl: asset(`video/news-mdr-sachsenspiegel${de ? '' : '-en'}.mp4`),
         uploadDate: '2026-11-10T12:00:00+01:00',
         duration: 'PT2M30S',
-        creator: { '@type': 'Organization', name: 'MDR Sachsenspiegel' },
+        creator: { '@type': 'Organization', name: 'MDR Sachsenspiegel', url: 'https://www.mdr.de/sachsenspiegel' },
       },
     }),
   ];
