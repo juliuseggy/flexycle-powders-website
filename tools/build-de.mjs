@@ -431,7 +431,7 @@ function seoBlock(html, page, de, article_) {
           contentUrl: SITE + article_.video[de ? 'de' : 'en'],
           uploadDate: article_.date + 'T12:00:00+01:00',
           duration: article_.video.duration,
-          creator: { '@type': 'Organization', name: article_.video.creator },
+          creator: { '@type': 'Organization', name: article_.video.creator, url: article_.video.creatorUrl },
         } }),
       });
     }

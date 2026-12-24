@@ -15,7 +15,8 @@
     "en": "assets/video/news-mdr-sachsenspiegel-en.mp4",
     "de": "assets/video/news-mdr-sachsenspiegel.mp4",
     "duration": "PT2M30S",
-    "creator": "MDR Sachsenspiegel"
+    "creator": "MDR Sachsenspiegel",
+    "creatorUrl": "https://www.mdr.de/sachsenspiegel"
   },
   "related": [
     "products",
