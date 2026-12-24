@@ -152,7 +152,7 @@ function organization(t, de) {
     logo: asset('img/apple-touch-icon.png'),
     image: asset(`img/og-${de ? 'de' : 'en'}.jpg`),
     email: 'info@miona-powders.com',
-    telephone: '+49 3731 39 3768',
+    telephone: ['+49 3731 39 2965', '+49 155 60607232'],
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Lampadiusstraße 4',
@@ -167,7 +167,7 @@ function organization(t, de) {
       ? ['Kupferpulver', 'Kupferrecycling', 'Additive Fertigung', 'Laser Powder Bed Fusion', 'Binder Jetting', 'Sintern', 'Pulvermetallurgie']
       : ['Copper powder', 'Copper recycling', 'Additive manufacturing', 'Laser powder bed fusion', 'Binder jetting', 'Sintering', 'Powder metallurgy'],
     member: [
-      person('Julius Grimmenstein', 'CEO', 'julius-eik-grimmenstein-557743224'),
+      person('Julius Eik Grimmenstein', 'CEO', 'julius-eik-grimmenstein-557743224'),
       person('Tom Buschbeck', 'CFO', 'tom-buschbeck'),
       person('Eric Trebeck', 'COO', 'eric-trebeck-1440a2205'),
       person('Philipp Niebel', 'CTO', 'philipp-niebel-370067297'),

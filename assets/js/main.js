@@ -115,16 +115,6 @@
     });
   }
 
-  function initSpotlightCards() {
-    document.querySelectorAll('.tile, .compare__col').forEach(function (tile) {
-      tile.addEventListener('pointermove', function (e) {
-        var rect = tile.getBoundingClientRect();
-        tile.style.setProperty('--spot-x', (e.clientX - rect.left) + 'px');
-        tile.style.setProperty('--spot-y', (e.clientY - rect.top) + 'px');
-      });
-    });
-  }
-
   // Team showcase (company page): a photo and its name row share a
   // data-member value despite living in separate branches of the DOM, so
   // hovering either one highlights both — mirrors the pattern's original
@@ -337,7 +327,6 @@
     initReveal();
     initBlurFade();
     initStats();
-    initSpotlightCards();
     initTeamShowcase();
     initGallery();
     initFilm();

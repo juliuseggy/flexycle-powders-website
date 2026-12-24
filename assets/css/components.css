@@ -319,26 +319,6 @@
   .hero__grain { display: none; }
 }
 
-.hero--landing .eyebrow,
-.hero--landing h1,
-.hero--landing .hero__lede,
-.hero--landing .hero__actions,
-.hero--landing .spectrum--compact {
-  animation: hero-enter 800ms var(--ease-out) both;
-}
-.hero--landing h1 { animation-delay: 90ms; }
-.hero--landing .hero__lede { animation-delay: 180ms; }
-.hero--landing .hero__actions { animation-delay: 280ms; }
-.hero--landing .spectrum--compact { animation-delay: 380ms; }
-@keyframes hero-enter {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero--landing .eyebrow, .hero--landing h1, .hero--landing .hero__lede,
-  .hero--landing .hero__actions, .hero--landing .spectrum--compact { animation: none; }
-}
-
 /* ---------------------------------------------------------------------- */
 /* Stat callouts                                                           */
 /* ---------------------------------------------------------------------- */
@@ -512,13 +492,11 @@
 }
 
 /* ---------------------------------------------------------------------- */
-/* Blur-fade reveal (landing page sections)                                */
+/* Blur-fade reveal (career form, charts on MP-AM and LPBF pages)          */
 /* Elements start blurred/dropped/transparent and settle into place as     */
 /* they cross the viewport edge. --reveal-delay staggers siblings sharing  */
 /* a [data-blur-group] ancestor, set in main.js by document order — same   */
 /* convention as the spectrum bands' --reveal-delay in spectrum.js.        */
-/* Declared ahead of .tile/.compare__col so their :hover lift (equal       */
-/* specificity, transform) still wins the cascade once revealed.           */
 /* ---------------------------------------------------------------------- */
 .blur-fade {
   opacity: 0;
@@ -534,16 +512,6 @@
   filter: blur(0);
   transform: none;
 }
-/* .tile/.compare__col each declare their own hover `transition` shorthand;
-   at equal specificity it would replace blur-fade's list wholesale (losing
-   the opacity/filter animation). Higher-specificity merge keeps both. */
-.tile.blur-fade,
-.compare__col.blur-fade {
-  transition: opacity var(--dur-slow) var(--ease-out),
-              filter var(--dur-slow) var(--ease-out),
-              transform var(--dur-slow) var(--ease-out),
-              border-color var(--dur-base) var(--ease-out);
-}
 
 /* ---------------------------------------------------------------------- */
 /* Comparison block (mechanical vs. melt-based)                            */
@@ -557,41 +525,28 @@
 .compare__col {
   position: relative;
   overflow: hidden;
-  /* Copper matches this card's "conventional" identity — its hover spotlight
-     glow is already copper-tinted below. */
+  /* Copper matches this card's "conventional" identity. */
   border: 1px solid var(--copper);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
-  transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+  transition: border-color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
 }
-.compare__col:hover { border-color: var(--accent); transform: translateY(-2px); }
-.compare__col::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(199, 111, 61, 0.22), transparent 70%);
-  opacity: 0;
-  transition: opacity var(--dur-slow) var(--ease-out);
-  pointer-events: none;
-}
-.compare__col:hover::before { opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .compare__col::before { transition: none; }
-}
-.compare__col > * { position: relative; z-index: 1; }
+/* On hover the two cards swap identities: conventional turns teal, MIONA copper. */
+.compare__col:hover { border-color: var(--teal-800); background-color: rgba(22, 95, 99, 0.35); transform: translateY(-2px); }
+.compare__col:hover h4 { color: var(--teal-200); }
 
 /* "Grain & Patina": conventional stays copper, MIONA Process shifts to the teal patina end. */
 .compare__col--flexycle {
   border-color: var(--teal-800);
   background: rgba(22, 95, 99, 0.08);
 }
-.compare__col--flexycle:hover { border-color: var(--teal-800); }
-.compare__col--flexycle::before {
-  background: radial-gradient(circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(22, 95, 99, 0.28), transparent 70%);
-}
-.compare__col h4 { font-size: var(--fs-400); margin-bottom: var(--space-4); }
-.compare__col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
+.compare__col--flexycle:hover { border-color: var(--copper); background-color: rgba(199, 111, 61, 0.16); }
+.compare__col--flexycle:hover h4 { color: var(--accent-soft); }
+/* Meanwhile the other card goes neutral, so the two never share a colour. */
+.compare:has(.compare__col:hover) .compare__col:not(:hover) { border-color: var(--border-soft); background-color: transparent; }
+.compare:has(.compare__col:hover) .compare__col:not(:hover) :is(h4, ul) { color: var(--sage-300); }
+.compare__col h4 { font-size: var(--fs-400); margin-bottom: var(--space-4); transition: color var(--dur-base) var(--ease-out); }
+.compare__col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); transition: color var(--dur-base) var(--ease-out); }
 .compare__col li {
   padding-left: var(--space-5);
   position: relative;
@@ -615,26 +570,13 @@
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-lg);
   background: var(--bg-raised);
-  transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+  transition: border-color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
 }
-.tile:hover { border-color: var(--accent); transform: translateY(-2px); }
-.tile::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(199, 111, 61, 0.30), transparent 70%);
-  opacity: 0;
-  transition: opacity var(--dur-slow) var(--ease-out);
-  pointer-events: none;
-}
-.tile:hover::before { opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .tile::before { transition: none; }
-}
-.tile__icon, .tile h3, .tile p { position: relative; z-index: 1; }
+.tile:hover { border-color: var(--accent); background-color: color-mix(in srgb, var(--copper) 14%, var(--bg-raised)); transform: translateY(-2px); }
+/* Same colour change as the grade names on the products page (.grade-row h3 a). */
+.tile:is(:hover, :focus-within) h3 { color: var(--accent-soft); }
 .tile__icon { width: 32px; height: 32px; color: var(--structure); margin-bottom: var(--space-4); }
-.tile h3 { font-size: var(--fs-500); margin-bottom: var(--space-3); overflow-wrap: break-word; }
+.tile h3 { font-size: var(--fs-500); margin-bottom: var(--space-3); overflow-wrap: break-word; transition: color var(--dur-base) var(--ease-out); }
 .tile p { font-size: var(--fs-200); color: var(--text-soft); margin-bottom: 0; }
 
 /* ---------------------------------------------------------------------- */

@@ -21,7 +21,9 @@ window.FLX_I18N = {
       viewGrades: "View our copper powders",
       talkToUs: "Talk to us",
       requestQuote: "Request a quote",
-      jumpTo: "Jump to"
+      jumpTo: "Jump to",
+      phone: "Phone",
+      mobile: "Mobile"
     },
     footer: {
       tagline: "Recycled copper powder, engineered by grain size.",
@@ -781,9 +783,11 @@ window.FLX_I18N = {
         items: [
           { title: "CuprAlUp", desc: "A research project funded through the German Federal Ministry for Economic Affairs (ZIM). It examined fine copper fractions and ran the first laser cladding tests with mechanically made powder." },
           { title: "Patent applications", desc: "German application DE 10 2023 115 631 filed in June 2023, followed by the European application EP 4 480 604 in June 2024." },
-          { title: "LiCARE", desc: "A project funded by the German Federal Environmental Foundation (DBU), extending the work to coating applications and further material streams." },
-          { title: "Validation funding &amp; pilot plant", desc: "Funded by the Sächsische Aufbaubank and the EU, we are assessing the technical and economic case for a spin-off. In parallel, a semi-industrial pilot plant is being set up on the CircEcon circular-economy campus in Lusatia." },
+          { title: "LiCARE", desc: "A project funded by the German Federal Environmental Foundation (DBU) that extended the work to coating applications and further material streams." },
+          { title: "Validation funding", desc: "Funded by the Sächsische Aufbaubank and the EU, we are assessing the technical and economic case for a spin-off." },
+          { title: "Further patent application", desc: "German application DE 10 2026 152 805.8 filed in 2026." },
           { title: "EXIST research transfer", desc: "Funded through the EXIST programme as the research transfer project FlexCycle Solutions: scaling the process up to a pilot line, producing standardised powder batches, testing them with pilot users and preparing the spin-off." },
+          { title: "Pilot plant", desc: "A semi-industrial pilot plant is being set up on the CircEcon circular-economy campus in Lusatia." },
           { title: "Incorporation", desc: "Planned founding as a GmbH in Chemnitz, close to the TU Chemnitz technology campus and 40 km from Freiberg." }
         ]
       },
@@ -866,7 +870,7 @@ window.FLX_I18N = {
         providerTitle: "Information pursuant to § 5 DDG (German Digital Services Act)",
         provider: "Julius Eik Grimmenstein<br>c/o TU Bergakademie Freiberg<br>Institut für Aufbereitungsmaschinen und Recyclingsystemtechnik (IART)<br>Lampadiusstraße 4<br>09599 Freiberg<br>Germany",
         contactTitle: "Contact",
-        contact: "Phone: +49&nbsp;3731&nbsp;39&nbsp;3768<br>Email: <a href=\"mailto:info@miona-powders.com\">info@miona-powders.com</a>",
+        contact: "Phone: +49&nbsp;3731&nbsp;39&nbsp;2965<br>Mobile: +49&nbsp;155&nbsp;60607232<br>Email: <a href=\"mailto:info@miona-powders.com\">info@miona-powders.com</a>",
         responsibleTitle: "Responsible for content pursuant to § 18 (2) MStV",
         responsible: "Julius Eik Grimmenstein, address as above",
         registerTitle: "Commercial register and VAT",
@@ -878,7 +882,7 @@ window.FLX_I18N = {
         pageTitle: "MIONA Powders — Privacy policy",
         title: "Privacy policy",
         controllerTitle: "1. Controller",
-        controller: "Controller within the meaning of the GDPR (start-up project MIONA Powders; no company has been founded yet):<br><br>Julius Eik Grimmenstein<br>c/o TU Bergakademie Freiberg<br>Institut für Aufbereitungsmaschinen und Recyclingsystemtechnik (IART)<br>Lampadiusstraße 4<br>09599 Freiberg<br>Germany<br>Email: <a href=\"mailto:info@miona-powders.com\">info@miona-powders.com</a><br>Phone: +49&nbsp;3731&nbsp;39&nbsp;3768",
+        controller: "Controller within the meaning of the GDPR (start-up project MIONA Powders; no company has been founded yet):<br><br>Julius Eik Grimmenstein<br>c/o TU Bergakademie Freiberg<br>Institut für Aufbereitungsmaschinen und Recyclingsystemtechnik (IART)<br>Lampadiusstraße 4<br>09599 Freiberg<br>Germany<br>Email: <a href=\"mailto:info@miona-powders.com\">info@miona-powders.com</a><br>Phone: +49&nbsp;3731&nbsp;39&nbsp;2965<br>Mobile: +49&nbsp;155&nbsp;60607232",
         overviewTitle: "2. Overview",
         overview: "Visiting this website sets no cookies unless you actively agree to analytics cookies (section 7). Besides our hosting provider, only Cloudflare receives data, for anonymous, cookieless visitor statistics and for redirecting our additional domains to this website (section 8). Fonts, scripts, images and the video are delivered by our hosting provider. If you use a form or subscribe to the newsletter, your details are stored in our customer relationship management system HubSpot (sections 4 and 6).",
         hostingTitle: "3. Hosting",
@@ -916,7 +920,9 @@ window.FLX_I18N = {
       viewGrades: "Kupferpulver ansehen",
       talkToUs: "Kontakt aufnehmen",
       requestQuote: "Angebot anfragen",
-      jumpTo: "Springen zu"
+      jumpTo: "Springen zu",
+      phone: "Telefon",
+      mobile: "Mobil"
     },
     footer: {
       tagline: "Recyceltes Kupferpulver, konstruiert nach Korngröße.",
@@ -1676,9 +1682,11 @@ window.FLX_I18N = {
         items: [
           { title: "CuprAlUp", desc: "Ein über das ZIM-Programm des Bundeswirtschaftsministeriums gefördertes Forschungsprojekt. Im Fokus standen feine Kupferfraktionen — mit ersten Tests im Laserauftragsschweißen mit mechanisch erzeugtem Pulver." },
           { title: "Patentanmeldungen", desc: "Deutsche Anmeldung DE 10 2023 115 631 im Juni 2023, gefolgt von der europäischen Anmeldung EP 4 480 604 im Juni 2024." },
-          { title: "LiCARE", desc: "Ein von der Deutschen Bundesstiftung Umwelt (DBU) gefördertes Projekt, das die Arbeiten auf Beschichtungsanwendungen und weitere Stoffströme ausweitet." },
-          { title: "Validierungsförderung &amp; Pilotanlage", desc: "Gefördert von der Sächsischen Aufbaubank und der EU prüfen wir die technische und wirtschaftliche Tragfähigkeit einer Ausgründung. Parallel entsteht auf dem Kreislaufwirtschafts-Campus CircEcon in der Lausitz eine Pilotanlage im semiindustriellen Maßstab." },
+          { title: "LiCARE", desc: "Ein von der Deutschen Bundesstiftung Umwelt (DBU) gefördertes Projekt, das die Arbeiten auf Beschichtungsanwendungen und weitere Stoffströme ausgeweitet hat." },
+          { title: "Validierungsförderung", desc: "Gefördert von der Sächsischen Aufbaubank und der EU prüfen wir die technische und wirtschaftliche Tragfähigkeit einer Ausgründung." },
+          { title: "Weitere Patentanmeldung", desc: "Deutsche Anmeldung DE 10 2026 152 805.8 im Jahr 2026." },
           { title: "EXIST-Forschungstransfer", desc: "Gefördert im EXIST-Programm als Forschungstransferprojekt FlexCycle Solutions: Hochskalierung des Verfahrens zur Pilotlinie, standardisierte Pulverchargen, Tests mit Pilotanwendern und Vorbereitung der Ausgründung." },
+          { title: "Pilotanlage", desc: "Auf dem Kreislaufwirtschafts-Campus CircEcon in der Lausitz entsteht eine Pilotanlage im semiindustriellen Maßstab." },
           { title: "Gründung", desc: "Geplante Gründung als GmbH in Chemnitz, nahe dem Technologie-Campus der TU Chemnitz und 40 km von Freiberg entfernt." }
         ]
       },
@@ -1761,7 +1769,7 @@ window.FLX_I18N = {
         providerTitle: "Angaben gemäß § 5 DDG",
         provider: "Julius Eik Grimmenstein<br>c/o TU Bergakademie Freiberg<br>Institut für Aufbereitungsmaschinen und Recyclingsystemtechnik (IART)<br>Lampadiusstraße 4<br>09599 Freiberg<br>Deutschland",
         contactTitle: "Kontakt",
-        contact: "Telefon: +49&nbsp;3731&nbsp;39&nbsp;3768<br>E-Mail: <a href=\"mailto:info@miona-powders.com\">info@miona-powders.com</a>",
+        contact: "Telefon: +49&nbsp;3731&nbsp;39&nbsp;2965<br>Mobil: +49&nbsp;155&nbsp;60607232<br>E-Mail: <a href=\"mailto:info@miona-powders.com\">info@miona-powders.com</a>",
         responsibleTitle: "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
         responsible: "Julius Eik Grimmenstein, Anschrift wie oben",
         registerTitle: "Handelsregister und Umsatzsteuer",
@@ -1773,7 +1781,7 @@ window.FLX_I18N = {
         pageTitle: "MIONA Powders — Datenschutzerklärung",
         title: "Datenschutzerklärung",
         controllerTitle: "1. Verantwortlicher",
-        controller: "Verantwortlicher im Sinne der DSGVO (Gründungsvorhaben MIONA Powders; eine Gesellschaft ist noch nicht gegründet):<br><br>Julius Eik Grimmenstein<br>c/o TU Bergakademie Freiberg<br>Institut für Aufbereitungsmaschinen und Recyclingsystemtechnik (IART)<br>Lampadiusstraße 4<br>09599 Freiberg<br>Deutschland<br>E-Mail: <a href=\"mailto:info@miona-powders.com\">info@miona-powders.com</a><br>Telefon: +49&nbsp;3731&nbsp;39&nbsp;3768",
+        controller: "Verantwortlicher im Sinne der DSGVO (Gründungsvorhaben MIONA Powders; eine Gesellschaft ist noch nicht gegründet):<br><br>Julius Eik Grimmenstein<br>c/o TU Bergakademie Freiberg<br>Institut für Aufbereitungsmaschinen und Recyclingsystemtechnik (IART)<br>Lampadiusstraße 4<br>09599 Freiberg<br>Deutschland<br>E-Mail: <a href=\"mailto:info@miona-powders.com\">info@miona-powders.com</a><br>Telefon: +49&nbsp;3731&nbsp;39&nbsp;2965<br>Mobil: +49&nbsp;155&nbsp;60607232",
         overviewTitle: "2. Überblick",
         overview: "Beim Besuch dieser Website werden keine Cookies gesetzt, es sei denn, Sie willigen aktiv in Analyse-Cookies ein (Abschnitt 7). Außer unserem Hosting-Anbieter erhält nur Cloudflare Daten, für anonyme Besucherstatistiken ohne Cookies und für die Weiterleitung unserer weiteren Domains auf diese Website (Abschnitt 8). Schriften, Skripte, Bilder und das Video liefert unser Hosting-Anbieter aus. Wenn Sie ein Formular nutzen oder den Newsletter abonnieren, werden Ihre Angaben in unserem Kundenmanagement-System HubSpot gespeichert (Abschnitte 4 und 6).",
         hostingTitle: "3. Hosting",
